@@ -35,6 +35,114 @@
 
 <!-- RADAR_ENTRIES -->
 
+## [2026-11-19] Upstream Delta: `b3a6d607..601ffe17` (6 commits, 30 files, 5 update(s))
+
+### 🎯 Executive Highlights
+**Core Developments**: Upstream merged 6 commits across 30 files and triaged 5 PR updates (3 new items opened, 2 active discussions).
+1. **MCP Tool Call Re-dispatch Prevention & Side-Effect Guarding** (PR #3473, commit `601ffe17f` by @刘梓恒): Introduces `McpDispatchOutcome` classification (`response_received`, `failed_before_dispatch`, `outcome_unknown`) to prevent re-dispatching alias queries or retrying failed tool executions, protecting against duplicate external side effects (e.g. terminal execution or file mutations). Validates arguments JSON upfront before dispatch.
+2. **Google Gemini TTS 3.8 Upgrade & WAV Header Safety** (PR #3522, commit `919125c00` by @fw_aadi): Migrates TTS models to `gemini-3.8-flash-tts` / `gemini-3.8-flash-lite-tts`, suppresses the unsupported `temperature` parameter on Gemini 3.8, dynamically hides the UI temperature slider, and inspects RIFF header bytes to prevent double-wrapping in PCM16.
+3. **UnoCSS VSCode Environment Icon Loader Fix** (PR #3495, commit `d3d6be75c` by @Lulu): Explicitly supplies Node icon loader when `VSCODE_CWD` is inherited in editor environments *(already merged into this fork in commit `f62ff1872`)*.
+4. **CI & Packaging Infrastructure**: Gated review labels on human attestation (#3482), initialized Nix expressions for server runtime (#3538), and completed GitCode repository mirroring/release automation (#3534).
+
+**Discussion & Community Buzz**:
+- PR #3496: `feat: integrate computer-use MCP, terminal approval, and conversation compact` (+39 new comments, total 74) — Massive discussion surge around terminal approval dialogues, computer-use MCP integration, and conversation context compaction.
+- PR #2313: `fix(stage-ui): register chat-ingestion consumers on every transport ready` (+2 new comments, total 15) — Discussion regarding consumer re-registration across WebSocket transport reconnect lifecycles.
+- Watched Upstream PRs: #3000 (`@proj-airi/memory-eval`) remains lively with 126 comments; #2541 (MCP drop-in plugins) at 59 comments; #2290 (ASR streaming) at 59 comments; #3121 (Chromium WebP-to-PNG decoder) confirmed MERGED upstream.
+
+**Cherry-Pick Candidates**:
+1. **PR #2083 — Configurable ComfyUI Generation Timeout**: ⭐ **High Value Candidate**. Our fork currently hardcodes a 30-second fetch timeout in `apps/stage-tamagotchi/src/main/services/airi/widgets/providers/comfyui.ts`, which frequently aborts heavy SDXL/Flux generation workflows. Porting configurable timeouts will directly stabilize Autonomous Artistry.
+2. **PR #3473 — MCP Tool Dispatch Outcome & Side-Effect Guarding**: 🔍 **Selective Candidate**. While our fork has custom MCP extensions and in-memory workstation shims, adopting the `dispatchOutcome` distinction ('failed_before_dispatch' vs 'outcome_unknown') in `packages/stage-ui/src/tools/mcp.ts` and `mcp-servers/index.ts` will prevent duplicate execution of non-idempotent tool operations.
+3. **PR #3553 — ONNX Runtime Linux Install Fix**: 🔍 **Platform Stability Candidate**. Fixes native ONNX Runtime dependencies breaking on Linux distributions.
+
+**Divergence / Collision Warnings**:
+1. **Electron MCP Servers (`apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.ts`)**: ⚠️ **Hand-Merge / Divergent**. Our fork features custom HTTP streaming transports, error cause-chain serialization, and modal connection testing (#2821). Upstream commit `601ffe17f` touches `callTool` and requires careful manual cherry-picking to avoid regressing fork-specific capabilities.
+2. **Google Gemini Audio Speech (`packages/provider-inference`)**: ⛔ **Architectural Divergence**. Upstream refactored speech backends into `packages/provider-inference`, whereas our fork leverages bidirectional Gemini Live API sessions (`airi-gemini-live-api`, `gemini-live-seams.ts`) and client-side stores (`packages/stage-ui/src/stores/providers`).
+3. **Nix Server Runtime & GitCode Release Scripts**: ⚪ **Irrelevant to Fork**. Nix expressions and GitCode release scripts belong strictly to upstream's server hosting and Chinese release pipeline.
+
+### 📋 Upstream Commits
+- `601ffe17f` fix(mcp): avoid redispatch after tool call failures (#3473) [#3473](https://github.com/moeru-ai/airi/pull/3473) _(刘梓恒, 2026-11-19)_
+- `c80646396` fix(ci): gate review labels on human attestation (#3482) [#3482](https://github.com/moeru-ai/airi/pull/3482) _(jim139129, 2026-11-19)_
+- `d3d6be75c` fix(build): load UnoCSS icons with inherited VSCODE_CWD (#3495) [#3495](https://github.com/moeru-ai/airi/pull/3495) _(Lulu, 2026-11-19)_
+- `919125c00` fix(provider-inference,stage-pages): update Google Gemini TTS to 3.8 models and omit temperature (#3522) [#3522](https://github.com/moeru-ai/airi/pull/3522) _(fw_aadi, 2026-11-19)_
+- `de9e9df56` feat(nix/server-runtime): init (#3538) [#3538](https://github.com/moeru-ai/airi/pull/3538) _(Weathercold, 2026-11-19)_
+- `aee8caf44` chore(ci): complete GitCode release and repository synchronization (#3534) [#3534](https://github.com/moeru-ai/airi/pull/3534) _(Hatsune Miku, 2026-11-19)_
+
+### 🔬 Subsystem Breakdown
+#### Documentation & Scaffolding (`⚪ ignore`) — 12 file(s) (+585/-28)
+- `.github/labeling.md` *(+9/-0)*
+- `.github/labels.yml` *(+2/-2)*
+- `.github/scripts/pr-review-labels.test.ts` *(+101/-4)*
+- `.github/scripts/publish-gitcode-release.sh` *(+53/-8)*
+- `.github/scripts/publish-gitcode-release.test.ts` *(+65/-0)*
+- `.github/scripts/render-gitcode-readme.test.ts` *(+62/-0)*
+- `.github/scripts/render-gitcode-readme.ts` *(+78/-0)*
+- `.github/scripts/sync-gitcode-repository.sh` *(+131/-0)*
+- `.github/workflows/pr-review-labels.yml` *(+52/-10)*
+- `.github/workflows/release-pocket-android.yml` *(+17/-3)*
+- `.github/workflows/release-pocket-ios.yml` *(+7/-0)*
+- `.github/workflows/release-tamagotchi.yml` *(+8/-1)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 4 file(s) (+165/-46)
+- `apps/stage-tamagotchi-kirie/src-web/src/shared/eventa/index.ts` *(+2/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.test.ts` *(+138/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.ts` *(+23/-46)*
+- `apps/stage-tamagotchi/src/shared/eventa/index.ts` *(+2/-0)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 13 file(s) (+385/-186)
+- `flake.lock` *(+3/-3)*
+- `flake.nix` *(+5/-3)*
+- `nix/common.nix` *(+48/-42)*
+- `nix/package.nix` *(+0/-117)*
+- `nix/pnpm-deps-hash.txt` *(+1/-1)*
+- `nix/server-runtime.nix` *(+61/-0)*
+- `nix/stage-tamagotchi.nix` *(+130/-0)*
+- `packages/provider-inference/src/providers/cloud/google-gemini-audio-speech/index.test.ts` *(+57/-6)*
+- `packages/provider-inference/src/providers/cloud/google-gemini-audio-speech/index.ts` *(+10/-6)*
+- `packages/stage-ui/src/stores/mcp-tool-bridge.ts` *(+3/-0)*
+- `packages/stage-ui/src/tools/mcp.test.ts` *(+20/-1)*
+- `packages/stage-ui/src/tools/mcp.ts` *(+31/-6)*
+- `uno.config.ts` *(+16/-1)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 1 file(s) (+4/-1)
+- `packages/stage-pages/src/pages/settings/providers/speech/google-gemini-audio-speech.vue` *(+4/-1)*
+
+### 📬 Upstream Activity Radar
+#### 🆕 New Items Opened (3)
+- [PR] [#3553](https://github.com/moeru-ai/airi/pull/3553) `fix(deps): update ONNX Runtime Node to restore Linux installs` by **@nekomeowww** *(2 comments)*
+- [PR] [#1839](https://github.com/moeru-ai/airi/pull/1839) `feat: integrate Fish Audio TTS provider with remote search` by **@0xSelenicDove** *(51 comments)*
+- [PR] [#2083](https://github.com/moeru-ai/airi/pull/2083) `feat(stage-tamagotchi): configure ComfyUI generation timeout` by **@0xSelenicDove** *(15 comments)*
+
+#### 💬 Discussion Activity (2)
+- [PR] [#3496](https://github.com/moeru-ai/airi/pull/3496) `feat: integrate computer-use MCP, terminal approval, and conversation compact` — *+39 comments (35 ➔ 74 total)*
+- [PR] [#2313](https://github.com/moeru-ai/airi/pull/2313) `fix(stage-ui): register chat-ingestion consumers on every transport ready` — *+2 comments (13 ➔ 15 total)*
+
+### 👁️ Watched Upstream Monitor
+- [#2634](https://github.com/moeru-ai/airi/pull/2634) `[WIP] feat(cortico-bridge): embed Cortico persona core as AIRI's brain` [Draft] — *(1 comments)*
+  - *Focus*: External Cortico daemon vs in-process native memory; track maintainer reaction to 2-process / web breakage
+- [#2672](https://github.com/moeru-ai/airi/pull/2672) `refactor(stage-ui): bind conversations to window-local characters` [Draft] — *(48 comments)*
+  - *Focus*: Window-local character selection, conversation scoping, standalone card profile page, shared CharacterCard
+- [#2541](https://github.com/moeru-ai/airi/pull/2541) `Telltworose/feat/drop in plugins` [OPEN] — *(59 comments)*
+  - *Focus*: MCP stdio child processes & card-level tool scoping; track author rebase and explanation to maintainers regarding deleted in-process loader
+- [#2290](https://github.com/moeru-ai/airi/pull/2290) `feat(server): stream official ASR over WebSocket` [OPEN] — *(59 comments)*
+  - *Focus*: Official ASR streaming over WebSocket vs OpenAI-compatible HTTP SSE; track rebase and backend transport decisions
+- [PR] [#2120](https://github.com/moeru-ai/airi/pull/2120) `refactor(stage-pages): rebuild AIRI Card editor` [CLOSED] — *(41 comments)*
+  - *Focus*: Card editor overhaul in stage-pages, dirty draft protection, route vs modal lifecycles
+- [PR] [#2980](https://github.com/moeru-ai/airi/pull/2980) `feat(stage-ui,stage-pages): add voiceprint enrollment` [MERGED] — *(15 comments)*
+  - *Focus*: Local speaker diarization & CAM++ voiceprint enrollment; track worker bundling, enrollment UX, and WASM performance for fork port
+- [PR] [#2552](https://github.com/moeru-ai/airi/pull/2552) ` add bilingual subtitles` [Draft] — *(36 comments)*
+  - *Focus*: Bilingual subtitle rendering in stage overlays; monitor for closure/merge to evaluate for fork adoption
+- [PR] [#3000](https://github.com/moeru-ai/airi/pull/3000) `feat(memory-eval): add identity-continuity evaluation package` [OPEN] — *(126 comments)*
+  - *Focus*: Mathematical metrics (Wasserstein-1, GMM BIC bimodality, fixed-point operator) for persona continuity during long-turn memory compression; monitor maintainer triage and package boundary placement
+- [PR] [#3049](https://github.com/moeru-ai/airi/pull/3049) `fix(stage-shared): parse Electron punctuation accelerators` [MERGED] — *(3 comments)*
+  - *Focus*: Global shortcut punctuation mapping; tracked for proposal-global-shortcuts.md piggyback
+- [PR] [#3121](https://github.com/moeru-ai/airi/pull/3121) `fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image` [MERGED] — *(20 comments)*
+  - *Focus*: Chromium canvas WebP-to-PNG decoder via Eventa contract; companion tool to computer_use squatted in fork capability packs. Monitor where upstream lands upon closure.
+- [PR] [#3468](https://github.com/moeru-ai/airi/pull/3468) `feat(ui): use generated beam avatars as the default user avatar` [MERGED] — *(3 comments)*
+  - *Focus*: Procedural beam avatars with dynamic chromatic hue & user profile identity; tracked for selective port per docs/design-procedural-beam-avatars-and-user-profile-identity.md
+- [PR] [#3472](https://github.com/moeru-ai/airi/pull/3472) `fix(stage-layouts): safely fallback undefined route.meta in settings layout (#3220)` [OPEN] — *(5 comments)*
+  - *Focus*: Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell
+
+---
 ## [2026-11-18] Upstream Delta: `473112a3..b3a6d607` (1 commits, 7 files, 11 update(s))
 
 ### 🎯 Executive Highlights
