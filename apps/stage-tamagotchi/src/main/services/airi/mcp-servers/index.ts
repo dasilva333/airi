@@ -21,6 +21,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { defineInvokeHandler } from '@moeru/eventa'
+import { errorMessageFrom } from '@moeru/std'
 import { app, dialog, shell } from 'electron'
 
 import {
@@ -135,20 +136,12 @@ function parseQualifiedToolName(name: string) {
   }
 }
 
-function resolveFallbackToolName(toolName: string): string | undefined {
-  const normalizedTransportPrefix = toolName
-    .replace(/^\.(?:stdio|stdo)::/, '')
-    .replace(/^(?:stdio|stdo)::/, '')
-  if (normalizedTransportPrefix !== toolName) {
-    return normalizedTransportPrefix
+function failedBeforeDispatchResult(error: unknown): ElectronMcpCallToolResult {
+  return {
+    dispatchOutcome: 'failed_before_dispatch',
+    isError: true,
+    content: [{ type: 'text', text: errorMessageFrom(error) ?? 'Unknown error.' }],
   }
-
-  const lastSeparatorIndex = toolName.lastIndexOf(toolNameSeparator)
-  if (lastSeparatorIndex <= 0 || lastSeparatorIndex === toolName.length - toolNameSeparator.length) {
-    return undefined
-  }
-
-  return toolName.slice(lastSeparatorIndex + toolNameSeparator.length)
 }
 
 async function closeSession(session: McpServerSession) {
@@ -382,47 +375,32 @@ export function createMcpStdioManager(): McpStdioManager {
   }
 
   const callTool = async (payload: ElectronMcpCallToolPayload): Promise<ElectronMcpCallToolResult> => {
-    const { serverName, toolName } = parseQualifiedToolName(payload.name)
+    let qualifiedToolName: ReturnType<typeof parseQualifiedToolName>
+    try {
+      qualifiedToolName = parseQualifiedToolName(payload.name)
+    }
+    catch (error) {
+      return failedBeforeDispatchResult(error)
+    }
+
+    const { serverName, toolName } = qualifiedToolName
     log.withFields({ serverName, toolName }).log('calling mcp tool')
 
     const session = sessions.get(serverName)
     if (!session) {
       log.withFields({ serverName }).error('mcp server is not running')
-      throw new Error(`mcp server is not running: ${serverName}`)
+      return failedBeforeDispatchResult(new Error(`mcp server is not running: ${serverName}`))
     }
 
-    let result
-    try {
-      result = await session.client.callTool({
-        name: toolName,
-        arguments: payload.arguments ?? {},
-      }, undefined, {
-        timeout: mcpRequestTimeoutMsec,
-        maxTotalTimeout: mcpRequestMaxTotalTimeoutMsec,
-      })
-    }
-    catch (error) {
-      const fallbackToolName = resolveFallbackToolName(toolName)
-      if (!fallbackToolName || fallbackToolName === toolName) {
-        throw error
-      }
+    const result = await session.client.callTool({
+      name: toolName,
+      arguments: payload.arguments ?? {},
+    }, undefined, {
+      timeout: mcpRequestTimeoutMsec,
+      maxTotalTimeout: mcpRequestMaxTotalTimeoutMsec,
+    })
 
-      log.withFields({
-        serverName,
-        requestedToolName: toolName,
-        fallbackToolName,
-      }).warn('retrying mcp tool call with normalized tool name')
-
-      result = await session.client.callTool({
-        name: fallbackToolName,
-        arguments: payload.arguments ?? {},
-      }, undefined, {
-        timeout: mcpRequestTimeoutMsec,
-        maxTotalTimeout: mcpRequestMaxTotalTimeoutMsec,
-      })
-    }
-
-    const normalized: ElectronMcpCallToolResult = {}
+    const normalized: ElectronMcpCallToolResult = { dispatchOutcome: 'response_received' }
     if ('content' in result && Array.isArray(result.content)) {
       normalized.content = result.content as Array<Record<string, unknown>>
     }

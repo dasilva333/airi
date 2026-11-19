@@ -76,4 +76,93 @@ describe('mCP builtin tools', () => {
       servers: ['open-websearch'],
     })
   })
+
+  it('marks tool call as failed_before_dispatch when tool is not permitted', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = []
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'terminal::exec', parameters: [] },
+      { messages: [], toolCallId: 'call-unpermitted' },
+    )
+
+    expect(result).toMatchObject({
+      dispatchOutcome: 'failed_before_dispatch',
+      isError: true,
+    })
+  })
+
+  it('marks tool call as failed_before_dispatch when bridge is missing', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = ['mcp']
+    clearMcpToolBridge()
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'terminal::exec', parameters: [] },
+      { messages: [], toolCallId: 'call-no-bridge' },
+    )
+
+    expect(result).toMatchObject({
+      dispatchOutcome: 'failed_before_dispatch',
+      isError: true,
+      content: [{ type: 'text', text: 'MCP tool bridge is not available in this runtime.' }],
+    })
+  })
+
+  it('sets dispatchOutcome to response_received on successful call', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = ['mcp']
+    const mockBridge: McpToolBridge = {
+      listTools: vi.fn().mockResolvedValue([
+        {
+          serverName: 'terminal',
+          name: 'terminal::exec',
+          toolName: 'exec',
+          inputSchema: { type: 'object' },
+        },
+      ]),
+      callTool: vi.fn().mockResolvedValue({
+        content: [{ type: 'text', text: 'ok' }],
+      }),
+      getRuntimeStatus: vi.fn(),
+    }
+    setMcpToolBridge(mockBridge)
+
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'terminal::exec', parameters: [{ name: 'cmd', value: 'ls' }] },
+      { messages: [], toolCallId: 'call-success' },
+    )
+
+    expect(result).toEqual({
+      dispatchOutcome: 'response_received',
+      content: [{ type: 'text', text: 'ok' }],
+    })
+  })
+
+  it('marks tool call as outcome_unknown when transport throws', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = ['mcp']
+    const mockBridge: McpToolBridge = {
+      listTools: vi.fn().mockResolvedValue([
+        {
+          serverName: 'terminal',
+          name: 'terminal::exec',
+          toolName: 'exec',
+          inputSchema: { type: 'object' },
+        },
+      ]),
+      callTool: vi.fn().mockRejectedValue(new Error('Connection timed out')),
+      getRuntimeStatus: vi.fn(),
+    }
+    setMcpToolBridge(mockBridge)
+
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'terminal::exec', parameters: [{ name: 'cmd', value: 'ls' }] },
+      { messages: [], toolCallId: 'call-timeout' },
+    )
+
+    expect(result).toEqual({
+      dispatchOutcome: 'outcome_unknown',
+      isError: true,
+      content: [{ type: 'text', text: 'Connection timed out' }],
+    })
+  })
 })

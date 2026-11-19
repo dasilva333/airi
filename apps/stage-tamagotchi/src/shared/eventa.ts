@@ -330,11 +330,14 @@ export interface ElectronMcpCallToolPayload {
   arguments?: Record<string, unknown>
 }
 
+export type McpDispatchOutcome = 'response_received' | 'failed_before_dispatch' | 'outcome_unknown'
+
 export interface ElectronMcpCallToolResult {
   content?: Array<Record<string, unknown>>
   structuredContent?: Record<string, unknown>
   toolResult?: unknown
   isError?: boolean
+  dispatchOutcome?: McpDispatchOutcome
 }
 
 export const electronMcpOpenConfigFile = defineInvokeEventa<{ path: string }>('eventa:invoke:electron:mcp:open-config-file')

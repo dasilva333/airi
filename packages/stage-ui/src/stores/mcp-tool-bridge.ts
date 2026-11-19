@@ -11,11 +11,14 @@ export interface McpCallToolPayload {
   arguments?: Record<string, unknown>
 }
 
+export type McpDispatchOutcome = 'response_received' | 'failed_before_dispatch' | 'outcome_unknown'
+
 export interface McpCallToolResult {
   content?: Array<Record<string, unknown>>
   structuredContent?: Record<string, unknown>
   toolResult?: unknown
   isError?: boolean
+  dispatchOutcome?: McpDispatchOutcome
 }
 
 export interface McpHttpServerConfig {

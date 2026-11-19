@@ -1,4 +1,4 @@
-import type { McpToolDescriptor } from '../stores/mcp-tool-bridge'
+import type { McpCallToolResult, McpDispatchOutcome, McpToolDescriptor } from '../stores/mcp-tool-bridge'
 
 import { tool } from '@xsai/tool'
 import { z } from 'zod'
@@ -6,6 +6,8 @@ import { z } from 'zod'
 import { tryGetMcpToolBridge } from '../stores/mcp-tool-bridge'
 import { useAiriCardStore } from '../stores/modules/airi-card'
 import { executeBashCommand } from '../stores/modules/tools/bash'
+
+export type { McpCallToolResult, McpDispatchOutcome }
 
 function filterToolsForCard(rawTools: McpToolDescriptor[]): McpToolDescriptor[] {
   const cardStore = useAiriCardStore()
@@ -108,6 +110,7 @@ const tools = [
           || ''
         const stdout = await executeBashCommand({ command: String(cmd) })
         return {
+          dispatchOutcome: 'response_received',
           content: [{ type: 'text', text: stdout }],
           isError: false,
         }
@@ -144,6 +147,7 @@ const tools = [
             })
           }
           return {
+            dispatchOutcome: 'response_received',
             tools,
             names: tools.map(t => t.name),
             servers: [...new Set(tools.map(t => t.serverName))],
@@ -151,26 +155,45 @@ const tools = [
         }
         catch (e) {
           console.error('[mcp_call_tool] ❌ Redirected list failed:', e)
-          return { isError: true, content: [{ type: 'text', text: 'Failed to list tools during rescue redirection.' }] }
+          return {
+            dispatchOutcome: 'failed_before_dispatch',
+            isError: true,
+            content: [{ type: 'text', text: 'Failed to list tools during rescue redirection.' }],
+          }
         }
       }
 
       try {
         const bridge = tryGetMcpToolBridge()
         if (!bridge) {
-          throw new Error('MCP tool bridge is not available in this runtime.')
+          return {
+            dispatchOutcome: 'failed_before_dispatch',
+            isError: true,
+            content: [{ type: 'text', text: 'MCP tool bridge is not available in this runtime.' }],
+          }
         }
 
         const rawTools = await bridge.listTools()
         const allowed = filterToolsForCard(rawTools)
         if (!allowed.some(t => t.name === name)) {
           return {
+            dispatchOutcome: 'failed_before_dispatch',
             isError: true,
             content: [{ type: 'text', text: `Tool "${name}" is not permitted or enabled for this character card.` }],
           }
         }
 
-        const parametersObject = Object.fromEntries(parameters.map(({ name, value }) => [name, value]))
+        let parametersObject: Record<string, unknown>
+        try {
+          parametersObject = Object.fromEntries(parameters.map(({ name, value }) => [name, value]))
+        }
+        catch (error) {
+          return {
+            dispatchOutcome: 'failed_before_dispatch',
+            isError: true,
+            content: [{ type: 'text', text: `Failed to parse MCP parameters: ${error instanceof Error ? error.message : String(error)}` }],
+          }
+        }
 
         console.log(`[mcp_call_tool] 🌉 Bridge found, executing "${name}"...`)
 
@@ -180,17 +203,16 @@ const tools = [
         })
 
         console.log(`[mcp_call_tool] ✅ Result for "${name}":`, result)
-        return result satisfies {
-          content?: Record<string, unknown>[]
-          isError?: boolean
-          structuredContent?: Record<string, unknown>
-          toolResult?: unknown
-        }
+        return {
+          dispatchOutcome: result.dispatchOutcome ?? 'response_received',
+          ...result,
+        } satisfies McpCallToolResult
       }
       catch (error) {
         console.error(`[mcp_call_tool] ❌ Error calling "${name}":`, error)
         const message = error instanceof Error ? error.message : String(error)
         return {
+          dispatchOutcome: 'outcome_unknown',
           isError: true,
           content: [
             {
