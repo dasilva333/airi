@@ -21,7 +21,7 @@ import { debounce, throttle } from 'es-toolkit'
 
 import icon from '../../../../resources/icon.png?asset'
 
-import { baseUrl, load } from '../../libs/electron/location'
+import { baseUrl, load, withHashRoute } from '../../libs/electron/location'
 import { transparentWindowConfig } from '../shared'
 import { ensureWindowInVisibleBounds } from '../shared/display'
 import { setupMainWindowElectronInvokes } from './rpc/index.electron'
@@ -160,7 +160,7 @@ export async function setupMainWindow(params: {
     return { action: 'deny' }
   })
 
-  load(window, baseUrl(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'renderer')))
+  load(window, withHashRoute(baseUrl(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'renderer')), '/'))
 
   await setupMainWindowElectronInvokes({
     window,

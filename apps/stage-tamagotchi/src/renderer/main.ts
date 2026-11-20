@@ -46,7 +46,14 @@ const router = createRouter({
 // Ground rule: a settings window must never fall through to the Control Strip
 // ('/') when backing out of its root. Declared via route meta so individual
 // layouts don't string-match `route.path === '/settings'`.
+// Conversely, the Control Strip window (booted at '/') must never navigate away
+// to another surface (e.g. '/settings/*' or '/actor') inside its 48px pill window.
+const initialRouteHash = typeof window !== 'undefined' ? (window.location.hash || '').split('?')[0] : ''
+const bootedAsControlStrip = initialRouteHash === '' || initialRouteHash === '#' || initialRouteHash === '#/'
+
 router.beforeEach((to, from) => {
+  if (bootedAsControlStrip && to.path !== '/')
+    return false
   if (to.path === '/modules/artistry')
     return '/settings/modules/artistry'
   if (from.meta?.rootOfSettings && to.path === '/')

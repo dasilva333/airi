@@ -9,13 +9,14 @@
  * window event, because the settings window is a separate BrowserWindow that the
  * strip's renderer cannot navigate. On web the router navigates in place.
  */
+import { isStageTamagotchi } from '@proj-airi/stage-shared'
 import { useRouter } from 'vue-router'
 
 export function useControlStripSettingsRoute() {
   const router = useRouter()
 
   function openSettingsRoute(route: string) {
-    if (typeof window !== 'undefined' && (window as any).electron) {
+    if (isStageTamagotchi() || (typeof window !== 'undefined' && (window as any).electron)) {
       window.dispatchEvent(new CustomEvent('control-strip:open-settings', {
         detail: { route },
       }))

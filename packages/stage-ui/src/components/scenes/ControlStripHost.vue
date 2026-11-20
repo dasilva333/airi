@@ -11,7 +11,7 @@ import { useElectronWindowResizeStateEvent } from '@proj-airi/electron-vueuse'
 import { createLive2DLipSync } from '@proj-airi/model-driver-lipsync'
 import { wlipsyncProfile } from '@proj-airi/model-driver-lipsync/shared/wlipsync'
 import { alignSpokenSentences, createPlaybackManager, createSpeechPipeline } from '@proj-airi/pipelines-audio'
-import { debug } from '@proj-airi/stage-shared'
+import { debug, isStageTamagotchi } from '@proj-airi/stage-shared'
 import { useLive2d } from '@proj-airi/stage-ui-live2d'
 import { useMmd } from '@proj-airi/stage-ui-mmd'
 import { useSpine } from '@proj-airi/stage-ui-spine'
@@ -315,7 +315,13 @@ const displayModelsStore = useDisplayModelsStore()
 
 const resizeStateEventName = useElectronWindowResizeStateEvent()
 const isWindowResizing = ref(false)
-const isElectron = computed(() => typeof window !== 'undefined' && !!(window as any).electron)
+// NOTICE: Structural desktop-vs-web host branching MUST include compile-time `isStageTamagotchi()`.
+// Relying solely on runtime `window.electron` causes the desktop Control Strip window to fall
+// back to web-mode `<RendererStage>` if a dev reload hits while preload is missing or rebuilding,
+// rendering a miniature actor stage inside the 48px strip window. Keep `hasElectronBridge` strictly
+// for Electron IPC guards.
+const hasElectronBridge = computed(() => typeof window !== 'undefined' && !!(window as any).electron)
+const isElectronHost = computed(() => isStageTamagotchi() || hasElectronBridge.value)
 function handleResizeStateChange(event: Event) {
   const customEvent = event as CustomEvent<{ active?: boolean }>
   isWindowResizing.value = !!customEvent.detail?.active
@@ -374,7 +380,7 @@ const emotionsQueue = createQueue<EmotionPayload>({
       const duration = ctx.data.duration
 
       // Forward ACT emotion cues to Stage-Mate sidecar if enabled
-      if (stageMateEnabled.value && isElectron.value) {
+      if (stageMateEnabled.value && hasElectronBridge.value) {
         import('@proj-airi/electron-vueuse').then(({ useElectronEventaInvoke }) => {
           import('@proj-airi/stage-shared').then(({ electronStageMateTriggerExpression }) => {
             const triggerExpr = useElectronEventaInvoke(electronStageMateTriggerExpression)
@@ -1911,7 +1917,7 @@ function startLipSyncLoop() {
       mouthOpenSize.value = live2dLipSync.value.getMouthOpen()
     }
 
-    if (stageMateEnabled.value && isElectron.value) {
+    if (stageMateEnabled.value && hasElectronBridge.value) {
       const now = performance.now()
       const curRms = mouthOpenSize.value
       if (now - lastStageMateLipSyncTime > 33 || (curRms === 0 && lastStageMateRms > 0)) {
@@ -2267,8 +2273,12 @@ if (typeof window !== 'undefined') {
 
 onMounted(() => {
   // The Electron control strip renders its model in a separate actor window.
-  if (isElectron.value)
+  if (isElectronHost.value) {
     state.value = 'mounted'
+    if (!hasElectronBridge.value) {
+      console.error('[ControlStripHost] Desktop host mounted without window.electron preload bridge; keeping Control Strip mode instead of falling back to RendererStage.')
+    }
+  }
 
   void customVrmAnimationsStore.loadCustomAnimations()
 })
@@ -2313,7 +2323,7 @@ defineExpose({
 <template>
   <div :class="['relative h-full w-full']">
     <!-- Render the model stage directly in the host if we are in the web browser (non-Electron) -->
-    <div v-if="!isElectron" class="absolute inset-0 z-0">
+    <div v-if="!isElectronHost" class="absolute inset-0 z-0">
       <RendererStage
         v-model:state="state"
         :paused="paused"
@@ -2331,10 +2341,10 @@ defineExpose({
     <div v-else :class="['relative h-full w-full']" />
 
     <!-- In-DOM Draggable Stage Widgets Overlay (Non-Electron Web / Mobile Stage) -->
-    <StageWidgetsContainer v-if="!isElectron" />
+    <StageWidgetsContainer v-if="!isElectronHost" />
 
     <!-- Floating Modular Control Strip Overlay -->
-    <div v-if="isElectron" class="pointer-events-none absolute inset-0 z-50 overflow-hidden">
+    <div v-if="isElectronHost" class="pointer-events-none absolute inset-0 z-50 overflow-hidden">
       <ControlStrip ref="controlStripRef" />
     </div>
   </div>

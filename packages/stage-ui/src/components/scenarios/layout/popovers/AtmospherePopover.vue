@@ -9,16 +9,16 @@
 import { isStageTamagotchi } from '@proj-airi/stage-shared'
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
 import StripPopover from '../StripPopover.vue'
 
+import { useControlStripSettingsRoute } from '../../../../composables/use-control-strip-settings-route'
 import { ATMOSPHERE_PRESETS } from '../../../../constants/atmosphere'
 import { useBackgroundStore } from '../../../../stores/background'
 
 const emit = defineEmits<{ close: [] }>()
 
-const router = useRouter()
+const { openSettingsRoute } = useControlStripSettingsRoute()
 const backgroundStore = useBackgroundStore()
 const {
   activeAtmosphereId,
@@ -69,7 +69,7 @@ const miniBackgrounds = computed(() => {
 
 function openSceneSettings() {
   emit('close')
-  void router.push('/settings/scene')
+  openSettingsRoute('/settings/scene')
 }
 </script>
 

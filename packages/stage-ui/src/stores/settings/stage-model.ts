@@ -1,5 +1,6 @@
 import type { DisplayModel } from '../display-models'
 
+import { isStageTamagotchi } from '@proj-airi/stage-shared'
 import { useLocalStorageManualReset } from '@proj-airi/stage-shared/composables'
 import { refManualReset, useEventListener } from '@vueuse/core'
 import { acceptHMRUpdate, defineStore } from 'pinia'
@@ -128,9 +129,12 @@ export const useSettingsStageModel = defineStore('settings-stage-model', () => {
     try {
       const model = await displayModelsStore.getDisplayModel(selectedModelId)
 
-      const isControlStrip = typeof window !== 'undefined' && (window as any).electron && (
-        window.location.hash === '#/'
-        || window.location.hash === ''
+      const routeHash = typeof window !== 'undefined' ? (window.location.hash || '').split('?')[0] : ''
+      const isElectronRuntime = isStageTamagotchi() || (typeof window !== 'undefined' && !!(window as any).electron)
+      const isControlStrip = typeof window !== 'undefined' && isElectronRuntime && (
+        routeHash === '#/'
+        || routeHash === '#'
+        || routeHash === ''
       )
 
       if (isControlStrip) {

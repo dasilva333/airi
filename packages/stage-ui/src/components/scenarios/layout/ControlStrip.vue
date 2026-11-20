@@ -161,7 +161,8 @@ const { selfies, selfieCountdown, triggerSelfie, selectSelfieBackground } = useC
 const hoveredButtonId = ref<string | null>(null)
 const popoverRef = ref<HTMLElement | null>(null)
 
-const isElectron = computed(() => typeof window !== 'undefined' && !!(window as any).electron)
+const hasElectronBridge = computed(() => typeof window !== 'undefined' && !!(window as any).electron)
+const isElectron = computed(() => isStageTamagotchi() || hasElectronBridge.value)
 
 // Shell geometry: auto-hide tab state, hover expansion, popover placement, strip
 // length and container positioning. `activePopover` stays owned here — the
@@ -192,7 +193,7 @@ watch(gunslingerStance, async (stance) => {
   if (stance === lastDispatchedStance)
     return
   lastDispatchedStance = stance
-  if (isElectron.value) {
+  if (hasElectronBridge.value) {
     try {
       const { useElectronEventaInvoke } = await import('@proj-airi/electron-vueuse')
       const { electronStageMateSetWeapon } = await import('@proj-airi/stage-shared')
