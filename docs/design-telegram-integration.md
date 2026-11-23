@@ -3,10 +3,11 @@
 **Status:** Proposed Architecture & Design Specification
 **Target Workspaces:** `apps/stage-tamagotchi` (Local Service) & `apps/stage-edge` (Cloud Relay Worker)
 
-**Related Documents:**
+**Related Documents & Upstream References:**
 - [`design-cloud-relay.md`](./design-cloud-relay.md) — Universal Cloud Relay architecture & Cloudflare Edge KV memory model.
 - [`feat-discord-revamp.md`](./feat-discord-revamp.md) — In-process messaging platform service pattern & interactive component UX.
 - [`design-discord-context-routing.md`](./design-discord-context-routing.md) — Multi-user channel context isolation & ACL permission matrix.
+- [**Upstream PR #3561 (Commit `9feb20e74`)**](https://github.com/moeru-ai/airi/pull/3561) — `refactor(telegram-bot): remove explicit any types`. Type-safety hardening in `@proj-airi/telegram-bot`: recursive `LoopStep` return type on bot loop handlers, unhandled rejection error guards, and deletion of unused dead completion history models (`chat-completions-history.ts`).
 
 ---
 
@@ -457,6 +458,13 @@ When developing locally inside `apps/stage-tamagotchi` without a Cloudflare Tunn
 │ Phase 5: Deprecate Legacy `services/telegram-bot/` (Remove Docker/Postgres)│
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### 11.1 Upstream Modernization Reference (PR #3561 Adoption Candidate)
+
+When implementing the local Telegram bot service or modernizing the `@proj-airi/telegram-bot` package, adopt the type safety and cleanup patterns from **Upstream PR #3561 (`9feb20e74`)**:
+- **Strict Bot Loop Typing**: Replace legacy `Promise<any>` return types on `handleLoopStep` with a strongly typed recursive `LoopStep` union.
+- **Dead Model Pruning**: Strip obsolete `chat-completions-history.ts` persistence paths and prune stale ESLint suppressions.
+- **Error Cause Guards**: Harden unhandled rejection handlers by checking error causes via `instanceof Error`.
 
 ## Relevant Skills
 
