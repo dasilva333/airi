@@ -385,6 +385,11 @@ The catalog contains 78 discoverable skills. Desktop chatbox and interaction pip
 - **Key Paths**: `.agents/skills/airi-infra-library-references/SKILL.md`, `references/` (`unocss.md`, `tsdown.md`, `pnpm.md`, `vueuse.md`, `prose.md`), `uno.config.ts`, `packages/ui/`.
 - **Content**: Router loading one reference per task; UnoCSS grouped class arrays with attributify banned, `useDark({ disableTransition: false })`, ManualReset storage semantics for Control Strip layouts, Chromatic-over-hex theming, scoped pnpm workspace commands, tsdown external/dep rules, and prose limits with user-centric release framing. Domain behavior stays in peer skills.
 
+#### 4.10 `airi-enforce-rules-for-ai-tone`
+- **Target Domain**: Eliminating AI Boilerplate, Robot Tone & Machine Artifacts.
+- **Key Paths**: `.agents/skills/airi-enforce-rules-for-ai-tone/SKILL.md`, `packages/i18n/`, documentation, PR/commit text.
+- **Content**: Enforcing rules against AI-generated style markers across English and Chinese texts. Strips developmental leftovers, empty reassurance padding, inflated metaphors, connective chains ("不仅……更……", "进行", "闭环"), unnecessary decorative emoji/symbols, and vague consensus claims. Ensures strings read naturally for end users.
+
 ---
 
 ### 🟠 Phase 5: Feature-Dense UI Surfaces

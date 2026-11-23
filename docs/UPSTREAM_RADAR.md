@@ -35,6 +35,1009 @@
 
 <!-- RADAR_ENTRIES -->
 
+## [2026-11-23] Upstream Delta: `9feb20e7..78de023f` (9 commits, 212 files, 19 update(s))
+
+### 🎯 Executive Highlights
+**Core Developments**: Upstream landed 9 commits across 212 files and registered 19 PR/Issue updates (12 new, 4 status changes, 3 discussion updates).
+1. **Computer-Use Closed Auto-Approval Cage** (PR #3557, commit `2d2d3c23e` by @3361559784 — MERGED): Merged a massive 4,300+ line security overhaul for desktop automation (`stage-tamagotchi`), introducing closed auto-approval policies, auto-review client, approval grant mode pickers, and terminal approval contracts for MCP tools. Author @3361559784 followed up immediately with 4 new PRs (#3577, #3578, #3579, #3580) hardening budget reservation, verification assertions, dispatch confirmation, and context token measurement.
+2. **Stage Web Floating Character Rail** (PR #3584, commit `78de023f6` by @RainbowBird — MERGED): Introduced a floating translucent character rail capsule on the left side of the `stage-web` canvas (`CharacterRail.vue`), expanding from avatars-only to full names on hover/focus, backed by new ADR `docs/ai/adr/2026-11-23-floating-character-rail.md`.
+3. **Character-Scoped Conversation Isolation** (PR #3583, commit `5f83a2f93` by @RainbowBird — MERGED): Simplified `sessions-list.vue` and `sessions-view-store.ts` by removing character filter chips and binding conversations strictly to the currently selected character from the rail.
+4. **Photon iMessage Channel Integration** (PR #3558, commit `6ad0a70c1` by @Rin — MERGED): Added a new standalone `integrations/photon-bot` package powered by the commercial Photon Socket.IO stream and REST API, enabling turn-based plain text chatting with AIRI over shared iMessage lines, complete with a Stage UI settings page (`/settings/modules/messaging-photon`).
+5. **Server Route Response Typing & Anti-`c.json` Enforcement** (PR #3582, commit `c87461ea5` by @RainbowBird — MERGED): Migrated `server/packages/http-error-shared` into `http-shared`, typed success responses across 110+ backend routes (Apple IAP, Stripe, RevenueCat, LLM routing), and added an ESLint rule forbidding raw `c.json()` in Hono routes.
+6. **Streaming Official TTS Pipeline** (PR #3586 by @luoling8192 — OPEN): Proposes streaming official TTS audio directly to stage playback across `api-server`, `stage-ui`, `audio`, and `core-agent`.
+7. **Animated Flux Account Usage & Heatmaps** (PR #3173, commit `042eb5e3b` & PR #3581, commit `30cab2df2` by @Lulu — MERGED): Completed upstream's hosted billing UI overhaul with animated Flux usage charts, transaction ledgers, and heatmap highlight alignment.
+
+**Discussion & Community Buzz**:
+- **PR #3557** (`feat(stage-tamagotchi): add a closed Auto approval cage`): +3 new comments, **50 comments total** — Intense deliberation around computer-use safety policies, auto-review client logic, and desktop execution safety prior to landing.
+- **PR #3558** (`feat(photon-bot,stage-ui): add Photon iMessage integration and settings page`): +3 new comments, **16 comments total** — Review on idempotency keys, Socket.IO cursor tracking, and session isolation prior to landing.
+- **PR #3573** (`fix(stage-ui): keep an empty earlier recording from blocking a send`): +1 new comment, 2 total (`OPEN ➔ CLOSED`).
+- **Watched Radar Monitored Items**:
+  - **PR #3000** (`feat(memory-eval): add identity-continuity evaluation package`): **126 comments** — High-level ongoing mathematical discussion around Wasserstein-1 metric and GMM BIC bimodality for split-persona detection during long-term memory compression.
+  - **PR #3121** (`fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image`): **20 comments (OPEN ➔ MERGED)** — Offscreen Chromium canvas WebP decoder for OS screenshot tools.
+  - **PR #2541** (`Telltworose/feat/drop in plugins`): **59 comments** (Open, Changes Requested).
+  - **PR #2290** (`feat(server): stream official ASR over WebSocket`): **59 comments** (Open, Changes Requested).
+  - **PR #2672** (`refactor(stage-ui): bind conversations to window-local characters`): **48 comments** (Draft).
+
+**Cherry-Pick Candidates**:
+1. **PR #3580 — Context Token Measurement on Provider Requests**: 🔍 **Provider / LLM Context Hygiene Candidate**. Measures context tokens directly on provider requests, which could enhance our token budgeting and prefix-cache tracking in `useLLM` dispatch. (Monitor PR progression).
+2. **PR #3585 — Diagnostic Logging for Empty Transcriptions**: 🔍 **Hearing / Audio Diagnostics**. Adds diagnostic shape logging when STT returns empty payloads, useful for troubleshooting silent audio transcription failures in `useHearing`.
+3. **PR #3121 — Offscreen Chromium Canvas WebP Decoder**: 🟢 **Capability Pack Decoder Seam (MERGED)**. Pure Chromium canvas WebP-to-PNG decoder via Eventa contract (`shared/eventa/webp-decoder.ts`). Squatted in fork capability packs (`docs/design-capability-packs.md`); ready for inspection if extending screenshot ingestion.
+4. **Component Reference: `CharacterRail.vue` (Commit `78de023f6` / PR #3584)**: 🎨 **UI Reference**. While upstream embeds this as a floating translucent overlay directly over `stage-web`, the pure component implementation (`packages/stage-ui/src/components/misc/character-rail.vue`, +173 lines) has clean hover/focus timing (80ms/200ms) and accessible avatar lists that could inspire desktop workstation sidebar designs or mobile companion drawers.
+*(Auto-rejected: PR #3582 / `c87461ea5` server cloud Hono typing; PR #3173 / `042eb5e3b` Flux billing & usage charts; PR #3586 official hosted TTS streaming; PR #3558 / `6ad0a70c1` external Photon iMessage SaaS relay; PR #3583 / `5f83a2f93` stripping conversation filter chips).*
+
+**Divergence / Collision Warnings**:
+1. **`apps/stage-tamagotchi/src/renderer/components/InteractiveArea.vue` (PR #3557 / Commit `2d2d3c23e`)**: ⚠️ **Critical Collision Alert**. Upstream added approval mode picker and review run integrations into `InteractiveArea.vue`. In `dasilva333/airi`, `InteractiveArea.vue` is decoupled into the opaque desktop chat workspace and stripped of floating stage hacks. Any upstream merge touching `InteractiveArea.vue` will cause heavy conflicts.
+2. **`packages/stage-ui/src/stores/chat.ts` (PR #3557 / Commit `2d2d3c23e`)**: ⚠️ **High Collision**. Upstream touched `chat.ts` to wire auto-approval review runners. Our fork's `chat.ts` has diverged significantly with multi-actor `<|ACTOR|>` token routing, Eight Pillars memory injection, and dynamic staging.
+3. **`apps/stage-tamagotchi/src/main/index.ts` (PR #3557 / Commit `2d2d3c23e`)**: ⚠️ **High Collision**. Upstream wired computer-use action managers, auto-review clients, and window context helpers in Electron main. In our fork, `main/index.ts` is cleanly structured around injeca services and decoupled window hosts (`windows/main`, `windows/stage`, `windows/chat`).
+4. **`packages/stage-ui/src/components/scenarios/chat/components/sessions-list.vue` (PR #3583 / Commit `5f83a2f93`)**: ⚠️ **Architectural Divergence**. Upstream removed character chip filtering (-183 lines) to enforce 1:1 rail scoping. Merging upstream changes to session components would strip fork multi-character navigation capabilities.
+
+### 📋 Upstream Commits
+- `78de023f6` feat(stage-ui,stage-web): add a floating character rail on the left of the stage (#3584) [#3584](https://github.com/moeru-ai/airi/pull/3584) _(RainbowBird, 2026-11-23)_
+- `5f83a2f93` feat(stage-ui,i18n): show the conversations of the current character only (#3583) [#3583](https://github.com/moeru-ai/airi/pull/3583) _(RainbowBird, 2026-11-23)_
+- `c87461ea5` feat(http-shared): type success responses and forbid c.json in server routes (#3582) [#3582](https://github.com/moeru-ai/airi/pull/3582) _(RainbowBird, 2026-11-23)_
+- `30cab2df2` fix(stage-ui): align Flux heatmap highlights (#3581) [#3581](https://github.com/moeru-ai/airi/pull/3581) _(Lulu, 2026-11-23)_
+- `aecccdeb8` chore(nix): update assets hash (#3576) [#3576](https://github.com/moeru-ai/airi/pull/3576) _(Weathercold, 2026-11-22)_
+- `460c68af4` chore(nix): update pnpmDeps hash (#3575) [#3575](https://github.com/moeru-ai/airi/pull/3575) _(Weathercold, 2026-11-22)_
+- `6ad0a70c1` feat(photon-bot,stage-ui): add Photon iMessage integration and settings page (#3558) [#3558](https://github.com/moeru-ai/airi/pull/3558) _(Rin, 2026-11-23)_
+- `2d2d3c23e` feat(stage-tamagotchi): add a closed Auto approval cage (#3557) [#3557](https://github.com/moeru-ai/airi/pull/3557) _(刘梓恒, 2026-11-23)_
+- `042eb5e3b` feat(api,stage-pages): add animated account usage and separate history (#3173) [#3173](https://github.com/moeru-ai/airi/pull/3173) _(Lulu, 2026-11-22)_
+
+### 🔬 Subsystem Breakdown
+#### Other / Uncategorized (`🔍 inspect`) — 49 file(s) (+3613/-295)
+- `.x18n/check-baseline.json` *(+7/-21)*
+- `eslint.config.ts` *(+58/-38)*
+- `integrations/photon-bot/.env` *(+8/-0)*
+- `integrations/photon-bot/src/adapters/airi-adapter.test.ts` *(+730/-0)*
+- `integrations/photon-bot/src/adapters/airi-adapter.ts` *(+365/-0)*
+- `integrations/photon-bot/src/adapters/inbound-text.test.ts` *(+57/-0)*
+- `integrations/photon-bot/src/adapters/inbound-text.ts` *(+84/-0)*
+- `integrations/photon-bot/src/adapters/reply-text.test.ts` *(+39/-0)*
+- `integrations/photon-bot/src/adapters/reply-text.ts` *(+54/-0)*
+- `integrations/photon-bot/src/config.ts` *(+39/-0)*
+- `integrations/photon-bot/src/index.ts` *(+26/-0)*
+- `integrations/photon-bot/src/photon/client.ts` *(+273/-0)*
+- `integrations/photon-bot/vitest.config.ts` *(+7/-0)*
+- `nix/assets-hash.txt` *(+1/-1)*
+- `nix/pnpm-deps-hash.txt` *(+1/-1)*
+- `packages/scenarios-stage-tamagotchi-electron/src/scenarios/approval-mode-picker.ts` *(+105/-0)*
+- `packages/stage-ui/src/components/misc/character-rail.browser.test.ts` *(+85/-0)*
+- `packages/stage-ui/src/components/misc/character-rail.story.vue` *(+62/-0)*
+- `packages/stage-ui/src/components/misc/character-rail.vue` *(+173/-0)*
+- `packages/stage-ui/src/components/misc/index.ts` *(+1/-0)*
+- `packages/stage-ui/src/components/modules/index.ts` *(+1/-0)*
+- `packages/stage-ui/src/components/modules/messaging-photon.vue` *(+65/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-dialog.browser.test.ts` *(+0/-3)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-dialog.vue` *(+2/-10)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-drawer.browser.test.ts` *(+6/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-drawer.vue` *(+9/-11)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-list.story.vue` *(+15/-22)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-list.vue` *(+21/-162)*
+- `packages/stage-ui/src/components/scenarios/flux/index.ts` *(+2/-0)*
+- `packages/stage-ui/src/components/scenarios/flux/usage-activity-chart.vue` *(+275/-0)*
+- `packages/stage-ui/src/components/scenarios/flux/usage-history.vue` *(+181/-0)*
+- `packages/stage-ui/src/components/scenarios/flux/usage-panel.vue` *(+87/-0)*
+- `packages/stage-ui/src/components/scenarios/flux/usage-stats.test.ts` *(+34/-0)*
+- `packages/stage-ui/src/components/scenarios/flux/usage-stats.ts` *(+108/-0)*
+- `packages/stage-ui/src/composables/text-generation.ts` *(+10/-1)*
+- `packages/stage-ui/src/composables/use-data-maintenance.browser.test.ts` *(+2/-0)*
+- `packages/stage-ui/src/composables/use-data-maintenance.ts` *(+3/-0)*
+- `packages/stage-ui/src/composables/use-modules-list.ts` *(+11/-0)*
+- `packages/stage-ui/src/stores/modules/index.ts` *(+1/-0)*
+- `packages/stage-ui/src/stores/modules/photon.test.ts` *(+82/-0)*
+- `packages/stage-ui/src/stores/modules/photon.ts` *(+56/-0)*
+- `pnpm-workspace.yaml` *(+2/-0)*
+- `services/computer-use-mcp/src/server/action-executor.test.ts` *(+321/-20)*
+- `services/computer-use-mcp/src/server/action-executor.ts` *(+30/-0)*
+- `services/computer-use-mcp/src/server/approved-foreground.ts` *(+20/-0)*
+- `services/computer-use-mcp/src/server/desktop-grounding-actions.ts` *(+73/-4)*
+- `services/computer-use-mcp/src/server/register-tools.ts` *(+9/-1)*
+- `services/computer-use-mcp/src/server/responses.ts` *(+1/-0)*
+- `services/computer-use-mcp/src/types.ts` *(+11/-0)*
+
+#### Documentation & Scaffolding (`⚪ ignore`) — 7 file(s) (+175/-1)
+- `README.md` *(+1/-0)*
+- `docs/README.zh-CN.md` *(+1/-0)*
+- `docs/ai/adr/2026-11-23-floating-character-rail.md` *(+29/-0)*
+- `docs/ai/references/agent-execution-memory.md` *(+1/-1)*
+- `integrations/photon-bot/README.md` *(+121/-0)*
+- `packages/scenarios-stage-tamagotchi-electron/README.md` *(+17/-0)*
+- `packages/stage-ui/README.md` *(+5/-0)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 24 file(s) (+3716/-95)
+- `apps/stage-tamagotchi/src/main/index.ts` *(+31/-15)*
+- `apps/stage-tamagotchi/src/main/libs/electron/window-context.test.ts` *(+3/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/action-manager.test.ts` *(+14/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/action-manager.ts` *(+130/-26)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/auto-policy.test.ts` *(+464/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/auto-policy.ts` *(+614/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/auto-review.test.ts` *(+328/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/auto-review.ts` *(+192/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/requests.test.ts` *(+111/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/requests.ts` *(+39/-13)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/auto-review-client.test.ts` *(+73/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/auto-review-client.ts` *(+33/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.test.ts` *(+388/-5)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.ts` *(+217/-3)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-approval.test.ts` *(+147/-3)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-approval.ts` *(+77/-20)*
+- `apps/stage-tamagotchi/src/renderer/components/InteractiveArea.vue` *(+16/-3)*
+- `apps/stage-tamagotchi/src/renderer/components/approval-grant-mode-picker.vue` *(+4/-5)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/auto-approval-review-run.test.ts` *(+52/-0)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/auto-approval-review-run.ts` *(+39/-0)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/mcp.ts` *(+24/-1)*
+- `apps/stage-tamagotchi/src/shared/auto-approval-review.test.ts` *(+215/-0)*
+- `apps/stage-tamagotchi/src/shared/auto-approval-review.ts` *(+461/-0)*
+- `apps/stage-tamagotchi/src/shared/eventa/terminal-approval.ts` *(+44/-1)*
+
+#### Mobile & Web Platforms (`⚪ ignore / low-priority`) — 1 file(s) (+10/-3)
+- `apps/stage-web/src/pages/index.vue` *(+10/-3)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 4 file(s) (+108/-14)
+- `integrations/photon-bot/package.json` *(+33/-0)*
+- `integrations/photon-bot/tsconfig.json` *(+21/-0)*
+- `packages/stage-ui/package.json` *(+1/-0)*
+- `pnpm-lock.yaml` *(+53/-14)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 6 file(s) (+92/-20)
+- `packages/i18n/src/locales/en/settings.yaml` *(+42/-1)*
+- `packages/i18n/src/locales/en/stage.yaml` *(+0/-7)*
+- `packages/i18n/src/locales/en/tamagotchi/stage.yaml` *(+11/-2)*
+- `packages/i18n/src/locales/zh-Hans/settings.yaml` *(+28/-1)*
+- `packages/i18n/src/locales/zh-Hans/stage.yaml` *(+0/-7)*
+- `packages/i18n/src/locales/zh-Hans/tamagotchi/stage.yaml` *(+11/-2)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 8 file(s) (+110/-405)
+- `packages/stage-pages/README.md` *(+6/-0)*
+- `packages/stage-pages/src/pages/settings/account/account-settings-page.browser.test.ts` *(+2/-0)*
+- `packages/stage-pages/src/pages/settings/account/account-settings-page.vue` *(+11/-4)*
+- `packages/stage-pages/src/pages/settings/flux.browser.test.ts` *(+4/-5)*
+- `packages/stage-pages/src/pages/settings/flux.vue` *(+35/-396)*
+- `packages/stage-pages/src/pages/settings/modules/messaging-photon.vue` *(+17/-0)*
+- `packages/stage-pages/src/pages/settings/usage.vue` *(+34/-0)*
+- `packages/stage-pages/src/settings-search.ts` *(+1/-0)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 2 file(s) (+7/-4)
+- `packages/stage-ui/src/stores/chat.ts` *(+6/-0)*
+- `packages/stage-ui/src/stores/chat/sessions-view-store.ts` *(+1/-4)*
+
+#### Cloud Services, Billing & Auth (`⚪ ignore / rejected in fork (offline-first architecture)`) — 111 file(s) (+747/-265)
+- `server/AGENTS.md` *(+3/-1)*
+- `server/apps/api/AGENTS.md` *(+1/-1)*
+- `server/apps/api/Dockerfile` *(+2/-2)*
+- `server/apps/api/README.md` *(+5/-1)*
+- `server/apps/api/package.json` *(+3/-1)*
+- `server/apps/api/production/railway/Dockerfile` *(+2/-2)*
+- `server/apps/api/src/app.ts` *(+5/-2)*
+- `server/apps/api/src/middlewares/auth.ts` *(+1/-1)*
+- `server/apps/api/src/middlewares/config-guard.ts` *(+1/-1)*
+- `server/apps/api/src/middlewares/rate-limit.ts` *(+1/-1)*
+- `server/apps/api/src/routes/apple-iap/index.ts` *(+4/-2)*
+- `server/apps/api/src/routes/apple-iap/operations/account-token.ts` *(+1/-1)*
+- `server/apps/api/src/routes/apple-iap/operations/notifications.ts` *(+1/-1)*
+- `server/apps/api/src/routes/apple-iap/operations/transactions.ts` *(+1/-1)*
+- `server/apps/api/src/routes/apple-iap/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/apple-iap/verifier.ts` *(+1/-1)*
+- `server/apps/api/src/routes/audio-speech-ws/session.ts` *(+1/-1)*
+- `server/apps/api/src/routes/audio-transcription-stream/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/audio-transcription-stream/route.ts` *(+1/-1)*
+- `server/apps/api/src/routes/character-cards/index.ts` *(+6/-4)*
+- `server/apps/api/src/routes/character-cards/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/characters/index.ts` *(+8/-7)*
+- `server/apps/api/src/routes/characters/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/chats/index.ts` *(+8/-6)*
+- `server/apps/api/src/routes/display-models/index.ts` *(+7/-5)*
+- `server/apps/api/src/routes/flux/index.ts` *(+22/-14)*
+- `server/apps/api/src/routes/flux/route.test.ts` *(+54/-15)*
+- `server/apps/api/src/routes/internal-auth.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/internal-auth.ts` *(+4/-4)*
+- `server/apps/api/src/routes/llm-requests/index.ts` *(+3/-3)*
+- `server/apps/api/src/routes/llm-requests/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/index.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/middlewares/billing.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/model-routing.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/operations/chat-completions/index.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/operations/responses/index.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/operations/responses/request.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/operations/speech-catalog/index.ts` *(+1/-1)*
+- `server/apps/api/src/routes/openai/v1/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/providers/index.ts` *(+4/-3)*
+- `server/apps/api/src/routes/providers/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/revenuecat/index.ts` *(+5/-1)*
+- `server/apps/api/src/routes/revenuecat/operations/webhook.ts` *(+1/-1)*
+- `server/apps/api/src/routes/revenuecat/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/stripe/index.ts` *(+5/-1)*
+- `server/apps/api/src/routes/stripe/operations/checkout.ts` *(+1/-1)*
+- `server/apps/api/src/routes/stripe/operations/webhook.ts` *(+1/-1)*
+- `server/apps/api/src/routes/stripe/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/routes/voice-packs/index.ts` *(+1/-0)*
+- `server/apps/api/src/routes/voice-packs/route.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/config-kv/index.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/revenuecat-subscriber.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/revenuecat-subscriber.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/azure.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/dashscope-cosyvoice.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/fishaudio.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/index.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/index.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/unspeech.ts` *(+1/-1)*
+- `server/apps/api/src/services/adapters/tts/volcengine.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/billing/speech-billing.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/character-cards.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/chats.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/display-models.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/field-sync/request.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/field-sync/store.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/field-sync/store.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/flux-transaction.test.ts` *(+75/-55)*
+- `server/apps/api/src/services/domain/flux-transaction.ts` *(+50/-25)*
+- `server/apps/api/src/services/domain/llm-router/config-loader.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/error-mapping.ts` *(+2/-2)*
+- `server/apps/api/src/services/domain/llm-router/key-rotator.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/router.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/tests/config-loader.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/tests/error-mapping.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/tests/key-rotator.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/tests/router.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/openai-speech/index.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/payment/index.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/provider-catalog/index.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/provider-catalog/index.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/providers.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/request-log.test.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/upload-sessions.ts` *(+1/-1)*
+- `server/apps/auth/Dockerfile` *(+2/-2)*
+- `server/apps/auth/package.json` *(+1/-1)*
+- `server/apps/auth/src/auth.ts` *(+1/-1)*
+- `server/apps/auth/src/email.ts` *(+1/-1)*
+- `server/apps/auth/src/rate-limit.ts` *(+1/-1)*
+- `server/apps/auth/src/resource-api.ts` *(+1/-1)*
+- `server/apps/auth/src/routes.ts` *(+9/-3)*
+- `server/apps/auth/src/server.ts` *(+4/-2)*
+- `server/apps/auth/src/social-authorization.ts` *(+1/-1)*
+- `server/apps/auth/src/tests/rate-limit.test.ts` *(+1/-1)*
+- `server/apps/auth/src/tests/routes-check-email.test.ts` *(+1/-1)*
+- `server/apps/auth/src/tests/routes-userinfo.test.ts` *(+1/-1)*
+- `server/docs/ai/adr/2026-10-09-shared-error-response.md` *(+3/-3)*
+- `server/docs/ai/adr/2026-10-19-http-response-conventions.md` *(+2/-2)*
+- `server/docs/ai/adr/2026-10-25-flux-usage-charts.md` *(+110/-0)*
+- `server/docs/ai/adr/2026-11-23-typed-success-responses.md` *(+95/-0)*
+- `server/packages/http-error-shared/README.md` *(+0/-24)*
+- `server/packages/http-shared/README.md` *(+54/-0)*
+- `server/packages/{http-error-shared => http-shared}/package.json` *(+2/-2)*
+- `server/packages/{http-error-shared => http-shared}/src/error.ts` *(+0/-0)*
+- `server/packages/{http-error-shared => http-shared}/src/handler.test.ts` *(+0/-0)*
+- `server/packages/{http-error-shared => http-shared}/src/handler.ts` *(+0/-0)*
+- `server/packages/{http-error-shared => http-shared}/src/index.ts` *(+1/-0)*
+- `server/packages/http-shared/src/response.test.ts` *(+43/-0)*
+- `server/packages/http-shared/src/response.ts` *(+73/-0)*
+- `server/packages/{http-error-shared => http-shared}/tsconfig.json` *(+0/-0)*
+- `server/packages/{http-error-shared => http-shared}/vitest.config.ts` *(+0/-0)*
+
+### 📬 Upstream Activity Radar
+#### 🆕 New Items Opened (12)
+- [PR] [#3586](https://github.com/moeru-ai/airi/pull/3586) `feat(api-server,stage-ui,audio,core-agent): stream official TTS audio to playback` by **@luoling8192** *(4 comments)*
+- [PR] [#3585](https://github.com/moeru-ai/airi/pull/3585) `chore(stage-ui): log the shape of an empty transcription response` by **@nayounsang** *(Draft)* *(1 comments)*
+- [PR] [#3584](https://github.com/moeru-ai/airi/pull/3584) `feat(stage-ui,stage-web): add a floating character rail on the left of the stage` by **@luoling8192** *(4 comments)*
+- [PR] [#3583](https://github.com/moeru-ai/airi/pull/3583) `feat(stage-ui,i18n): show the conversations of the current character only` by **@luoling8192** *(4 comments)*
+- [PR] [#3582](https://github.com/moeru-ai/airi/pull/3582) `feat(http-shared): type success responses and forbid c.json in server routes` by **@luoling8192** *(4 comments)*
+- [PR] [#3581](https://github.com/moeru-ai/airi/pull/3581) `fix(stage-ui): align Flux heatmap highlights` by **@lulu0119** *(4 comments)*
+- [PR] [#3579](https://github.com/moeru-ai/airi/pull/3579) `fix(computer-use-mcp): reserve operation budget before dispatch` by **@3361559784** *(4 comments)*
+- [PR] [#3577](https://github.com/moeru-ai/airi/pull/3577) `fix(computer-use-mcp): state what computer_verify can prove` by **@3361559784** *(4 comments)*
+- [PR] [#3578](https://github.com/moeru-ai/airi/pull/3578) `fix(computer-use-mcp): keep unfinished dispatches unconfirmed` by **@3361559784** *(4 comments)*
+- [PR] [#3580](https://github.com/moeru-ai/airi/pull/3580) `feat(core-agent): measure context tokens on the provider request` by **@3361559784** *(4 comments)*
+- [PR] [#3576](https://github.com/moeru-ai/airi/pull/3576) `chore(nix): update assets hash` by **@Weathercold** *(3 comments)*
+- [PR] [#3575](https://github.com/moeru-ai/airi/pull/3575) `chore(nix): update pnpmDeps hash` by **@Weathercold** *(3 comments)*
+
+#### 🔄 Status & Lifecycle Changes (4)
+- [PR] [#3573](https://github.com/moeru-ai/airi/pull/3573) `fix(stage-ui): keep an empty earlier recording from blocking a send` — `OPEN` ➔ `CLOSED`
+- [PR] [#3558](https://github.com/moeru-ai/airi/pull/3558) `feat(photon-bot,stage-ui): add Photon iMessage integration and settings page` — `OPEN` ➔ `MERGED`
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` — `OPEN` ➔ `MERGED`
+- [PR] [#3173](https://github.com/moeru-ai/airi/pull/3173) `feat(api,stage-pages): add animated account usage and separate history` — `OPEN` ➔ `MERGED`
+
+#### 💬 Discussion Activity (3)
+- [PR] [#3573](https://github.com/moeru-ai/airi/pull/3573) `fix(stage-ui): keep an empty earlier recording from blocking a send` — *+1 comments (1 ➔ 2 total)*
+- [PR] [#3558](https://github.com/moeru-ai/airi/pull/3558) `feat(photon-bot,stage-ui): add Photon iMessage integration and settings page` — *+3 comments (13 ➔ 16 total)*
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` — *+3 comments (47 ➔ 50 total)*
+
+### 👁️ Watched Upstream Monitor
+- [#2634](https://github.com/moeru-ai/airi/pull/2634) `[WIP] feat(cortico-bridge): embed Cortico persona core as AIRI's brain` [Draft] — *(1 comments)*
+  - *Focus*: External Cortico daemon vs in-process native memory; track maintainer reaction to 2-process / web breakage
+- [#2672](https://github.com/moeru-ai/airi/pull/2672) `refactor(stage-ui): bind conversations to window-local characters` [Draft] — *(48 comments)*
+  - *Focus*: Window-local character selection, conversation scoping, standalone card profile page, shared CharacterCard
+- [#2541](https://github.com/moeru-ai/airi/pull/2541) `Telltworose/feat/drop in plugins` [OPEN] — *(59 comments)*
+  - *Focus*: MCP stdio child processes & card-level tool scoping; track author rebase and explanation to maintainers regarding deleted in-process loader
+- [#2290](https://github.com/moeru-ai/airi/pull/2290) `feat(server): stream official ASR over WebSocket` [OPEN] — *(59 comments)*
+  - *Focus*: Official ASR streaming over WebSocket vs OpenAI-compatible HTTP SSE; track rebase and backend transport decisions
+- [PR] [#2120](https://github.com/moeru-ai/airi/pull/2120) `refactor(stage-pages): rebuild AIRI Card editor` [CLOSED] — *(41 comments)*
+  - *Focus*: Card editor overhaul in stage-pages, dirty draft protection, route vs modal lifecycles
+- [PR] [#2980](https://github.com/moeru-ai/airi/pull/2980) `feat(stage-ui,stage-pages): add voiceprint enrollment` [MERGED] — *(15 comments)*
+  - *Focus*: Local speaker diarization & CAM++ voiceprint enrollment; track worker bundling, enrollment UX, and WASM performance for fork port
+- [PR] [#2552](https://github.com/moeru-ai/airi/pull/2552) ` add bilingual subtitles` [Draft] — *(36 comments)*
+  - *Focus*: Bilingual subtitle rendering in stage overlays; monitor for closure/merge to evaluate for fork adoption
+- [PR] [#3000](https://github.com/moeru-ai/airi/pull/3000) `feat(memory-eval): add identity-continuity evaluation package` [OPEN] — *(126 comments)*
+  - *Focus*: Mathematical metrics (Wasserstein-1, GMM BIC bimodality, fixed-point operator) for persona continuity during long-turn memory compression; monitor maintainer triage and package boundary placement
+- [PR] [#3049](https://github.com/moeru-ai/airi/pull/3049) `fix(stage-shared): parse Electron punctuation accelerators` [MERGED] — *(3 comments)*
+  - *Focus*: Global shortcut punctuation mapping; tracked for proposal-global-shortcuts.md piggyback
+- [PR] [#3121](https://github.com/moeru-ai/airi/pull/3121) `fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image` [MERGED] — *(20 comments)*
+  - *Focus*: Chromium canvas WebP-to-PNG decoder via Eventa contract; companion tool to computer_use squatted in fork capability packs. Monitor where upstream lands upon closure.
+- [PR] [#3468](https://github.com/moeru-ai/airi/pull/3468) `feat(ui): use generated beam avatars as the default user avatar` [MERGED] — *(3 comments)*
+  - *Focus*: Procedural beam avatars with dynamic chromatic hue & user profile identity; tracked for selective port per docs/design-procedural-beam-avatars-and-user-profile-identity.md
+- [PR] [#3472](https://github.com/moeru-ai/airi/pull/3472) `fix(stage-layouts): safely fallback undefined route.meta in settings layout (#3220)` [OPEN] — *(5 comments)*
+  - *Focus*: Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell
+
+---
+## [2026-11-22] Upstream Delta: `bd4f3039..9feb20e7` (5 commits, 28 files, 17 update(s))
+
+### 🎯 Executive Highlights
+**Core Developments**: Upstream landed 5 commits across 28 files and registered 17 PR/Issue updates (9 new, 2 lifecycle changes, 6 discussion updates).
+1. **Hosted Fun-ASR & Fish Audio TTS Gateways** (PR #3569, commit `51172c658` & PR #3570, commit `f95c0a18b` by @RainbowBird): Expands upstream's hosted API server with Model Studio Fun-ASR (Singapore region via WebSocket) and Fish Audio TTS adapters. Both are auto-rejected under our local-first offline architecture.
+2. **Conversation Persistence & Title Sync Hardening** (PR #3563, commit `b2cc455e1` by @蓝莓🫐): Addresses Codex P1/P2 findings on PR #3551. Enforces `date-fns` `compareAsc`/`compareDesc`, prevents queued saves from dropping state during account changes (`persistIndex`/`persistSessionMetas`), and fixes cloud title sync overwriting concurrent archives/pins by reading fresh metadata by ID.
+3. **Tone Enforcement & Copy Polish** (PR #3571, commit `513ea1271` by @蓝莓🫐): Rewrites machine-sounding English and Chinese strings across settings, stage, and auth YAMLs; adds a new writing skill `.agents/skills/enforce-rules-for-ai-tone/SKILL.md` to prevent LLM style markers.
+4. **Integration Type Cleanup** (PR #3561, commit `9feb20e74` by @nayounsang): Eliminates explicit `any` types in `@proj-airi/telegram-bot`, deletes dead `chat-completions-history.ts`, and updates ESLint suppressions (Draft ➔ Ready ➔ MERGED).
+5. **New UI & Pipeline PRs**: PR #3572 (@luoling8192) introduces a Character Rail layout and character-scoped conversation lists; PR #3573 (Draft by @nayounsang, superseding closed PR #3568) fixes empty historical recordings blocking subsequent sends (#3552); PR #3566 & PR #3567 (@Helvetica1248, currently closed/held for attestation) fix MMD ghost model loads and speech pipeline ACT token scheduling.
+
+**Discussion & Community Buzz**:
+- **PR #3557** (`feat(stage-tamagotchi): add a closed Auto approval cage`): +12 new comments, 47 total — intense discussion and review activity around capability execution safety.
+- **PR #3561** (`refactor(telegram-bot): remove explicit any types`): +2 new comments, 3 total (`Draft ➔ Ready ➔ MERGED`).
+- **PR #3099** (`fix(stage-ui): queue events the server sdk refuses before it is ready`): +1 new comments, 6 total (`OPEN ➔ CLOSED`).
+- **PR #3227** (`fix(minecraft): select ready food from registry nutrition`): +1 new comments, 5 total.
+- **PR #3273** (`fix(minecraft): use correct equipment slots for shields and elytra`): +1 new comments, 3 total.
+- **PR #3309** (`fix(deps): bump vue-i18n and @intlify/core to 11.4.18`): +1 new comments, 4 total.
+- **Watched Radar Monitored Items**: All watchlist items remained stable in this check (#3000 at 126, #2541 & #2290 at 59, #2672 at 48, #2552 at 36, #3472 at 5, #2634 at 1).
+
+**Cherry-Pick Candidates**:
+1. **PR #3567 — Speech Pipeline ACT Special Token Ordering**: ⭐ **High-Value Architecture Candidate**. Fixes ACT tokens (`<|ACT ...|>`) firing prematurely during slow TTS synthesis by enqueuing them on the timeline sequence after preceding speech finishes. Inspect `packages/pipelines-audio/src/speech-pipeline.ts` (+13/-2) for our Acting & Speech subsystems.
+2. **PR #3566 — MMD Superseded Model Load Discarding**: ⭐ **High-Value Graphic/Avatar Candidate**. Introduces `loadSequence` sequence counter in `packages/stage-ui-mmd/src/components/scenes/MMD.vue` to drop stale PMX loads when source changes rapidly or scene unmounts, preventing ghost rest-pose models from haunting the scene.
+3. **PR #3571 — AI Writing Tone Skill**: 🔍 **Docs/Agent Skill Port**. The newly added `.agents/skills/enforce-rules-for-ai-tone/SKILL.md` is a clean, modular agent rulebook against AI jargon and machine-sounding copy, adaptable to our agent skills catalog.
+4. **PR #3573 — Voice Placeholder on Empty Historical Recording**: 🔍 **Audio/Chat Edge-Case Fix**. Replaces empty historical transcripts with placeholders in `stores/chat.ts` to prevent broken sends on text-only models when a previous audio message has no transcript. (Evaluate once PR matures from Draft).
+*(Auto-rejected: Hosted Fun-ASR #3569 and Fish Audio #3570 cloud adapters; Telegram bot refactor #3561; PR #3563 session store account change logic).*
+
+**Divergence / Collision Warnings**:
+1. **`apps/stage-tamagotchi/src/renderer/pages/chat.vue` (PR #3572)**: ⚠️ **Critical Collision Alert**. PR #3572 modifies `chat.vue`, adding character rails and altering layout widths. In `dasilva333/airi`, `chat.vue` is a heavily customized dedicated desktop workspace with custom dashboard navigation (`useChatDashboard`), quick settings popovers (`ChatOptionsPopover.vue`), wallpapers, and stage decoupling. Any upstream patch to `chat.vue` will cause merge conflicts.
+2. **`packages/stage-ui/src/stores/chat.ts` (PR #3573, PR #3568)**: ⚠️ **High Collision**. Upstream is patching `prepareTextOnlyAudioContext` in `stores/chat.ts`. Our fork's `chat.ts` is divergent with multi-actor handling, `<|ACTOR|>` token routing, and Eight Pillars memory hooks. Any cherry-pick must be applied surgically to the audio preparation block only.
+3. **`packages/stage-ui/src/stores/chat/session-store.ts` (Commit `b2cc455e1` / PR #3563)**: ⚠️ **High Collision**. Touches session persistence queues and title synchronization. Our fork isolates chat sessions by character and universe with local SQLite/IndexedDB repositories; upstream account-switching logic does not apply.
+4. **`packages/stage-layouts/src/components/Layouts/InteractiveArea.vue` (PR #3572)**: ⚠️ **Architectural Divergence**. PR #3572 alters `InteractiveArea.vue` with a 56px character rail; in our fork, `InteractiveArea.vue` is decoupled into the desktop workspace and does not float over the transparent stage.
+
+### 📋 Upstream Commits
+- `9feb20e74` refactor(telegram-bot): remove explicit any types (#3561) [#3561](https://github.com/moeru-ai/airi/pull/3561) _(Younsang Na, 2026-11-22)_
+- `513ea1271` chore(i18n): plain settings copy and an agent writing skill (#3571) [#3571](https://github.com/moeru-ai/airi/pull/3571) _(蓝莓🫐, 2026-11-22)_
+- `f95c0a18b` feat(api-server): add the Fish Audio TTS provider (#3570) [#3570](https://github.com/moeru-ai/airi/pull/3570) _(RainbowBird, 2026-11-22)_
+- `51172c658` feat(api-server): route official ASR to Model Studio Fun-ASR in Singapore (#3569) [#3569](https://github.com/moeru-ai/airi/pull/3569) _(RainbowBird, 2026-11-22)_
+- `b2cc455e1` fix(stage-ui): keep conversation edits in queued saves and title sync (#3563) [#3563](https://github.com/moeru-ai/airi/pull/3563) _(蓝莓🫐, 2026-11-22)_
+
+### 🔬 Subsystem Breakdown
+#### Documentation & Scaffolding (`⚪ ignore`) — 2 file(s) (+120/-3)
+- `.agents/skills/enforce-rules-for-ai-tone/SKILL.md` *(+116/-0)*
+- `AGENTS.md` *(+4/-3)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 6 file(s) (+9/-50)
+- `.x18n/check-baseline.json` *(+0/-14)*
+- `eslint-suppressions.json` *(+1/-16)*
+- `integrations/telegram-bot/src/bots/telegram/index.ts` *(+3/-1)*
+- `integrations/telegram-bot/src/index.ts` *(+1/-1)*
+- `integrations/telegram-bot/src/models/chat-completions-history.ts` *(+0/-14)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-drawer.vue` *(+4/-4)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 7 file(s) (+53/-59)
+- `packages/i18n/src/locales/en/server/auth.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/en/settings.yaml` *(+25/-27)*
+- `packages/i18n/src/locales/en/stage.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/en/tamagotchi/stage.yaml` *(+3/-5)*
+- `packages/i18n/src/locales/zh-Hans/settings.yaml` *(+17/-17)*
+- `packages/i18n/src/locales/zh-Hans/stage.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/zh-Hans/tamagotchi/stage.yaml` *(+2/-4)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 1 file(s) (+22/-13)
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+22/-13)*
+
+#### Cloud Services, Billing & Auth (`⚪ ignore / rejected in fork (offline-first architecture)`) — 12 file(s) (+1029/-24)
+- `server/apps/api/src/routes/audio-transcription-stream/dashscope-fun-asr-session.test.ts` *(+146/-0)*
+- `server/apps/api/src/routes/audio-transcription-stream/dashscope-fun-asr-session.ts` *(+286/-0)*
+- `server/apps/api/src/routes/audio-transcription-stream/route.test.ts` *(+69/-7)*
+- `server/apps/api/src/routes/audio-transcription-stream/route.ts` *(+83/-8)*
+- `server/apps/api/src/services/adapters/config-kv/definitions.ts` *(+2/-2)*
+- `server/apps/api/src/services/adapters/tts/fishaudio.ts` *(+131/-0)*
+- `server/apps/api/src/services/adapters/tts/index.test.ts` *(+100/-1)*
+- `server/apps/api/src/services/adapters/tts/index.ts` *(+2/-0)*
+- `server/apps/api/src/services/adapters/tts/types.ts` *(+1/-1)*
+- `server/apps/api/src/services/domain/llm-router/router.ts` *(+6/-5)*
+- `server/docs/ai/adr/2026-11-22-official-asr-fun-asr-singapore.md` *(+100/-0)*
+- `server/docs/ai/adr/2026-11-22-tts-fish-audio-provider.md` *(+103/-0)*
+
+### 📬 Upstream Activity Radar
+#### 🆕 New Items Opened (9)
+- [PR] [#3573](https://github.com/moeru-ai/airi/pull/3573) `fix(stage-ui): keep an empty earlier recording from blocking a send` by **@nayounsang** *(Draft)* *(1 comments)*
+- [PR] [#3572](https://github.com/moeru-ai/airi/pull/3572) `feat(stage-ui,stage-layouts,stage-tamagotchi,i18n): add a character rail and show conversations of one character` by **@luoling8192** *(3 comments)*
+- [PR] [#3571](https://github.com/moeru-ai/airi/pull/3571) `chore(i18n): plain settings copy and an agent writing skill` by **@chiba233** *(3 comments)*
+- [PR] [#3570](https://github.com/moeru-ai/airi/pull/3570) `feat(api-server): add the Fish Audio TTS provider` by **@luoling8192** *(4 comments)*
+- [PR] [#3569](https://github.com/moeru-ai/airi/pull/3569) `feat(api-server): route official ASR to Model Studio Fun-ASR in Singapore` by **@luoling8192** *(4 comments)*
+- [PR] [#3568](https://github.com/moeru-ai/airi/pull/3568) `fix(stage-ui): keep chat usable after an empty historical transcript` by **@cloudgpuapp** *(4 comments)*
+- [PR] [#3567](https://github.com/moeru-ai/airi/pull/3567) `fix(pipelines-audio): keep special controls behind earlier speech` by **@Helvetica1248** *(2 comments)*
+- [PR] [#3566](https://github.com/moeru-ai/airi/pull/3566) `fix(stage-ui-mmd): discard superseded model loads` by **@Helvetica1248** *(4 comments)*
+- [PR] [#3563](https://github.com/moeru-ai/airi/pull/3563) `fix(stage-ui): keep conversation edits in queued saves and title sync` by **@chiba233** *(4 comments)*
+
+#### 🔄 Status & Lifecycle Changes (2)
+- [PR] [#3561](https://github.com/moeru-ai/airi/pull/3561) `refactor(telegram-bot): remove explicit any types` — `OPEN` ➔ `MERGED`, `Draft` ➔ `Ready`
+- [PR] [#3099](https://github.com/moeru-ai/airi/pull/3099) `fix(stage-ui): queue events the server sdk refuses before it is ready` — `OPEN` ➔ `CLOSED`
+
+#### 💬 Discussion Activity (6)
+- [PR] [#3561](https://github.com/moeru-ai/airi/pull/3561) `refactor(telegram-bot): remove explicit any types` — *+2 comments (1 ➔ 3 total)*
+- [PR] [#3099](https://github.com/moeru-ai/airi/pull/3099) `fix(stage-ui): queue events the server sdk refuses before it is ready` — *+1 comments (5 ➔ 6 total)*
+- [PR] [#3227](https://github.com/moeru-ai/airi/pull/3227) `fix(minecraft): select ready food from registry nutrition` — *+1 comments (4 ➔ 5 total)*
+- [PR] [#3273](https://github.com/moeru-ai/airi/pull/3273) `fix(minecraft): use correct equipment slots for shields and elytra` — *+1 comments (2 ➔ 3 total)*
+- [PR] [#3309](https://github.com/moeru-ai/airi/pull/3309) `fix(deps): bump vue-i18n and @intlify/core to 11.4.18` — *+1 comments (3 ➔ 4 total)*
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` — *+12 comments (35 ➔ 47 total)*
+
+### 👁️ Watched Upstream Monitor
+- [#2634](https://github.com/moeru-ai/airi/pull/2634) `[WIP] feat(cortico-bridge): embed Cortico persona core as AIRI's brain` [Draft] — *(1 comments)*
+  - *Focus*: External Cortico daemon vs in-process native memory; track maintainer reaction to 2-process / web breakage
+- [#2672](https://github.com/moeru-ai/airi/pull/2672) `refactor(stage-ui): bind conversations to window-local characters` [Draft] — *(48 comments)*
+  - *Focus*: Window-local character selection, conversation scoping, standalone card profile page, shared CharacterCard
+- [#2541](https://github.com/moeru-ai/airi/pull/2541) `Telltworose/feat/drop in plugins` [OPEN] — *(59 comments)*
+  - *Focus*: MCP stdio child processes & card-level tool scoping; track author rebase and explanation to maintainers regarding deleted in-process loader
+- [#2290](https://github.com/moeru-ai/airi/pull/2290) `feat(server): stream official ASR over WebSocket` [OPEN] — *(59 comments)*
+  - *Focus*: Official ASR streaming over WebSocket vs OpenAI-compatible HTTP SSE; track rebase and backend transport decisions
+- [PR] [#2120](https://github.com/moeru-ai/airi/pull/2120) `refactor(stage-pages): rebuild AIRI Card editor` [CLOSED] — *(41 comments)*
+  - *Focus*: Card editor overhaul in stage-pages, dirty draft protection, route vs modal lifecycles
+- [PR] [#2980](https://github.com/moeru-ai/airi/pull/2980) `feat(stage-ui,stage-pages): add voiceprint enrollment` [MERGED] — *(15 comments)*
+  - *Focus*: Local speaker diarization & CAM++ voiceprint enrollment; track worker bundling, enrollment UX, and WASM performance for fork port
+- [PR] [#2552](https://github.com/moeru-ai/airi/pull/2552) ` add bilingual subtitles` [Draft] — *(36 comments)*
+  - *Focus*: Bilingual subtitle rendering in stage overlays; monitor for closure/merge to evaluate for fork adoption
+- [PR] [#3000](https://github.com/moeru-ai/airi/pull/3000) `feat(memory-eval): add identity-continuity evaluation package` [OPEN] — *(126 comments)*
+  - *Focus*: Mathematical metrics (Wasserstein-1, GMM BIC bimodality, fixed-point operator) for persona continuity during long-turn memory compression; monitor maintainer triage and package boundary placement
+- [PR] [#3049](https://github.com/moeru-ai/airi/pull/3049) `fix(stage-shared): parse Electron punctuation accelerators` [MERGED] — *(3 comments)*
+  - *Focus*: Global shortcut punctuation mapping; tracked for proposal-global-shortcuts.md piggyback
+- [PR] [#3121](https://github.com/moeru-ai/airi/pull/3121) `fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image` [MERGED] — *(20 comments)*
+  - *Focus*: Chromium canvas WebP-to-PNG decoder via Eventa contract; companion tool to computer_use squatted in fork capability packs. Monitor where upstream lands upon closure.
+- [PR] [#3468](https://github.com/moeru-ai/airi/pull/3468) `feat(ui): use generated beam avatars as the default user avatar` [MERGED] — *(3 comments)*
+  - *Focus*: Procedural beam avatars with dynamic chromatic hue & user profile identity; tracked for selective port per docs/design-procedural-beam-avatars-and-user-profile-identity.md
+- [PR] [#3472](https://github.com/moeru-ai/airi/pull/3472) `fix(stage-layouts): safely fallback undefined route.meta in settings layout (#3220)` [OPEN] — *(5 comments)*
+  - *Focus*: Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell
+
+---
+## [2026-11-21] Upstream Delta: `32ffe96d..bd4f3039` (3 commits, 53 files, 14 update(s))
+
+### 🎯 Executive Highlights
+**Core Developments**: Upstream landed 3 commits across 53 files and saw 14 PR updates (4 new, 4 status transitions, 6 active discussions).
+1. **Place & Character Conversation Organization** (PR #3551, commit `e2e19ca97` by @蓝莓🫐 — OPEN ➔ MERGED): Reorganizes conversations by place and character across `chat.ts`, `session-store.ts`, `sessions-view-store.ts`, `stage-layouts` (`InteractiveArea.vue`, `MobileInteractiveArea.vue`, `ChatArea.vue`, `useChatToolCallRerun.ts`), `stage-tamagotchi` / `stage-tamagotchi-kirie`, `@proj-airi/ui` (`animated-content.vue`, `dropdown-menu.vue`), and `en`/`zh-Hans` `stage.yaml`.
+2. **MMD Runtime Bump (`three-mmd` 0.2.0-beta.3)** (PR #3559, commit `dc31699e8` by @藍+85CD / @kwaa): Bumps `three-mmd` to `0.2.0-beta.3` and trims obsolete action/morph constants and material test expectations in `packages/stage-ui-mmd`. Alongside this, PR #2999 (`avoid double lighting on multiply sphere maps`) transitioned `OPEN ➔ CLOSED`.
+3. **Automation & Maintenance**: Routine Nix `pnpmDeps` hash update (PR #3560, commit `bd4f30391` by @Weathercold), plus two new Draft type-safety refactors removing explicit `any` types in `telegram-bot` (#3561) and `twitter-services` (#3562) by @nayounsang.
+4. **PRs Moving Ready for Review**: Both #3557 (`closed Auto approval cage` in `stage-tamagotchi`) and #3558 (`Photon iMessage integration and settings page`) transitioned from `Draft ➔ Ready` with heavy review activity.
+
+**Discussion & Community Buzz**:
+- **PR #3557** (`feat(stage-tamagotchi): add a closed Auto approval cage`): +17 new comments, 35 total (`Draft ➔ Ready`) — highest velocity spike this cycle.
+- **PR #3558** (`feat(photon-bot,stage-ui): add Photon iMessage integration and settings page`): +11 new comments, 13 total (`Draft ➔ Ready`).
+- **PR #3551** (`feat(stage-ui,ui,i18n): organize conversations by place and character`): +8 new comments, 26 total (`OPEN ➔ MERGED`).
+- **Low-volume updates**: **PR #3300** (`computer-use-mcp Chrome bridge endpoint`): +1 comment, 19 total; **PR #2454** (`permit global shortcuts under XWayland`): +1 comment, 16 total; **PR #2999** (`stage-ui-mmd multiply sphere maps`): +1 comment, 3 total (`OPEN ➔ CLOSED`).
+- **Watched Radar**: No new comment or status deltas on monitored watchlist PRs (#3000 at 126, #2541 & #2290 at 59, #2672 at 48, #2552 at 36, #3472 at 5, #2634 at 1).
+
+**Cherry-Pick Candidates**:
+1. **PR #3559 (`dc31699e8`) — `three-mmd` 0.2.0-beta.3 Bump**: ⭐ **High-Value Inspection Candidate**. Our fork natively runs MMD as one of its 4 avatar engines; evaluate bumping `three-mmd` to `0.2.0-beta.3` and auditing upstream constant/material cleanups in `packages/stage-ui-mmd` (especially with #2999 closing concurrently).
+2. **PR #3551 (`e2e19ca97`) — `@proj-airi/ui` Primitive Tweaks**: 🔍 **Clean Isolated Port**. Inspect the small additive updates in `packages/ui/src/components/animations/animated-content.vue` (+7/-3) and `packages/ui/src/components/misc/dropdown-menu.vue` (+6/-0). *(Do not bulk-port #3551 session stores; our fork already has character/universe session isolation.)*
+3. **Upcoming PRs to Monitor**: **PR #3557** (closed Auto approval cage — useful reference for capability-pack approval boundaries) and **PR #2454** (XWayland global shortcuts — relevant to `docs/proposal-global-shortcuts.md` once merged). *(Auto-rejected / ignored: `stage-tamagotchi-kirie`, routine Nix hash #3560, upstream floating-chat `InteractiveArea.vue` layout diffs.)*
+
+**Divergence / Collision Warnings**:
+1. **`packages/stage-ui/src/stores/chat.ts` & `stores/chat/{session-store,sessions-view-store}.ts` (#3551)**: ⚠️ **High Collision**. Upstream's place/character conversation organization (+231/-28 across chat stores) directly collides with our fork's multi-actor `<|ACTOR|>` routing, Universe/storyline metadata, and Eight Pillars memory persistence.
+2. **`apps/stage-tamagotchi/src/renderer/{App.vue,components/InteractiveArea.vue}` & `packages/stage-layouts/.../InteractiveArea.vue` (#3551)**: ⚠️ **High Collision / Architectural Divergence**. Our fork decoupled the desktop into `RendererStage.vue`, `ControlStrip`, and the dedicated opaque `chat.vue` workspace; upstream `InteractiveArea.vue` and `stage-tamagotchi-kirie` edits do not map cleanly.
+3. **`packages/stage-ui-mmd/src/{constants/actions.ts,constants/morphs.ts,index.ts}` (#3559)**: ⚠️ **Verify Before Bump**. Upstream removed constants alongside the `three-mmd@0.2.0-beta.3` upgrade; verify compatibility against our fork's custom MMD engine, PMX physics, and Model Customizer bindings before adopting.
+
+### 📋 Upstream Commits
+- `bd4f30391` chore(nix): update pnpmDeps hash (#3560) [#3560](https://github.com/moeru-ai/airi/pull/3560) _(Weathercold, 2026-11-21)_
+- `dc31699e8` chore(stage-ui-mmd): bump three-mmd to 0.2.0-beta.3 (#3559) [#3559](https://github.com/moeru-ai/airi/pull/3559) _(藍+85CD, 2026-11-21)_
+- `e2e19ca97` feat(stage-ui,ui,i18n): organize conversations by place and character (#3551) [#3551](https://github.com/moeru-ai/airi/pull/3551) _(蓝莓🫐, 2026-11-21)_
+
+### 🔬 Subsystem Breakdown
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 4 file(s) (+26/-14)
+- `apps/stage-tamagotchi-kirie/src-web/src/renderer/App.vue` *(+4/-0)*
+- `apps/stage-tamagotchi-kirie/src-web/src/renderer/components/InteractiveArea.vue` *(+7/-5)*
+- `apps/stage-tamagotchi/src/renderer/App.vue` *(+4/-0)*
+- `apps/stage-tamagotchi/src/renderer/components/InteractiveArea.vue` *(+11/-9)*
+
+#### Documentation & Scaffolding (`⚪ ignore`) — 1 file(s) (+4/-0)
+- `docs/ai/context/ui-components.md` *(+4/-0)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 36 file(s) (+2143/-578)
+- `nix/pnpm-deps-hash.txt` *(+1/-1)*
+- `packages/stage-ui-mmd/src/constants/actions.ts` *(+0/-3)*
+- `packages/stage-ui-mmd/src/constants/morphs.ts` *(+0/-14)*
+- `packages/stage-ui-mmd/src/index.ts` *(+0/-1)*
+- `packages/stage-ui-mmd/src/utils/mmd-materials.test.ts` *(+4/-13)*
+- `packages/stage-ui-mmd/src/utils/mmd-validator.ts` *(+0/-69)*
+- `packages/stage-ui/src/components/misc/character-switcher-drawer.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/chat/components/archived-session-callout.vue` *(+51/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/assistant-item.vue` *(+7/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/components/error-item.vue` *(+4/-2)*
+- `packages/stage-ui/src/components/scenarios/chat/components/history.vue` *(+14/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/components/icon-button-classes.ts` *(+15/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-delete-button.vue` *(+81/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-folder-targets.vue` *(+45/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-menu-new-folder.vue` *(+57/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-name-field.vue` *(+81/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-row-avatar.vue` *(+36/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-row-model.ts` *(+13/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-row-summary.vue` *(+52/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/session-row.vue` *(+399/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-dialog.browser.test.ts` *(+44/-18)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-dialog.vue` *(+51/-6)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-drawer.browser.test.ts` *(+4/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-drawer.vue` *(+102/-15)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-list-header.vue` *(+229/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-list.story.vue` *(+94/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/sessions-list.vue` *(+574/-425)*
+- `packages/stage-ui/src/components/scenarios/chat/components/tool-call-group.vue` *(+8/-3)*
+- `packages/stage-ui/src/components/scenarios/chat/components/user-item.vue` *(+3/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/composables/use-list-reorder-motion.ts` *(+85/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/composables/use-menu-close-action.ts` *(+26/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/index.ts` *(+1/-0)*
+- `packages/stage-ui/src/composables/use-character-previews.ts` *(+27/-0)*
+- `packages/stage-ui/src/services/data-transfer/chat-sessions.ts` *(+6/-0)*
+- `packages/stage-ui/src/types/chat-session.ts` *(+24/-0)*
+- `pnpm-workspace.yaml` *(+2/-2)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 2 file(s) (+80/-2)
+- `packages/i18n/src/locales/en/stage.yaml` *(+40/-1)*
+- `packages/i18n/src/locales/zh-Hans/stage.yaml` *(+40/-1)*
+
+#### Stage Layouts & Shells (`🔍 inspect`) — 4 file(s) (+40/-19)
+- `packages/stage-layouts/src/components/Layouts/InteractiveArea.vue` *(+18/-9)*
+- `packages/stage-layouts/src/components/Layouts/MobileInteractiveArea.vue` *(+7/-5)*
+- `packages/stage-layouts/src/components/Widgets/ChatArea.vue` *(+8/-5)*
+- `packages/stage-layouts/src/composables/useChatToolCallRerun.ts` *(+7/-0)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 3 file(s) (+231/-28)
+- `packages/stage-ui/src/stores/chat.ts` *(+33/-0)*
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+177/-28)*
+- `packages/stage-ui/src/stores/chat/sessions-view-store.ts` *(+21/-0)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 2 file(s) (+13/-3)
+- `packages/ui/src/components/animations/animated-content.vue` *(+7/-3)*
+- `packages/ui/src/components/misc/dropdown-menu.vue` *(+6/-0)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 1 file(s) (+15/-14)
+- `pnpm-lock.yaml` *(+15/-14)*
+
+### 📬 Upstream Activity Radar
+#### 🆕 New Items Opened (4)
+- [PR] [#3561](https://github.com/moeru-ai/airi/pull/3561) `refactor(telegram-bot): remove explicit any types` by **@nayounsang** *(Draft)* *(1 comments)*
+- [PR] [#3562](https://github.com/moeru-ai/airi/pull/3562) `refactor(twitter-services): remove explicit any types` by **@nayounsang** *(Draft)* *(1 comments)*
+- [PR] [#3560](https://github.com/moeru-ai/airi/pull/3560) `chore(nix): update pnpmDeps hash` by **@Weathercold** *(2 comments)*
+- [PR] [#3559](https://github.com/moeru-ai/airi/pull/3559) `chore(stage-ui-mmd): bump three-mmd to 0.2.0-beta.3` by **@kwaa** *(2 comments)*
+
+#### 🔄 Status & Lifecycle Changes (4)
+- [PR] [#2999](https://github.com/moeru-ai/airi/pull/2999) `fix(stage-ui-mmd): avoid double lighting on multiply sphere maps` — `OPEN` ➔ `CLOSED`
+- [PR] [#3558](https://github.com/moeru-ai/airi/pull/3558) `feat(photon-bot,stage-ui): add Photon iMessage integration and settings page` — `Draft` ➔ `Ready`
+- [PR] [#3551](https://github.com/moeru-ai/airi/pull/3551) `feat(stage-ui,ui,i18n): organize conversations by place and character` — `OPEN` ➔ `MERGED`
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` — `Draft` ➔ `Ready`
+
+#### 💬 Discussion Activity (6)
+- [PR] [#3300](https://github.com/moeru-ai/airi/pull/3300) `fix(computer-use-mcp): honor Chrome bridge endpoint settings` — *+1 comments (18 ➔ 19 total)*
+- [PR] [#2999](https://github.com/moeru-ai/airi/pull/2999) `fix(stage-ui-mmd): avoid double lighting on multiply sphere maps` — *+1 comments (2 ➔ 3 total)*
+- [PR] [#2454](https://github.com/moeru-ai/airi/pull/2454) `fix(stage-tamagotchi): permit global shortcuts under XWayland` — *+1 comments (15 ➔ 16 total)*
+- [PR] [#3558](https://github.com/moeru-ai/airi/pull/3558) `feat(photon-bot,stage-ui): add Photon iMessage integration and settings page` — *+11 comments (2 ➔ 13 total)*
+- [PR] [#3551](https://github.com/moeru-ai/airi/pull/3551) `feat(stage-ui,ui,i18n): organize conversations by place and character` — *+8 comments (18 ➔ 26 total)*
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` — *+17 comments (18 ➔ 35 total)*
+
+### 👁️ Watched Upstream Monitor
+- [#2634](https://github.com/moeru-ai/airi/pull/2634) `[WIP] feat(cortico-bridge): embed Cortico persona core as AIRI's brain` [Draft] — *(1 comments)*
+  - *Focus*: External Cortico daemon vs in-process native memory; track maintainer reaction to 2-process / web breakage
+- [#2672](https://github.com/moeru-ai/airi/pull/2672) `refactor(stage-ui): bind conversations to window-local characters` [Draft] — *(48 comments)*
+  - *Focus*: Window-local character selection, conversation scoping, standalone card profile page, shared CharacterCard
+- [#2541](https://github.com/moeru-ai/airi/pull/2541) `Telltworose/feat/drop in plugins` [OPEN] — *(59 comments)*
+  - *Focus*: MCP stdio child processes & card-level tool scoping; track author rebase and explanation to maintainers regarding deleted in-process loader
+- [#2290](https://github.com/moeru-ai/airi/pull/2290) `feat(server): stream official ASR over WebSocket` [OPEN] — *(59 comments)*
+  - *Focus*: Official ASR streaming over WebSocket vs OpenAI-compatible HTTP SSE; track rebase and backend transport decisions
+- [PR] [#2120](https://github.com/moeru-ai/airi/pull/2120) `refactor(stage-pages): rebuild AIRI Card editor` [CLOSED] — *(41 comments)*
+  - *Focus*: Card editor overhaul in stage-pages, dirty draft protection, route vs modal lifecycles
+- [PR] [#2980](https://github.com/moeru-ai/airi/pull/2980) `feat(stage-ui,stage-pages): add voiceprint enrollment` [MERGED] — *(15 comments)*
+  - *Focus*: Local speaker diarization & CAM++ voiceprint enrollment; track worker bundling, enrollment UX, and WASM performance for fork port
+- [PR] [#2552](https://github.com/moeru-ai/airi/pull/2552) ` add bilingual subtitles` [Draft] — *(36 comments)*
+  - *Focus*: Bilingual subtitle rendering in stage overlays; monitor for closure/merge to evaluate for fork adoption
+- [PR] [#3000](https://github.com/moeru-ai/airi/pull/3000) `feat(memory-eval): add identity-continuity evaluation package` [OPEN] — *(126 comments)*
+  - *Focus*: Mathematical metrics (Wasserstein-1, GMM BIC bimodality, fixed-point operator) for persona continuity during long-turn memory compression; monitor maintainer triage and package boundary placement
+- [PR] [#3049](https://github.com/moeru-ai/airi/pull/3049) `fix(stage-shared): parse Electron punctuation accelerators` [MERGED] — *(3 comments)*
+  - *Focus*: Global shortcut punctuation mapping; tracked for proposal-global-shortcuts.md piggyback
+- [PR] [#3121](https://github.com/moeru-ai/airi/pull/3121) `fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image` [MERGED] — *(20 comments)*
+  - *Focus*: Chromium canvas WebP-to-PNG decoder via Eventa contract; companion tool to computer_use squatted in fork capability packs. Monitor where upstream lands upon closure.
+- [PR] [#3468](https://github.com/moeru-ai/airi/pull/3468) `feat(ui): use generated beam avatars as the default user avatar` [MERGED] — *(3 comments)*
+  - *Focus*: Procedural beam avatars with dynamic chromatic hue & user profile identity; tracked for selective port per docs/design-procedural-beam-avatars-and-user-profile-identity.md
+- [PR] [#3472](https://github.com/moeru-ai/airi/pull/3472) `fix(stage-layouts): safely fallback undefined route.meta in settings layout (#3220)` [OPEN] — *(5 comments)*
+  - *Focus*: Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell
+
+---
+## [2026-11-20] Upstream Delta: `601ffe17..32ffe96d` (9 commits, 255 files, 40 update(s))
+
+### 🎯 Executive Highlights
+**Core Developments**: Upstream landed 9 commits across 255 files and saw 40 PR updates (5 new, 5 merged, 30 active discussions).
+1. **Computer-Use MCP, Terminal Approval & Conversation Compact** (PR #3496, commit `3aa466f98` by @刘梓恒 — 236 files, +22,142/-1,994): Massive landing integrating bundled host-owned `services/computer-use-mcp` with a dedicated Terminal approval window (`terminal-approval.vue`), Turbo session bypass, soft-limit `conversation-compact` in `core-agent`, `doNotReplay` post-dispatch failure guarding, and a `Context Inspector` (`context-inspector.vue` + `context-projection.ts`) displaying last-send prompt section breakdowns.
+2. **Chat-Ingestion Consumer Registration Fix** (PR #2313, commit `f30043d44` by @yzxcj797): Fixes dropped `input:*` events on cold start and token/URL reconnects by registering consumers on transport `ready` (`onReady`) rather than `module:authenticated` (`preparing`), queuing refused `Client.send()` calls, and giving Tamagotchi's synced leader window `consumerPriority: 1`.
+3. **Web Extension YouTube Shorts Video Selection** (PR #3463, commit `e277bdbb1` by @Fool): Adds `pickVideo()` so Shorts pages select the active playing or largest visible `<video>` rather than the paused watch mini-player.
+4. **UI Polish, Type Cleanup & Platform Deps**: Fixed drawer Notifications header alignment (`inbox-panel.vue`, #3549), removed `stage-pocket` explicit `any` types & unused VAD worker files (#3543), updated `onnxruntime-node` in `pnpm-lock.yaml` to restore Linux installs (#3553), and refreshed Nix hashes (#3554–#3556).
+
+**Discussion & Community Buzz**:
+- **PR #3496** (`feat: integrate computer-use MCP, terminal approval, and conversation compact`): +4 new comments, 78 total (MERGED) — heavy review traffic around host authorization, terminal approval, and compaction contracts.
+- **PR #3557** (`feat(stage-tamagotchi): add a closed Auto approval cage`): NEW Draft, 18 comments — immediate follow-up work constraining auto-approval boundaries.
+- **PR #3551** (`feat(stage-ui,ui,i18n): organize conversations by place and character`): NEW, 18 comments.
+- **PR #2103** (`feat(provider-inference): add Eden AI as a chat provider`): +7 new comments, 9 total.
+- **PR #2232** (`feat(stage-ui): add Voicebox local Qwen TTS and Whisper ASR providers`): +7 new comments, 12 total.
+- **PR #2163** (`feat(stage-ui): refresh MiniMax Speech TTS provider config`): +5 new comments, 12 total.
+- **PR #2237** (`feat(stage-ui): add OpenCode Go provider`): +4 new comments, 36 total; **PR #2410** (`MiMo v2.5 ASR`): +4, 15 total; **PR #3300** (`computer-use-mcp Chrome bridge`): +4, 18 total; **PR #2545** (`provider config snapshots`): +3, 5 total; **PR #2951** (`emoji filtering for speech`): +3, 7 total; **PR #3009** (`RevenueCat Flux settlement`): +3, 17 total; **PR #2934** (`macOS Dock icon`): +2, 34 total; **PR #2459** (`plain-text tool call leaks`): +2, 55 total; **PR #2083** (`ComfyUI timeout`): +2, 17 total.
+- **Watched Radar**: #3000 (`@proj-airi/memory-eval`) holds at 126 comments; #2541 & #2290 at 59 comments; #2672 at 48; #3121 confirmed MERGED; #3472 at 5 comments.
+
+**Cherry-Pick Candidates**:
+1. **PR #2313 (`f30043d44`) — `channel-server` `onReady` & Refused-Send Queuing**: ⭐ **High Value Fix**. Prevents dropped external `input:*` messages on initial WebSocket connect and credential reconnects in `packages/stage-ui/src/stores/mods/api/{channel-server.ts,context-bridge.ts}`. Inspect `consumerPriority` against our decoupled Control Strip / Main / Chat windows before porting.
+2. **PR #3463 (`e277bdbb1`) — Web Extension Shorts `pickVideo()`**: 🔍 **Clean Isolated Port**. Self-contained selector fix in `plugins/airi-plugin-web-extension/src/content/pick-video.ts` if maintaining the browser extension.
+3. **PR #3553 (`6dfb14c3c`) — `onnxruntime-node` Linux Install Fix**: 🔍 **Platform Dependency Candidate**. Reference `pnpm-workspace.yaml` / lockfile resolution if Linux installs break on ONNX Runtime.
+4. **PR #3496 Selective Ideas (`Context Inspector` projection & `doNotReplay` guard)**: 🔍 **Pattern-Only Inspection**. Do not bulk-port #3496; selectively inspect `context-projection.ts` / `context-inspector.vue` for prompt observability and post-dispatch `doNotReplay` handling. *(Auto-rejected surfaces filtered out: `chat-floating.vue` patch in #3496, `stage-pocket` VAD cleanup in #3543, Nix hashes, RevenueCat #3009).*
+
+**Divergence / Collision Warnings**:
+1. **`packages/stage-ui/src/stores/chat.ts` & `stores/ai/chat-llm/llm.ts` (#3496)**: ⚠️ **High Collision**. Upstream added soft conversation-compact scheduling and rerun hooks directly inside `chat.ts` and `llm.ts`, colliding with our fork's `<|ACTOR|>` routing, Acting Cues, Eight Pillars memory hooks, and prefix-cache alignment.
+2. **`apps/stage-tamagotchi/src/main/services/airi/{mcp-servers,computer-use}` & `packages/stage-ui/src/tools/mcp.ts` (#3496)**: ⚠️ **High Collision**. Upstream bundled host `computer-use-mcp` + native terminal approval + 80-op session budget, colliding with our fork's HTTP streaming MCP transports, capability packs, and in-memory POSIX virtual workstation (`just-bash`).
+3. **`apps/stage-tamagotchi/src/renderer/pages/chat-floating.vue` (#3496)**: ⛔ **Architectural Divergence**. Deleted in our fork (decoupled into Control Strip + `chat.vue` workspace); ignore all upstream `chat-floating.vue` diffs.
+4. **`apps/stage-tamagotchi/src/main/index.ts`, `windows/main/index.ts`, `renderer/App.vue`, & `packages/core-agent/` (#3496, #2313)**: ⚠️ **Hand-Merge**. Desktop window/DI wiring and `core-agent` runtime (`responses.ts` is auto-rejected OpenResponses surface) have deep structural divergence from upstream.
+
+### 📋 Upstream Commits
+- `32ffe96dc` fix(stage-ui): line up the Notifications header in the drawer surface (#3549) [#3549](https://github.com/moeru-ai/airi/pull/3549) _(蓝莓🫐, 2026-11-20)_
+- `fece6eed3` refactor(stage-pocket): remove explicit any types (#3543) [#3543](https://github.com/moeru-ai/airi/pull/3543) _(Younsang Na, 2026-11-21)_
+- `f30043d44` fix(stage-ui): register chat-ingestion consumers on every transport ready (#2313) [#2313](https://github.com/moeru-ai/airi/pull/2313) _(yzxcj797, 2026-11-20)_
+- `e277bdbb1` fix(web-extension): read the playing video on YouTube Shorts (#3463) [#3463](https://github.com/moeru-ai/airi/pull/3463) _(Fool, 2026-11-20)_
+- `bff717bd7` chore(nix): update pnpmDeps hash (#3556) [#3556](https://github.com/moeru-ai/airi/pull/3556) _(Weathercold, 2026-11-19)_
+- `ce5126749` chore(nix): update assets hash (#3555) [#3555](https://github.com/moeru-ai/airi/pull/3555) _(Weathercold, 2026-11-19)_
+- `3aa466f98` feat: integrate computer-use MCP, terminal approval, and conversation compact (#3496) [#3496](https://github.com/moeru-ai/airi/pull/3496) _(刘梓恒, 2026-11-20)_
+- `92babf179` chore(nix): update pnpmDeps hash (#3554) [#3554](https://github.com/moeru-ai/airi/pull/3554) _(Weathercold, 2026-11-19)_
+- `6dfb14c3c` fix(deps): update ONNX Runtime Node to restore Linux installs (#3553) [#3553](https://github.com/moeru-ai/airi/pull/3553) _(Neko, 2026-11-19)_
+
+### 🔬 Subsystem Breakdown
+#### Other / Uncategorized (`🔍 inspect`) — 102 file(s) (+8137/-1141)
+- `.x18n/check-baseline.json` *(+217/-0)*
+- `eslint-suppressions.json` *(+0/-15)*
+- `eslint.config.ts` *(+4/-1)*
+- `nix/assets-hash.txt` *(+1/-1)*
+- `nix/pnpm-deps-hash.txt` *(+1/-1)*
+- `packages/stage-shared/src/chat-request.ts` *(+10/-0)*
+- `packages/stage-shared/src/terminal-approval.ts` *(+100/-0)*
+- `packages/stage-ui/src/components/scenarios/chat/components/notice-item.vue` *(+27/-2)*
+- `packages/stage-ui/src/components/scenarios/notifications/inbox-panel.vue` *(+5/-1)*
+- `packages/stage-ui/src/composables/vision/use-chat-vision.ts` *(+9/-1)*
+- `packages/stage-ui/src/libs/feature-flags.test.ts` *(+8/-1)*
+- `packages/stage-ui/src/libs/feature-flags.ts` *(+18/-1)*
+- `packages/stage-ui/src/stores/ai/chat-llm/llm.ts` *(+20/-3)*
+- `packages/stage-ui/src/stores/ai/chat-llm/tool-resolver.test.ts` *(+43/-0)*
+- `packages/stage-ui/src/stores/ai/chat-llm/tool-resolver.ts` *(+32/-1)*
+- `packages/stage-ui/src/stores/devtools/context-observability.ts` *(+34/-41)*
+- `packages/stage-ui/src/stores/devtools/context-projection.test.ts` *(+337/-0)*
+- `packages/stage-ui/src/stores/devtools/context-projection.ts` *(+416/-0)*
+- `packages/stage-ui/src/stores/devtools/context-prompt-projection.browser.test.ts` *(+82/-0)*
+- `packages/stage-ui/src/stores/devtools/context-prompt-projection.ts` *(+186/-0)*
+- `packages/stage-ui/src/stores/mcp-tool-bridge.ts` *(+2/-8)*
+- `packages/stage-ui/src/stores/mods/api/channel-server.test.ts` *(+158/-41)*
+- `packages/stage-ui/src/stores/mods/api/channel-server.ts` *(+40/-24)*
+- `packages/stage-ui/src/stores/mods/api/context-bridge-performance-call.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/mods/api/context-bridge.contract.browser.test.ts` *(+59/-3)*
+- `packages/stage-ui/src/stores/mods/api/context-bridge.ts` *(+15/-4)*
+- `packages/stage-ui/src/tools/mcp-catalog-projection.test.ts` *(+175/-0)*
+- `packages/stage-ui/src/tools/mcp-catalog-projection.ts` *(+88/-0)*
+- `packages/stage-ui/src/tools/mcp.test.ts` *(+247/-11)*
+- `packages/stage-ui/src/tools/mcp.ts` *(+218/-81)*
+- `packages/stage-ui/src/types/chat.ts` *(+5/-0)*
+- `packages/stage-ui/src/types/mcp.ts` *(+18/-0)*
+- `plugins/airi-plugin-web-extension/src/content/index.ts` *(+27/-7)*
+- `plugins/airi-plugin-web-extension/src/content/pick-video.test.ts` *(+41/-0)*
+- `plugins/airi-plugin-web-extension/src/content/pick-video.ts` *(+33/-0)*
+- `pnpm-workspace.yaml` *(+8/-2)*
+- `services/computer-use-mcp/src/bin/e2e-airi-chat-observable.ts` *(+51/-7)*
+- `services/computer-use-mcp/src/chrome-session-manager.test.ts` *(+17/-2)*
+- `services/computer-use-mcp/src/chrome-session-manager.ts` *(+7/-1)*
+- `services/computer-use-mcp/src/config.test.ts` *(+12/-0)*
+- `services/computer-use-mcp/src/config.ts` *(+18/-3)*
+- `services/computer-use-mcp/src/contracts/agent-execution.test.ts` *(+65/-0)*
+- `services/computer-use-mcp/src/contracts/agent-execution.ts` *(+291/-0)*
+- `services/computer-use-mcp/src/desktop-grounding.ts` *(+2/-2)*
+- `services/computer-use-mcp/src/e2e/provider-bootstrap.test.ts` *(+32/-1)*
+- `services/computer-use-mcp/src/e2e/provider-bootstrap.ts` *(+40/-0)*
+- `services/computer-use-mcp/src/executors/auv-errors.ts` *(+48/-0)*
+- `services/computer-use-mcp/src/executors/auv-runtime.test.ts` *(+114/-0)*
+- `services/computer-use-mcp/src/executors/auv-runtime.ts` *(+173/-0)*
+- `services/computer-use-mcp/src/executors/auv.test.ts` *(+202/-0)*
+- `services/computer-use-mcp/src/executors/auv.ts` *(+423/-0)*
+- `services/computer-use-mcp/src/executors/dry-run.ts` *(+6/-2)*
+- `services/computer-use-mcp/src/executors/macos-local.ts` *(+2/-1)*
+- `services/computer-use-mcp/src/index.ts` *(+7/-0)*
+- `services/computer-use-mcp/src/policy.test.ts` *(+53/-0)*
+- `services/computer-use-mcp/src/policy.ts` *(+14/-2)*
+- `services/computer-use-mcp/src/preflight.test.ts` *(+100/-0)*
+- `services/computer-use-mcp/src/preflight.ts` *(+39/-1)*
+- `services/computer-use-mcp/src/runner/service.ts` *(+1/-4)*
+- `services/computer-use-mcp/src/runtime-probes.test.ts` *(+36/-0)*
+- `services/computer-use-mcp/src/runtime-probes.ts` *(+41/-0)*
+- `services/computer-use-mcp/src/server-lifecycle.test.ts` *(+81/-0)*
+- `services/computer-use-mcp/src/server.ts` *(+39/-14)*
+- `services/computer-use-mcp/src/server/action-executor.test.ts` *(+165/-14)*
+- `services/computer-use-mcp/src/server/action-executor.ts` *(+303/-56)*
+- `services/computer-use-mcp/src/server/computer-use-approval.ts` *(+51/-0)*
+- `services/computer-use-mcp/src/server/desktop-grounding-actions.ts` *(+11/-10)*
+- `services/computer-use-mcp/src/server/desktop-scheduler.ts` *(+6/-6)*
+- `services/computer-use-mcp/src/server/execution-authorization.test.ts` *(+348/-0)*
+- `services/computer-use-mcp/src/server/formatters.ts` *(+7/-0)*
+- `services/computer-use-mcp/src/server/refresh-run-state.ts` *(+5/-5)*
+- `services/computer-use-mcp/src/server/register-cdp.ts` *(+15/-0)*
+- `services/computer-use-mcp/src/server/register-chrome-session.test.ts` *(+39/-1)*
+- `services/computer-use-mcp/src/server/register-chrome-session.ts` *(+4/-0)*
+- `services/computer-use-mcp/src/server/register-desktop-grounding-tools.test.ts` *(+25/-10)*
+- `services/computer-use-mcp/src/server/register-desktop-grounding.ts` *(+335/-107)*
+- `services/computer-use-mcp/src/server/register-pty.ts` *(+2/-0)*
+- `services/computer-use-mcp/src/server/register-tools-coordinate-contract.test.ts` *(+6/-3)*
+- `services/computer-use-mcp/src/server/register-tools-pty-approval.test.ts` *(+121/-36)*
+- `services/computer-use-mcp/src/server/register-tools.ts` *(+196/-247)*
+- `services/computer-use-mcp/src/server/responses.ts` *(+21/-3)*
+- `services/computer-use-mcp/src/server/runtime.ts` *(+34/-1)*
+- `services/computer-use-mcp/src/server/terminal-approval.test.ts` *(+559/-0)*
+- `services/computer-use-mcp/src/server/terminal-approval.ts` *(+92/-0)*
+- `services/computer-use-mcp/src/server/tool-descriptors/desktop.ts` *(+62/-25)*
+- `services/computer-use-mcp/src/server/tool-descriptors/register-helper.ts` *(+4/-2)*
+- `services/computer-use-mcp/src/server/tool-descriptors/registry.test.ts` *(+15/-6)*
+- `services/computer-use-mcp/src/session.ts` *(+12/-0)*
+- `services/computer-use-mcp/src/terminal/interactive-patterns.test.ts` *(+0/-36)*
+- `services/computer-use-mcp/src/terminal/interactive-patterns.ts` *(+1/-28)*
+- `services/computer-use-mcp/src/terminal/runner-lifecycle.test.ts` *(+167/-0)*
+- `services/computer-use-mcp/src/terminal/runner.test.ts` *(+405/-35)*
+- `services/computer-use-mcp/src/terminal/runner.ts` *(+249/-124)*
+- `services/computer-use-mcp/src/test-fixtures.ts` *(+14/-4)*
+- `services/computer-use-mcp/src/transparency.ts` *(+30/-0)*
+- `services/computer-use-mcp/src/types.ts` *(+101/-10)*
+- `services/computer-use-mcp/src/utils/screenshot.ts` *(+6/-0)*
+- `services/computer-use-mcp/src/utils/sleep.ts` *(+1/-9)*
+- `services/computer-use-mcp/src/workflows/engine.test.ts` *(+77/-0)*
+- `services/computer-use-mcp/src/workflows/engine.ts` *(+45/-29)*
+- `services/computer-use-mcp/src/workflows/surface-resolver.test.ts` *(+0/-25)*
+- `services/computer-use-mcp/src/workflows/surface-resolver.ts` *(+4/-18)*
+
+#### Documentation & Scaffolding (`⚪ ignore`) — 19 file(s) (+1683/-23)
+- `AGENTS.md` *(+1/-0)*
+- `docs/ai/adr/2026-11-05-phase3-target-bound-input-research.md` *(+26/-0)*
+- `docs/ai/adr/2026-11-08-conversation-compact.md` *(+54/-0)*
+- `docs/ai/adr/2026-11-08-notice-tool-selection.md` *(+44/-0)*
+- `docs/ai/adr/2026-11-09-compact-scheduling.md` *(+28/-0)*
+- `docs/ai/adr/2026-11-09-execution-ownership-evidence.md` *(+22/-0)*
+- `docs/ai/adr/2026-11-09-native-observation-admission.md` *(+57/-0)*
+- `docs/ai/convergence/convergence-baseline.md` *(+96/-0)*
+- `docs/ai/convergence/execution-authorization-boundary.md` *(+197/-0)*
+- `docs/ai/convergence/phase4-baseline-audit.md` *(+371/-0)*
+- `docs/ai/convergence/trusted-terminal-approval.md` *(+110/-0)*
+- `docs/ai/handoffs/airi-agent-execution-maintenance.md` *(+169/-0)*
+- `docs/ai/references/agent-execution-memory.md` *(+77/-0)*
+- `docs/ai/references/computer-use-invocation.md` *(+84/-0)*
+- `docs/ai/specs/target-delivery-identity-contract.md` *(+51/-0)*
+- `packages/stage-ui/README.md` *(+25/-0)*
+- `scripts/gateway-tool-result/README.md` *(+82/-0)*
+- `services/computer-use-mcp/README.md` *(+59/-19)*
+- `services/computer-use-mcp/terminal-lane-status.md` *(+130/-4)*
+
+#### Mobile & Web Platforms (`⚪ ignore / low-priority`) — 6 file(s) (+3/-338)
+- `apps/stage-pocket/src/pages/devtools/performance-playground.vue` *(+2/-2)*
+- `apps/stage-pocket/src/workers/vad/index.ts` *(+0/-3)*
+- `apps/stage-pocket/src/workers/vad/manager.ts` *(+0/-2)*
+- `apps/stage-pocket/src/workers/vad/process.worklet.ts` *(+0/-53)*
+- `apps/stage-pocket/src/workers/vad/vad.ts` *(+0/-277)*
+- `apps/stage-pocket/vite.config.ts` *(+1/-1)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 78 file(s) (+9502/-681)
+- `apps/stage-tamagotchi-kirie/src-web/src/renderer/stores/tools/mcp.test.ts` *(+7/-2)*
+- `apps/stage-tamagotchi-kirie/src-web/src/renderer/stores/tools/mcp.ts` *(+2/-2)*
+- `apps/stage-tamagotchi-kirie/vitest.config.ts` *(+1/-0)*
+- `apps/stage-tamagotchi/README.md` *(+19/-8)*
+- `apps/stage-tamagotchi/TERMINAL-BETA.md` *(+85/-0)*
+- `apps/stage-tamagotchi/electron-builder.config.ts` *(+5/-3)*
+- `apps/stage-tamagotchi/electron.vite.config.ts` *(+6/-0)*
+- `apps/stage-tamagotchi/ergo.config.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/package.json` *(+4/-3)*
+- `apps/stage-tamagotchi/scripts/build-terminal-beta.ts` *(+29/-0)*
+- `apps/stage-tamagotchi/src/launcher/index.ts` *(+19/-1)*
+- `apps/stage-tamagotchi/src/main/index.ts` *(+35/-4)*
+- `apps/stage-tamagotchi/src/main/libs/electron/testing/window-ipc.ts` *(+8/-7)*
+- `apps/stage-tamagotchi/src/main/libs/electron/window-context.ts` *(+11/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/action-manager.test.ts` *(+65/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/action-manager.ts` *(+671/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/attribution.ts` *(+43/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/chat-runtime.test.ts` *(+767/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/classifier.test.ts` *(+267/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/classifier.ts` *(+272/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/contract-regression.test.ts` *(+1152/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/fixtures/chat-tools.ts` *(+154/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/fixtures/mock_auv.cs` *(+40/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/index.ts` *(+63/-9)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/ipc.test.ts` *(+333/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/observation-scope.test.ts` *(+71/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/real-process-issue2.test.ts` *(+375/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/request-origin.test.ts` *(+79/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/requests.test.ts` *(+154/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/requests.ts` *(+164/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/runtime.test.ts` *(+7/-85)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/runtime.ts` *(+365/-84)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/target-delivery-identity.test.ts` *(+38/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/computer-use/terminal-queue.test.ts` *(+118/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/client.test.ts` *(+37/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/client.ts` *(+37/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.test.ts` *(+635/-30)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.ts` *(+321/-48)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-approval.test.ts` *(+572/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-approval.ts` *(+272/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-notice.test.ts` *(+264/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/terminal-notice.ts` *(+40/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/tool-exposure.test.ts` *(+14/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/tool-exposure.ts` *(+11/-0)*
+- `apps/stage-tamagotchi/src/main/terminal.ts` *(+17/-0)*
+- `apps/stage-tamagotchi/src/main/tray/index.ts` *(+2/-0)*
+- `apps/stage-tamagotchi/src/main/windows/chat/index.ts` *(+4/-0)*
+- `apps/stage-tamagotchi/src/main/windows/main/index.ts` *(+8/-3)*
+- `apps/stage-tamagotchi/src/main/windows/terminal-approval/index.ts` *(+135/-0)*
+- `apps/stage-tamagotchi/src/renderer/App.vue` *(+3/-1)*
+- `apps/stage-tamagotchi/src/renderer/app.browser.test.ts` *(+2/-0)*
+- `apps/stage-tamagotchi/src/renderer/components/InteractiveArea.browser.test.ts` *(+66/-4)*
+- `apps/stage-tamagotchi/src/renderer/components/InteractiveArea.vue` *(+125/-25)*
+- `apps/stage-tamagotchi/src/renderer/components/approval-grant-mode-picker.vue` *(+65/-0)*
+- `apps/stage-tamagotchi/src/renderer/components/chat-tool-renderers/use-computer-use-screenshots.test.ts` *(+42/-0)*
+- `apps/stage-tamagotchi/src/renderer/components/chat-tool-renderers/use-computer-use-screenshots.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/context-inspector.vue` *(+317/-0)*
+- `apps/stage-tamagotchi/src/renderer/pages/chat.vue` *(+1/-2)*
+- `apps/stage-tamagotchi/src/renderer/pages/desktop-overlay.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/index.vue` *(+3/-5)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/modules/mcp.vue` *(+175/-39)*
+- `apps/stage-tamagotchi/src/renderer/pages/terminal-approval.vue` *(+155/-0)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/built-in.test.ts` *(+1/-3)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/built-in.ts` *(+0/-8)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/computer-use.ts` *(+0/-60)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/index.ts` *(+0/-2)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/mcp.browser.test.ts` *(+329/-0)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/mcp.test.ts` *(+0/-97)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/mcp.ts` *(+155/-7)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/selection.browser.test.ts` *(+0/-93)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/selection.ts` *(+0/-30)*
+- `apps/stage-tamagotchi/src/renderer/utils/mcp-tool-id.test.ts` *(+17/-0)*
+- `apps/stage-tamagotchi/src/renderer/utils/mcp-tool-id.ts` *(+6/-0)*
+- `apps/stage-tamagotchi/src/shared/eventa/computer-use.test.ts` *(+31/-0)*
+- `apps/stage-tamagotchi/src/shared/eventa/computer-use.ts` *(+146/-2)*
+- `apps/stage-tamagotchi/src/shared/eventa/index.ts` *(+7/-8)*
+- `apps/stage-tamagotchi/src/shared/eventa/terminal-approval.ts` *(+49/-0)*
+- `apps/stage-tamagotchi/src/shared/mcp-config.ts` *(+5/-1)*
+
+#### Auto-Updater & Packaging Infrastructure (`📦 import / inspect`) — 2 file(s) (+2/-0)
+- `apps/stage-tamagotchi/src/main/services/electron/auto-updater.test.ts` *(+1/-0)*
+- `apps/stage-tamagotchi/src/main/services/electron/auto-updater.ts` *(+1/-0)*
+
+#### Deprecated Surfaces (Control Island / Chat Floating / Fullscreen Island) (`⚪ ignore / rejected in fork (decoupled into Control Strip & Dedicated Chat Workspace)`) — 1 file(s) (+2/-1)
+- `apps/stage-tamagotchi/src/renderer/pages/chat-floating.vue` *(+2/-1)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 6 file(s) (+320/-82)
+- `package.json` *(+1/-1)*
+- `packages/stage-shared/package.json` *(+2/-0)*
+- `pnpm-lock.yaml` *(+87/-80)*
+- `scripts/gateway-tool-result/gateway-image-fix.patch` *(+54/-0)*
+- `scripts/gateway-tool-result/gateway-image.test.mjs` *(+170/-0)*
+- `services/computer-use-mcp/package.json` *(+6/-1)*
+
+#### Core Agent Runtime (`🔍 inspect`) — 28 file(s) (+2107/-131)
+- `packages/core-agent/README.md` *(+31/-4)*
+- `packages/core-agent/src/contracts/hook-types.ts` *(+14/-0)*
+- `packages/core-agent/src/index.ts` *(+7/-2)*
+- `packages/core-agent/src/messages/chat-completions.ts` *(+4/-2)*
+- `packages/core-agent/src/messages/compaction-contract.test.ts` *(+69/-0)*
+- `packages/core-agent/src/messages/compaction-contract.ts` *(+33/-0)*
+- `packages/core-agent/src/messages/context-budget.test.ts` *(+76/-0)*
+- `packages/core-agent/src/messages/context-budget.ts` *(+117/-0)*
+- `packages/core-agent/src/messages/conversation-compact.test.ts` *(+426/-0)*
+- `packages/core-agent/src/messages/conversation-compact.ts` *(+340/-0)*
+- `packages/core-agent/src/messages/preview.ts` *(+6/-2)*
+- `packages/core-agent/src/messages/turns.ts` *(+32/-3)*
+- `packages/core-agent/src/messages/types.ts` *(+15/-0)*
+- `packages/core-agent/src/runtime/agent-hooks.ts` *(+37/-1)*
+- `packages/core-agent/src/runtime/chat-completions.test.ts` *(+2/-2)*
+- `packages/core-agent/src/runtime/chat-completions.ts` *(+67/-30)*
+- `packages/core-agent/src/runtime/chat-orchestrator-host-options.test.ts` *(+9/-0)*
+- `packages/core-agent/src/runtime/chat-orchestrator-runtime.ts` *(+17/-0)*
+- `packages/core-agent/src/runtime/conversation-prepare.test.ts` *(+362/-0)*
+- `packages/core-agent/src/runtime/decision-budget.ts` *(+15/-0)*
+- `packages/core-agent/src/runtime/generation-step-limit.test.ts` *(+204/-0)*
+- `packages/core-agent/src/runtime/generation.ts` *(+20/-16)*
+- `packages/core-agent/src/runtime/llm-service.test.ts` *(+6/-6)*
+- `packages/core-agent/src/runtime/llm-service.ts` *(+71/-28)*
+- `packages/core-agent/src/runtime/responses.test.ts` *(+10/-9)*
+- `packages/core-agent/src/runtime/responses.ts` *(+73/-22)*
+- `packages/core-agent/src/types/chat.ts` *(+2/-2)*
+- `packages/core-agent/src/types/llm.ts` *(+42/-2)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 8 file(s) (+220/-7)
+- `packages/i18n/src/locales/en/settings.yaml` *(+45/-0)*
+- `packages/i18n/src/locales/en/stage.yaml` *(+0/-4)*
+- `packages/i18n/src/locales/en/tamagotchi/settings.yaml` *(+8/-0)*
+- `packages/i18n/src/locales/en/tamagotchi/stage.yaml` *(+57/-0)*
+- `packages/i18n/src/locales/zh-Hans/settings.yaml` *(+45/-0)*
+- `packages/i18n/src/locales/zh-Hans/stage.yaml` *(+0/-3)*
+- `packages/i18n/src/locales/zh-Hans/tamagotchi/settings.yaml` *(+8/-0)*
+- `packages/i18n/src/locales/zh-Hans/tamagotchi/stage.yaml` *(+57/-0)*
+
+#### Stage Layouts & Shells (`🔍 inspect`) — 1 file(s) (+7/-1)
+- `packages/stage-layouts/src/composables/useChatToolCallRerun.ts` *(+7/-1)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 4 file(s) (+615/-44)
+- `packages/stage-ui/src/stores/chat-background-tasks.browser.test.ts` *(+241/-3)*
+- `packages/stage-ui/src/stores/chat.contract.test.ts` *(+202/-10)*
+- `packages/stage-ui/src/stores/chat.ts` *(+171/-30)*
+- `packages/stage-ui/src/stores/chat/hooks.ts` *(+1/-1)*
+
+### 📬 Upstream Activity Radar
+#### 🆕 New Items Opened (5)
+- [PR] [#3557](https://github.com/moeru-ai/airi/pull/3557) `feat(stage-tamagotchi): add a closed Auto approval cage` by **@3361559784** *(Draft)* *(18 comments)*
+- [PR] [#3551](https://github.com/moeru-ai/airi/pull/3551) `feat(stage-ui,ui,i18n): organize conversations by place and character` by **@chiba233** *(18 comments)*
+- [PR] [#3558](https://github.com/moeru-ai/airi/pull/3558) `feat(photon-bot,stage-ui): add Photon iMessage integration and settings page` by **@shinohara-rin** *(Draft)* *(2 comments)*
+- [PR] [#3556](https://github.com/moeru-ai/airi/pull/3556) `chore(nix): update pnpmDeps hash` by **@Weathercold** *(3 comments)*
+- [PR] [#3555](https://github.com/moeru-ai/airi/pull/3555) `chore(nix): update assets hash` by **@Weathercold** *(3 comments)*
+
+#### 🔄 Status & Lifecycle Changes (5)
+- [PR] [#3549](https://github.com/moeru-ai/airi/pull/3549) `fix(stage-ui): line up the Notifications header in the drawer surface` — `OPEN` ➔ `MERGED`
+- [PR] [#3543](https://github.com/moeru-ai/airi/pull/3543) `refactor(stage-pocket): remove explicit any types` — `OPEN` ➔ `MERGED`
+- [PR] [#2313](https://github.com/moeru-ai/airi/pull/2313) `fix(stage-ui): register chat-ingestion consumers on every transport ready` — `OPEN` ➔ `MERGED`
+- [PR] [#3463](https://github.com/moeru-ai/airi/pull/3463) `fix(web-extension): read the playing video on YouTube Shorts` — `OPEN` ➔ `MERGED`
+- [PR] [#3496](https://github.com/moeru-ai/airi/pull/3496) `feat: integrate computer-use MCP, terminal approval, and conversation compact` — `OPEN` ➔ `MERGED`
+
+#### 💬 Discussion Activity (30)
+- [PR] [#3549](https://github.com/moeru-ai/airi/pull/3549) `fix(stage-ui): line up the Notifications header in the drawer surface` — *+2 comments (2 ➔ 4 total)*
+- [PR] [#3202](https://github.com/moeru-ai/airi/pull/3202) `fix(provider-inference): use valid Gemini reasoning effort` — *+1 comments (6 ➔ 7 total)*
+- [PR] [#3543](https://github.com/moeru-ai/airi/pull/3543) `refactor(stage-pocket): remove explicit any types` — *+1 comments (3 ➔ 4 total)*
+- [PR] [#2103](https://github.com/moeru-ai/airi/pull/2103) `feat(provider-inference): add Eden AI as a chat provider` — *+7 comments (2 ➔ 9 total)*
+- [PR] [#2313](https://github.com/moeru-ai/airi/pull/2313) `fix(stage-ui): register chat-ingestion consumers on every transport ready` — *+1 comments (15 ➔ 16 total)*
+- [PR] [#2083](https://github.com/moeru-ai/airi/pull/2083) `feat(stage-tamagotchi): configure ComfyUI generation timeout` — *+2 comments (15 ➔ 17 total)*
+- [PR] [#2459](https://github.com/moeru-ai/airi/pull/2459) `fix(core-agent): prevent plain-text tool call leaks` — *+2 comments (53 ➔ 55 total)*
+- [PR] [#2920](https://github.com/moeru-ai/airi/pull/2920) `feat(provider-inference): add OpenRouter transcription provider` — *+1 comments (50 ➔ 51 total)*
+- [PR] [#2232](https://github.com/moeru-ai/airi/pull/2232) `feat(stage-ui): add Voicebox local Qwen TTS and Whisper ASR providers` — *+7 comments (5 ➔ 12 total)*
+- [PR] [#2410](https://github.com/moeru-ai/airi/pull/2410) `fix(stage-ui): use MiMo v2.5 ASR for transcription` — *+4 comments (11 ➔ 15 total)*
+- [PR] [#1958](https://github.com/moeru-ai/airi/pull/1958) `fix(stage-ui): persist manual speech voice selection for catalog-free…` — *+1 comments (5 ➔ 6 total)*
+- [PR] [#3300](https://github.com/moeru-ai/airi/pull/3300) `fix(computer-use-mcp): honor Chrome bridge endpoint settings` — *+4 comments (14 ➔ 18 total)*
+- [PR] [#2163](https://github.com/moeru-ai/airi/pull/2163) `feat(stage-ui): refresh MiniMax Speech TTS provider config` — *+5 comments (7 ➔ 12 total)*
+- [PR] [#2237](https://github.com/moeru-ai/airi/pull/2237) `feat(stage-ui): add OpenCode Go provider` — *+4 comments (32 ➔ 36 total)*
+- [PR] [#3009](https://github.com/moeru-ai/airi/pull/3009) `feat(api): settle Flux packs through RevenueCat` — *+3 comments (14 ➔ 17 total)*
+- [PR] [#2567](https://github.com/moeru-ai/airi/pull/2567) `feat(provider-inference): add AnonRouter chat provider` — *+2 comments (9 ➔ 11 total)*
+- [PR] [#3440](https://github.com/moeru-ai/airi/pull/3440) `fix(provider-inference): support Volcengine Agent Plan` — *+1 comments (4 ➔ 5 total)*
+- [PR] [#3351](https://github.com/moeru-ai/airi/pull/3351) `chore(i18n): update translations` — *+1 comments (3 ➔ 4 total)*
+- [PR] [#3541](https://github.com/moeru-ai/airi/pull/3541) `chore(deps): auto bump and adapt` — *+2 comments (2 ➔ 4 total)*
+- [PR] [#3496](https://github.com/moeru-ai/airi/pull/3496) `feat: integrate computer-use MCP, terminal approval, and conversation compact` — *+4 comments (74 ➔ 78 total)*
+- [PR] [#2679](https://github.com/moeru-ai/airi/pull/2679) `docs: update development setup guide` — *+2 comments (5 ➔ 7 total)*
+- [PR] [#2545](https://github.com/moeru-ai/airi/pull/2545) `refactor(stage-ui): share provider config snapshots and cover follower edits` — *+3 comments (2 ➔ 5 total)*
+- [PR] [#2453](https://github.com/moeru-ai/airi/pull/2453) `fix(electron-screen-capture): scope source release to its owning handle and window` — *+1 comments (6 ➔ 7 total)*
+- [PR] [#2539](https://github.com/moeru-ai/airi/pull/2539) `feat(tamagotchi): pause stage if screen is locked or system is suspending` — *+2 comments (8 ➔ 10 total)*
+- [PR] [#2454](https://github.com/moeru-ai/airi/pull/2454) `fix(stage-tamagotchi): permit global shortcuts under XWayland` — *+1 comments (14 ➔ 15 total)*
+- [PR] [#2452](https://github.com/moeru-ai/airi/pull/2452) `fix(stage-tamagotchi): report Linux CA trust install failures` — *+1 comments (5 ➔ 6 total)*
+- [PR] [#2351](https://github.com/moeru-ai/airi/pull/2351) `feat(stage-ui): add MiniMax voice design support` — *+1 comments (8 ➔ 9 total)*
+- [PR] [#2960](https://github.com/moeru-ai/airi/pull/2960) `feat(api): return the request log ID in a gateway response header` — *+1 comments (0 ➔ 1 total)*
+- [PR] [#2951](https://github.com/moeru-ai/airi/pull/2951) `feat(pipelines-audio): add opt-in emoji filtering for speech` — *+3 comments (4 ➔ 7 total)*
+- [PR] [#2934](https://github.com/moeru-ai/airi/pull/2934) `fix(tamagotchi): use showWindowOnAllWorkspaces to prevent Dock icon restoring on macOS` — *+2 comments (32 ➔ 34 total)*
+
+### 👁️ Watched Upstream Monitor
+- [#2634](https://github.com/moeru-ai/airi/pull/2634) `[WIP] feat(cortico-bridge): embed Cortico persona core as AIRI's brain` [Draft] — *(1 comments)*
+  - *Focus*: External Cortico daemon vs in-process native memory; track maintainer reaction to 2-process / web breakage
+- [#2672](https://github.com/moeru-ai/airi/pull/2672) `refactor(stage-ui): bind conversations to window-local characters` [Draft] — *(48 comments)*
+  - *Focus*: Window-local character selection, conversation scoping, standalone card profile page, shared CharacterCard
+- [#2541](https://github.com/moeru-ai/airi/pull/2541) `Telltworose/feat/drop in plugins` [OPEN] — *(59 comments)*
+  - *Focus*: MCP stdio child processes & card-level tool scoping; track author rebase and explanation to maintainers regarding deleted in-process loader
+- [#2290](https://github.com/moeru-ai/airi/pull/2290) `feat(server): stream official ASR over WebSocket` [OPEN] — *(59 comments)*
+  - *Focus*: Official ASR streaming over WebSocket vs OpenAI-compatible HTTP SSE; track rebase and backend transport decisions
+- [PR] [#2120](https://github.com/moeru-ai/airi/pull/2120) `refactor(stage-pages): rebuild AIRI Card editor` [CLOSED] — *(41 comments)*
+  - *Focus*: Card editor overhaul in stage-pages, dirty draft protection, route vs modal lifecycles
+- [PR] [#2980](https://github.com/moeru-ai/airi/pull/2980) `feat(stage-ui,stage-pages): add voiceprint enrollment` [MERGED] — *(15 comments)*
+  - *Focus*: Local speaker diarization & CAM++ voiceprint enrollment; track worker bundling, enrollment UX, and WASM performance for fork port
+- [PR] [#2552](https://github.com/moeru-ai/airi/pull/2552) ` add bilingual subtitles` [Draft] — *(36 comments)*
+  - *Focus*: Bilingual subtitle rendering in stage overlays; monitor for closure/merge to evaluate for fork adoption
+- [PR] [#3000](https://github.com/moeru-ai/airi/pull/3000) `feat(memory-eval): add identity-continuity evaluation package` [OPEN] — *(126 comments)*
+  - *Focus*: Mathematical metrics (Wasserstein-1, GMM BIC bimodality, fixed-point operator) for persona continuity during long-turn memory compression; monitor maintainer triage and package boundary placement
+- [PR] [#3049](https://github.com/moeru-ai/airi/pull/3049) `fix(stage-shared): parse Electron punctuation accelerators` [MERGED] — *(3 comments)*
+  - *Focus*: Global shortcut punctuation mapping; tracked for proposal-global-shortcuts.md piggyback
+- [PR] [#3121](https://github.com/moeru-ai/airi/pull/3121) `fix(stage-tamagotchi): read WebP screenshots in computer_use_read_image` [MERGED] — *(20 comments)*
+  - *Focus*: Chromium canvas WebP-to-PNG decoder via Eventa contract; companion tool to computer_use squatted in fork capability packs. Monitor where upstream lands upon closure.
+- [PR] [#3468](https://github.com/moeru-ai/airi/pull/3468) `feat(ui): use generated beam avatars as the default user avatar` [MERGED] — *(3 comments)*
+  - *Focus*: Procedural beam avatars with dynamic chromatic hue & user profile identity; tracked for selective port per docs/design-procedural-beam-avatars-and-user-profile-identity.md
+- [PR] [#3472](https://github.com/moeru-ai/airi/pull/3472) `fix(stage-layouts): safely fallback undefined route.meta in settings layout (#3220)` [OPEN] — *(5 comments)*
+  - *Focus*: Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell
+
+---
 ## [2026-11-19] Upstream Delta: `b3a6d607..601ffe17` (6 commits, 30 files, 5 update(s))
 
 ### 🎯 Executive Highlights

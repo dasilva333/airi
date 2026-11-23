@@ -856,15 +856,13 @@ pages:
                 validators:
                   openai-compatible-check-connectivity:
                     label: Extra configuration needed for Ollama
-                    content: "Sorry to hear that Connectivity check failed for Ollama. Don't worry,
-                      for Ollama instances, extra configuration is needed for
-                      making it pass for Ollama. You need to set
-                      <code>OLLAMA_HOST</code> explicitly when start the Ollama
-                      application or Ollama CLI server, for detailed
-                      information, check <a
-                      href=\"https://airi.moeru.ai/docs/en/docs/manual/integrat\
-                      ions/providers/chat/ollama\">Ollama integration
-                      guide</a>."
+                    content: >-
+                      The connectivity check for Ollama failed. Ollama needs
+                      one more setting: set <code>OLLAMA_HOST</code> when you
+                      start the Ollama app or the Ollama CLI server. For
+                      details, see the <a
+                      href="https://airi.moeru.ai/docs/en/docs/manual/integrations/providers/chat/ollama">Ollama
+                      integration guide</a>.
     common:
       continueAnyway: Continue Anyway
       goToModelSelection: Select Model →
