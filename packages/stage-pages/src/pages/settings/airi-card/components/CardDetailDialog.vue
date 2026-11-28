@@ -37,6 +37,7 @@ import {
 } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 import DeleteCardDialog from './DeleteCardDialog.vue'
 
@@ -53,6 +54,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const router = useRouter()
 const cardStore = useAiriCardStore()
 const consciousnessStore = useConsciousnessStore()
 const speechStore = useSpeechStore()
@@ -115,6 +117,11 @@ async function handleActivate() {
   finally {
     isActivating.value = false
   }
+}
+
+function handleEditModel() {
+  emit('update:modelValue', false)
+  void router.push('/settings/models')
 }
 
 function highlightTagToHtml(text?: string) {
@@ -624,6 +631,14 @@ const scheduleAfkThreshold = computed(() => airiExt.value?.heartbeats?.afkThresh
                   icon="i-solar:pen-bold-duotone"
                   label="Edit"
                   @click="emit('edit', props.cardId)"
+                />
+                <!-- Edit Model button (active character only, since /settings/models edits the active stage model) -->
+                <Button
+                  v-if="isActive"
+                  variant="secondary"
+                  icon="i-solar:people-nearby-linear"
+                  :label="t('settings.pages.card.edit_model')"
+                  @click="handleEditModel"
                 />
                 <!-- Activation button -->
                 <Button

@@ -287,6 +287,7 @@ pages:
     loading_tab_subtitle: Preparing configuration fields and options
     loading_tab_failed: Failed to load {tab}
     presence: Presence
+    edit_model: Edit Model
   memory:
     description: Manage active awareness context, idle summaries, episodic logs, and
       lifetime relational bonds.
@@ -857,10 +858,10 @@ pages:
                   openai-compatible-check-connectivity:
                     label: Extra configuration needed for Ollama
                     content: >-
-                      The connectivity check for Ollama failed. Ollama needs
-                      one more setting: set <code>OLLAMA_HOST</code> when you
-                      start the Ollama app or the Ollama CLI server. For
-                      details, see the <a
+                      The connectivity check for Ollama failed. Ollama needs one
+                      more setting: set <code>OLLAMA_HOST</code> when you start
+                      the Ollama app or the Ollama CLI server. For details, see
+                      the <a
                       href="https://airi.moeru.ai/docs/en/docs/manual/integrations/providers/chat/ollama">Ollama
                       integration guide</a>.
     common:
