@@ -24,7 +24,8 @@ Read **`docs/design-model-customizer.md`** first. It defines the separation-of-c
 ## 2. File Map
 
 ### Component & Hosts
-- `packages/stage-ui/src/components/scenarios/settings/model-settings/ModelCustomizer.vue` — the widget itself (~960 lines).
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/ModelCustomizer.vue` — the widget itself (~960 lines), including format-exclusive tabs (`Outfits` for VRM, `VFX & Auras` for VRM/MMD, `VTube` for Live2D, plus Live2D gimmick overflow tabs).
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/components/Live2dVtubeMappingSettings.vue` — Live2D-exclusive `VTube` tab content; binds `useLive2d().vtubeInputMappingMode` (`'airi'` vs `'vtube'`) and surfaces `.vtube.json` mapping status/diagnostics synced from `Model.vue`.
 - `packages/stage-ui/src/components/scenarios/settings/model-settings/vrm-expressions.vue` — VRM settings panel; embeds `ModelCustomizer` (`local-stage=true`) AND owns the inline **mesh-part wardrobe builder** (the third domain).
 - `packages/stage-ui/src/components/scenarios/settings/model-settings/live2d.vue` — Live2D panel; `<ModelCustomizer :model-id="props.modelId || settings.stageModelSelected" :local-stage="true" />`.
 - `packages/stage-ui/src/components/scenarios/settings/model-settings/mmd.vue` — MMD panel; same embedding pattern.

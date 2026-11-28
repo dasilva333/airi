@@ -51,6 +51,13 @@ import { destroyLive2dModel } from '../../../utils/destroy'
 import { isMacOSJunk } from '../../../utils/live2d-zip-loader'
 import { OPFSCacheV2 } from '../../../utils/opfs-loader'
 import { extractArtMeshColorsFromVTube, listVTubeColorRelatedKeys } from '../../../utils/vtube-artmesh-colors'
+import {
+  createEmptyVTubeInputMappingSummary,
+  createVTubeVirtualModelProxy,
+  extractPhysicsOutputParameterIds,
+  extractVTubeInputMapping,
+  mapVTubeParameterValue,
+} from '../../../utils/vtube-input-mapping'
 
 const props = withDefaults(defineProps<{
   modelSrc?: string
@@ -455,7 +462,18 @@ const disposeShouldUpdateView = live2dStore.onShouldUpdateView(() => {
   loadModel()
 })
 
-function parseVTubeJson(text: string): { savedActiveExpressions: string[], artMeshColors: Record<string, string> } {
+const activeVTubeSummary = ref(createEmptyVTubeInputMappingSummary('none'))
+const protectedPhysicsOutputs = ref(new Set<string>())
+const isVTubeMappingActive = computed(() => {
+  const mode = props.modelId ? (live2dStore.vtubeInputMappingMode[props.modelId] ?? 'airi') : 'airi'
+  return mode === 'vtube' && activeVTubeSummary.value.status === 'ready'
+})
+
+function parseVTubeJson(text: string): {
+  savedActiveExpressions: string[]
+  artMeshColors: Record<string, string>
+  rawVTubeData: Record<string, unknown> | null
+} {
   const vtubeData = JSON.parse(text) as Record<string, unknown>
   const artMeshColors = extractArtMeshColorsFromVTube(vtubeData)
   if (Object.keys(artMeshColors).length === 0) {
@@ -469,6 +487,7 @@ function parseVTubeJson(text: string): { savedActiveExpressions: string[], artMe
       ? vtubeData.SavedActiveExpressions as string[]
       : [],
     artMeshColors,
+    rawVTubeData: vtubeData,
   }
 }
 
@@ -477,6 +496,10 @@ async function resolveMetadata() {
   const expFiles: any[] = []
   let savedActiveExpressions: string[] = []
   let artMeshColors: Record<string, string> = {}
+  let rawVTubeData: Record<string, unknown> | null = null
+  let vtubeFound = false
+  let vtubeInvalid = false
+  let physicsData: unknown = null
 
   // Case 1: Direct File upload (ZIP file)
   if (props.modelFile && props.modelFile.name.toLowerCase().endsWith('.zip')) {
@@ -494,6 +517,14 @@ async function resolveMetadata() {
         catch (e) {
           console.warn('[Live2D Metadata] Failed to parse cdi3.json from uploaded ZIP:', e)
         }
+      }
+
+      const physicsPath = filePaths.find((f: string) => f.toLowerCase().endsWith('.physics3.json') || f.toLowerCase().endsWith('.physics.json'))
+      if (physicsPath) {
+        try {
+          physicsData = JSON.parse(await zip.file(physicsPath)!.async('text'))
+        }
+        catch {}
       }
 
       const jsonPaths = filePaths.filter((f: string) => f.toLowerCase().endsWith('.json'))
@@ -515,20 +546,24 @@ async function resolveMetadata() {
 
       const vtubePath = filePaths.find((f: string) => f.toLowerCase().endsWith('.vtube.json'))
       if (vtubePath) {
+        vtubeFound = true
         try {
           const text = await zip.file(vtubePath)!.async('text')
           const parsed = parseVTubeJson(text)
           savedActiveExpressions = parsed.savedActiveExpressions
           artMeshColors = parsed.artMeshColors
+          rawVTubeData = parsed.rawVTubeData
         }
-        catch {}
+        catch {
+          vtubeInvalid = true
+        }
       }
 
       console.info(
         '[Live2D Metadata] Extracted CDI, EXP & VTube config directly from uploaded ZIP file',
         Object.keys(artMeshColors).length > 0 ? `(${Object.keys(artMeshColors).length} ArtMesh colors)` : '(no ArtMesh colors in .vtube.json)',
       )
-      return { cdiData, expFiles, savedActiveExpressions, artMeshColors }
+      return { cdiData, expFiles, savedActiveExpressions, artMeshColors, rawVTubeData, vtubeFound, vtubeInvalid, physicsData }
     }
     catch (e) {
       console.warn('[Live2D Metadata] Failed to parse uploaded ZIP file:', e)
@@ -558,6 +593,14 @@ async function resolveMetadata() {
             }
           }
 
+          const physicsPath = filePaths.find((f: string) => f.toLowerCase().endsWith('.physics3.json') || f.toLowerCase().endsWith('.physics.json'))
+          if (physicsPath) {
+            try {
+              physicsData = JSON.parse(await zip.file(physicsPath)!.async('text'))
+            }
+            catch {}
+          }
+
           const jsonPaths = filePaths.filter((f: string) => f.toLowerCase().endsWith('.json'))
           for (const jsonPath of jsonPaths) {
             const text = await zip.file(jsonPath)!.async('text')
@@ -577,13 +620,17 @@ async function resolveMetadata() {
 
           const vtubePath = filePaths.find((f: string) => f.toLowerCase().endsWith('.vtube.json'))
           if (vtubePath) {
+            vtubeFound = true
             try {
               const text = await zip.file(vtubePath)!.async('text')
               const parsed = parseVTubeJson(text)
               savedActiveExpressions = parsed.savedActiveExpressions
               artMeshColors = parsed.artMeshColors
+              rawVTubeData = parsed.rawVTubeData
             }
-            catch {}
+            catch {
+              vtubeInvalid = true
+            }
           }
 
           console.info('[Live2D Metadata] Extracted CDI, EXP & VTube config from cached ZIP file in OPFS')
@@ -599,6 +646,14 @@ async function resolveMetadata() {
             catch (e) {
               console.warn('[Live2D Metadata] Failed to parse flat cdi3.json from OPFS:', e)
             }
+          }
+
+          const physicsFile = cachedFiles.find((f: File) => !isMacOSJunk(f.name) && (f.name.toLowerCase().endsWith('.physics3.json') || f.name.toLowerCase().endsWith('.physics.json')))
+          if (physicsFile) {
+            try {
+              physicsData = JSON.parse(await physicsFile.text())
+            }
+            catch {}
           }
 
           const cachedJsonFiles = cachedFiles.filter((f: File) => !isMacOSJunk(f.name) && f.name.toLowerCase().endsWith('.json'))
@@ -620,18 +675,22 @@ async function resolveMetadata() {
 
           const vtubeFile = cachedFiles.find((f: File) => !isMacOSJunk(f.name) && f.name.toLowerCase().endsWith('.vtube.json'))
           if (vtubeFile) {
+            vtubeFound = true
             try {
               const text = await vtubeFile.text()
               const parsed = parseVTubeJson(text)
               savedActiveExpressions = parsed.savedActiveExpressions
               artMeshColors = parsed.artMeshColors
+              rawVTubeData = parsed.rawVTubeData
             }
-            catch {}
+            catch {
+              vtubeInvalid = true
+            }
           }
 
           console.info('[Live2D Metadata] Extracted CDI, EXP & VTube config directly from cached files in OPFS')
         }
-        return { cdiData, expFiles, savedActiveExpressions, artMeshColors }
+        return { cdiData, expFiles, savedActiveExpressions, artMeshColors, rawVTubeData, vtubeFound, vtubeInvalid, physicsData }
       }
     }
     catch (e) {
@@ -640,7 +699,7 @@ async function resolveMetadata() {
   }
 
   // Case 3: HTTP fetch for URL-based models (non-ZIP)
-  if (props.modelSrc && !props.modelSrc.startsWith('blob:') && Object.keys(artMeshColors).length === 0) {
+  if (props.modelSrc && !props.modelSrc.startsWith('blob:') && !vtubeFound) {
     const baseUrl = props.modelSrc.substring(0, props.modelSrc.lastIndexOf('/') + 1)
     const modelFileName = props.modelSrc.split('/').pop() ?? ''
     const modelBaseName = modelFileName.replace(/\.model3\.json$/i, '')
@@ -655,19 +714,26 @@ async function resolveMetadata() {
         const resp = await fetch(baseUrl + encodeURIComponent(vtubeFileName))
         if (!resp.ok)
           continue
-        const parsed = parseVTubeJson(await resp.text())
-        savedActiveExpressions = parsed.savedActiveExpressions
-        artMeshColors = parsed.artMeshColors
+        vtubeFound = true
+        try {
+          const parsed = parseVTubeJson(await resp.text())
+          savedActiveExpressions = parsed.savedActiveExpressions
+          artMeshColors = parsed.artMeshColors
+          rawVTubeData = parsed.rawVTubeData
+        }
+        catch {
+          vtubeInvalid = true
+        }
         if (Object.keys(artMeshColors).length > 0) {
           console.info('[Live2D Metadata] Extracted ArtMesh colors from HTTP .vtube.json:', vtubeFileName, Object.keys(artMeshColors).length)
-          break
         }
+        break
       }
       catch {}
     }
   }
 
-  return { cdiData, expFiles, savedActiveExpressions, artMeshColors }
+  return { cdiData, expFiles, savedActiveExpressions, artMeshColors, rawVTubeData, vtubeFound, vtubeInvalid, physicsData }
 }
 
 // The textures sit in the global Pixi texture cache under the model's blob URLs.
@@ -891,8 +957,17 @@ async function loadModel() {
 
     const motionControlActive = computed(() => manualMotionControl.value.active)
 
+    const vtubeVirtualValues = new Map<string, number>()
+    const vtubeVirtualProxy = createVTubeVirtualModelProxy(coreModel, protectedPhysicsOutputs.value, vtubeVirtualValues)
+
     motionManagerUpdate.register(useMotionUpdatePluginBeatSync(beatSync), 'pre')
     motionManagerUpdate.register(useMotionUpdatePluginIdleDisable(), 'pre')
+    motionManagerUpdate.register((ctx) => {
+      if (isVTubeMappingActive.value) {
+        vtubeVirtualValues.clear()
+        ctx.model = vtubeVirtualProxy as typeof ctx.model
+      }
+    }, 'post')
     motionManagerUpdate.register(useMotionUpdatePluginMouseFocus(focusAtRef, disableFocusAtRef, followSpeedRef, modelRef, toRef(() => props.width), toRef(() => props.height), motionControlActive), 'post')
     motionManagerUpdate.register(useMotionUpdatePluginIdleFocus(disableFocusAtRef, undefined, motionControlActive), 'post')
     motionManagerUpdate.register(useMotionUpdatePluginAutoEyeBlink(), 'post')
@@ -967,6 +1042,24 @@ async function loadModel() {
             // Silently ignore if parameter doesn't exist on this model
           }
         }
+      }
+    }, 'post')
+
+    motionManagerUpdate.register((ctx) => {
+      if (!isVTubeMappingActive.value)
+        return
+      ctx.model = coreModel
+      for (const binding of activeVTubeSummary.value.bindings) {
+        const [p4, p2] = binding.sourceParamIds
+        const rawVal = vtubeVirtualValues.get(p4)
+          ?? vtubeVirtualValues.get(p2)
+          ?? coreModel.getParameterValueById?.(p4)
+          ?? coreModel.getParameterValueById?.(p2)
+          ?? 0
+        try {
+          coreModel.setParameterValueById?.(binding.outputParamId, mapVTubeParameterValue(rawVal, binding))
+        }
+        catch {}
       }
     }, 'post')
 
@@ -1152,11 +1245,35 @@ async function loadModel() {
       const fileRefs = rawJson?.FileReferences || rawJson?.fileReferences
 
       // 1. CDI Parsing - Priority: zip-extracted > http fetch > core model fallback
+      if (props.modelId) {
+        live2dStore.setVTubeInputMappingMetadata(props.modelId, createEmptyVTubeInputMappingSummary('loading'))
+      }
       const resolvedMeta = await resolveMetadata()
       let cdiData = resolvedMeta.cdiData || settings?._cdiData
       artMeshColors.value = resolvedMeta.artMeshColors || {}
       if (Object.keys(artMeshColors.value).length > 0) {
         console.info('[Live2D] Loaded ArtMesh colors from .vtube.json:', Object.keys(artMeshColors.value).length)
+      }
+
+      const rawCoreModel = coreModel as any
+      const existingParamIds = new Set<string>(rawCoreModel._parameterIds || rawCoreModel._model?._parameterIds || [])
+      const vtubeSummary = resolvedMeta.vtubeInvalid
+        ? createEmptyVTubeInputMappingSummary('invalid')
+        : (!resolvedMeta.vtubeFound || !resolvedMeta.rawVTubeData)
+            ? createEmptyVTubeInputMappingSummary('none')
+            : extractVTubeInputMapping(resolvedMeta.rawVTubeData, existingParamIds.size > 0 ? existingParamIds : undefined)
+
+      activeVTubeSummary.value = vtubeSummary
+      const nextProtectedOutputs = extractPhysicsOutputParameterIds(
+        resolvedMeta.physicsData,
+        new Set(vtubeSummary.bindings.map(b => b.outputParamId)),
+      )
+      protectedPhysicsOutputs.value.clear()
+      for (const id of nextProtectedOutputs) {
+        protectedPhysicsOutputs.value.add(id)
+      }
+      if (props.modelId) {
+        live2dStore.setVTubeInputMappingMetadata(props.modelId, vtubeSummary)
       }
 
       if (!cdiData) {

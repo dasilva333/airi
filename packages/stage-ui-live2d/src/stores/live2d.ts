@@ -1,6 +1,7 @@
 import type { Live2DModel } from 'pixi-live2d-display/cubism4'
 
 import type { PixiLive2DInternalModel } from '../composables/live2d'
+import type { VTubeInputMappingMode, VTubeInputMappingSummary } from '../utils/vtube-input-mapping'
 
 import { debug } from '@proj-airi/stage-shared'
 import { useLocalStorageManualReset } from '@proj-airi/stage-shared/composables'
@@ -15,6 +16,8 @@ type BroadcastChannelEvents
     | BroadcastChannelEventTriggerMotion
     | BroadcastChannelEventTriggerEmotion
     | BroadcastChannelEventBeatSyncConfig
+    | BroadcastChannelEventVTubeInputMappingMode
+    | BroadcastChannelEventVTubeInputMappingMetadata
 
 interface BroadcastChannelEventShouldUpdateView {
   type: 'live2d-should-update-view'
@@ -42,6 +45,18 @@ export interface Live2DBeatSyncConfig {
 interface BroadcastChannelEventBeatSyncConfig {
   type: 'live2d-beat-sync-config'
   config: Live2DBeatSyncConfig
+}
+
+interface BroadcastChannelEventVTubeInputMappingMode {
+  type: 'live2d-vtube-input-mapping-mode'
+  modelId: string
+  mode: VTubeInputMappingMode
+}
+
+interface BroadcastChannelEventVTubeInputMappingMetadata {
+  type: 'live2d-vtube-input-mapping-metadata'
+  modelId: string
+  summary: VTubeInputMappingSummary
 }
 
 export const defaultModelParameters = {
@@ -212,6 +227,18 @@ export const useLive2d = defineStore('live2d', () => {
     else if (event?.type === 'live2d-beat-sync-config') {
       beatSyncConfigHooks.value.forEach(hook => hook(event.config))
     }
+    else if (event?.type === 'live2d-vtube-input-mapping-mode') {
+      vtubeInputMappingMode.value = {
+        ...vtubeInputMappingMode.value,
+        [event.modelId]: event.mode,
+      }
+    }
+    else if (event?.type === 'live2d-vtube-input-mapping-metadata') {
+      vtubeInputMappingMetadata.value = {
+        ...vtubeInputMappingMetadata.value,
+        [event.modelId]: event.summary,
+      }
+    }
   })
 
   const position = useLocalStorageManualReset<{ x: number, y: number }>('settings/live2d/position', { x: 0, y: 0 }) // position is relative to the center of the screen, units are %
@@ -229,7 +256,29 @@ export const useLive2d = defineStore('live2d', () => {
   const parameterMetadata = ref<{ id: string, name: string, groupId?: string, groupName?: string }[]>([])
   const emotionMappings = useLocalStorageManualReset<Record<string, string>>('settings/live2d/emotion-mappings', {})
   const modelParamReplayDisabled = useLocalStorageManualReset<Record<string, boolean>>('settings/live2d/model-param-replay-disabled', {})
+  const vtubeInputMappingMode = useLocalStorageManualReset<Record<string, VTubeInputMappingMode>>('settings/live2d/vtube-input-mapping-mode', {})
+  const vtubeInputMappingMetadata = ref<Record<string, VTubeInputMappingSummary>>({})
   const activeExpressions = useLocalStorageManualReset<Record<string, number>>('settings/live2d/active-expressions', {})
+
+  function setVTubeInputMappingMode(modelId: string, mode: VTubeInputMappingMode) {
+    if (!modelId)
+      return
+    vtubeInputMappingMode.value = {
+      ...vtubeInputMappingMode.value,
+      [modelId]: mode,
+    }
+    post({ type: 'live2d-vtube-input-mapping-mode', modelId, mode })
+  }
+
+  function setVTubeInputMappingMetadata(modelId: string, summary: VTubeInputMappingSummary) {
+    if (!modelId)
+      return
+    vtubeInputMappingMetadata.value = {
+      ...vtubeInputMappingMetadata.value,
+      [modelId]: summary,
+    }
+    post({ type: 'live2d-vtube-input-mapping-metadata', modelId, summary })
+  }
   const expressionData = ref<Array<{ name: string, fileName: string, data: any }>>([])
 
   // Live2D model parameters
@@ -398,6 +447,10 @@ export const useLive2d = defineStore('live2d', () => {
     expressionData,
     modelParameters,
     modelParamReplayDisabled,
+    vtubeInputMappingMode,
+    vtubeInputMappingMetadata,
+    setVTubeInputMappingMode,
+    setVTubeInputMappingMetadata,
 
     onShouldUpdateView,
     shouldUpdateView,

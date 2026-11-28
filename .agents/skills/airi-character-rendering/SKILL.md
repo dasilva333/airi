@@ -42,7 +42,9 @@ Model binary assets (GLB/VRM, moc3 ZIP, Spine json/atlas, PMX/VMD) are cached an
 
 ### A. Rendering Surfaces (The Stage)
 - `packages/stage-ui-three/src/components/Model/VRMModel.vue` — Main 3D VRM rendering surface (Three.js scene, camera, MToon material bindings, bone transforms, expressions, emotion watch sync).
-- `packages/stage-ui-live2d/src/components/scenes/live2d/Model.vue` — Main Live2D rendering surface (PixiJS canvas, Cubism motion/expression controllers, DSL VM integration).
+- `packages/stage-ui-live2d/src/components/scenes/live2d/Model.vue` — Main Live2D rendering surface (PixiJS canvas, Cubism motion/expression controllers, DSL VM integration, `.vtube.json` ArtMesh color / `SavedActiveExpressions` / `ParameterSettings` input mapping).
+- `packages/stage-ui-live2d/src/utils/vtube-artmesh-colors.ts` — Extracts VTube Studio ArtMesh multiply/screen tint tables from `.vtube.json`.
+- `packages/stage-ui-live2d/src/utils/vtube-input-mapping.ts` — Extracts VTube Studio `ParameterSettings` bindings, maps AIRI control signals across input/output ranges, resolves chained `.physics3.json` output parameters, and provides `createVTubeVirtualModelProxy` to suppress conflicting writes to physics outputs while capturing per-frame virtual values.
 - `packages/stage-ui-spine/src/components/scenes/spine/Model.vue` — Main 2D Spine rendering surface.
 - `packages/stage-ui-mmd/src/components/scenes/MMD.vue` — Main 3D MMD rendering surface.
 - `packages/stage-ui/src/components/scenes/RendererStage.vue` — Unified stage component that mounts the appropriate model component based on active card `displayModelId`.

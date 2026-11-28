@@ -1148,6 +1148,7 @@ Note: head-tethered captions render as a floating PIXIRenderer panel pointing at
 | `settings/live2d/shadow-enabled` | `boolean` | `true` | `stores/settings/live2d.ts` |
 | `settings/live2d/max-fps` | `number` | `0` | `stores/settings/live2d.ts` |
 | `settings/live2d/scale` | `number` | `1` | `stores/settings/live2d.ts` |
+| `settings/live2d/vtube-input-mapping-mode` | `Record<string, 'airi' \| 'vtube'>` | `{}` | `packages/stage-ui-live2d/src/stores/live2d.ts` |
 
 ### 4.14 Spine
 

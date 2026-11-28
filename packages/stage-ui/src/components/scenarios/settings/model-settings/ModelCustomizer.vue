@@ -28,6 +28,7 @@ import { computed, ref, toRaw, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 
+import Live2dVtubeMappingSettings from './components/Live2dVtubeMappingSettings.vue'
 import ModelCustomizerSkeleton from './components/ModelCustomizerSkeleton.vue'
 import WardrobeMeshTreeNode from './components/WardrobeMeshTreeNode.vue'
 import ExpressionExplorer from './ExpressionExplorer.vue'
@@ -396,8 +397,14 @@ const rawMotions = computed<UnifiedMotion[]>(() => {
 })
 
 // Filter states
-export type CustomizerTab = 'expressions' | 'motions' | 'outfits' | 'vfx' | 'switches' | 'choices' | 'reactions' | 'paramValues' | 'intimacy'
+export type CustomizerTab = 'expressions' | 'motions' | 'outfits' | 'vfx' | 'vtube' | 'switches' | 'choices' | 'reactions' | 'paramValues' | 'intimacy'
 const activeTab = ref<CustomizerTab>('expressions')
+
+watch(() => modelType.value, (nextType) => {
+  if (nextType !== 'live2d' && activeTab.value === 'vtube') {
+    activeTab.value = 'expressions'
+  }
+})
 
 const isAdvancedTabActive = computed(() => {
   return ['switches', 'choices', 'reactions', 'paramValues', 'intimacy'].includes(activeTab.value)
@@ -961,8 +968,8 @@ function toggleMotionCycle(key: string) {
         </div>
       </div>
 
-      <!-- Segment Toggle: Emotions / Motions / Outfits / VFX / More Gimmicks -->
-      <div v-if="rawMotions.length > 0 || modelType === 'vrm' || modelType === 'mmd' || hasAdvancedGimmicks" class="shrink-0 pb-1">
+      <!-- Segment Toggle: Emotions / Motions / Outfits / VFX / VTube / More Gimmicks -->
+      <div v-if="rawMotions.length > 0 || modelType === 'vrm' || modelType === 'mmd' || modelType === 'live2d' || hasAdvancedGimmicks" class="shrink-0 pb-1">
         <div class="flex rounded-lg bg-neutral-100 p-0.5 dark:bg-neutral-800">
           <button
             class="flex-1 cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-all"
@@ -1002,6 +1009,16 @@ function toggleMotionCycle(key: string) {
             @click="activeTab = 'vfx'"
           >
             VFX & Auras (4)
+          </button>
+          <button
+            v-if="modelType === 'live2d'"
+            class="flex-1 cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-all"
+            :class="activeTab === 'vtube'
+              ? 'bg-white text-neutral-800 shadow-sm dark:bg-neutral-700 dark:text-neutral-100'
+              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300'"
+            @click="activeTab = 'vtube'"
+          >
+            VTube
           </button>
 
           <!-- Feature-Gated Overflow More Dropdown -->
@@ -1077,7 +1094,7 @@ function toggleMotionCycle(key: string) {
       <ModelCustomizerSkeleton v-if="capabilitiesLoading && activeTab !== 'expressions'" :show-tabs="false" class="my-1" />
 
       <!-- Filter Controls (Motions only — expressions live in ExpressionExplorer) -->
-      <div v-if="!capabilitiesLoading && activeTab !== 'outfits' && activeTab !== 'vfx' && activeTab !== 'expressions' && !isAdvancedTabActive" class="flex shrink-0 items-center justify-between py-2">
+      <div v-if="!capabilitiesLoading && activeTab !== 'outfits' && activeTab !== 'vfx' && activeTab !== 'vtube' && activeTab !== 'expressions' && !isAdvancedTabActive" class="flex shrink-0 items-center justify-between py-2">
         <span class="text-[10px] text-neutral-400 font-bold tracking-wider uppercase">
           Filters
         </span>
@@ -1879,6 +1896,13 @@ function toggleMotionCycle(key: string) {
                 >
               </div>
             </div>
+          </div>
+        </template>
+
+        <!-- ====== VTUBE STUDIO INPUT MAPPING ====== -->
+        <template v-else-if="activeTab === 'vtube'">
+          <div class="pt-1">
+            <Live2dVtubeMappingSettings :model-id="props.modelId" />
           </div>
         </template>
 
