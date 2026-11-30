@@ -104,11 +104,9 @@ describe('openrouter-audio-speech provider', () => {
       { id: 'af_heart', name: 'Af Heart', provider: 'openrouter-audio-speech', languages: [] },
     ])
 
-    // Model with null/empty supported_voices returns default placeholder voice:
+    // Model with null/empty supported_voices returns empty list so UI shows custom voice ID input:
     const seedVoices = await openrouterMeta.capabilities.listVoices?.({ apiKey: 'k' }, 'bytedance-seed/seed-audio-1-0')
-    expect(seedVoices).toEqual([
-      { id: 'default', name: 'Default', provider: 'openrouter-audio-speech', languages: [] },
-    ])
+    expect(seedVoices).toEqual([])
 
     // Fallback to OpenAI voices when model is not found in catalog:
     const unknownVoices = await openrouterMeta.capabilities.listVoices?.({ apiKey: 'k' }, 'unknown/model')

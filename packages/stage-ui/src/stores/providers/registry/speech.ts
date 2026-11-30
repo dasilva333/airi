@@ -2738,13 +2738,9 @@ export function createSpeechMetadata(t: ComposerTranslation): Record<string, Pro
                   } satisfies VoiceInfo))
                 }
 
-                // Model has no discrete voice catalog (e.g. prompt-guided or single default speaker)
-                return [{
-                  id: 'default',
-                  name: 'Default',
-                  provider: 'openrouter-audio-speech',
-                  languages: [],
-                } satisfies VoiceInfo]
+                // Model has no discrete voice catalog (e.g. prompt-guided or custom voice IDs) —
+                // return [] so the UI renders an open-ended voice ID input.
+                return []
               }
             }
           }
