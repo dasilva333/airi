@@ -25,6 +25,8 @@ files:
 asar: true
 asarUnpack:
   - '**/*.node' # native binaries
+  - '**/node_modules/loudness/**'
+  - '**/node_modules/active-win/**'
 
 extraMetadata:
   name: ai.moeru.airi.dasilva333

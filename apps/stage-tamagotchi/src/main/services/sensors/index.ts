@@ -2,9 +2,11 @@ import type { createContext } from '@moeru/eventa/adapters/electron/main'
 import type { ActiveWindowEntry, WindowInfo } from '@proj-airi/stage-shared'
 
 import { Buffer } from 'node:buffer'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { freemem, loadavg, totalmem } from 'node:os'
-import { platform, stdout } from 'node:process'
+import { join } from 'node:path'
+import { platform, resourcesPath, stdout } from 'node:process'
 
 import { useLogg } from '@guiiai/logg'
 import { defineInvokeHandler } from '@moeru/eventa'
@@ -18,37 +20,49 @@ import {
   sensorsGetVolumeLevel,
   sensorsSetTrackingEnabled,
 } from '@proj-airi/stage-shared'
-import { powerMonitor } from 'electron'
+import { app, powerMonitor } from 'electron'
 import { x } from 'tinyexec'
 
-const require = createRequire(import.meta.url)
-let activeWindow: any = null
-let loudness: any = null
-let si: any = null
-
-try {
-  activeWindow = require('active-win')
-  if (activeWindow && typeof activeWindow.activeWindow === 'function') {
-    activeWindow = activeWindow.activeWindow
+function getSensorRequireBases(): (string | URL)[] {
+  const bases: (string | URL)[] = [import.meta.url]
+  const appPath = app?.getAppPath?.()
+  if (appPath) {
+    bases.push(join(appPath, 'package.json'))
+    const unpackedAppPath = appPath.replace(/app\.asar$/, 'app.asar.unpacked')
+    if (unpackedAppPath !== appPath)
+      bases.push(join(unpackedAppPath, 'package.json'))
   }
-}
-catch (err) {
-  console.warn('[Sensors] Failed to load active-win native module. Will use fallbacks.', err)
-}
-
-try {
-  loudness = require('loudness')
-}
-catch (err) {
-  console.warn('[Sensors] Failed to load loudness module.', err)
+  if (resourcesPath) {
+    bases.push(
+      join(resourcesPath, 'app.asar', 'package.json'),
+      join(resourcesPath, 'app.asar.unpacked', 'package.json'),
+    )
+  }
+  return [...new Set(bases)]
 }
 
-try {
-  si = require('systeminformation')
+function resolveSensorModule<T = any>(moduleName: string): T | null {
+  let lastError: unknown = null
+  for (const base of getSensorRequireBases()) {
+    try {
+      const req = createRequire(base)
+      return req(moduleName) as T
+    }
+    catch (err) {
+      lastError = err
+    }
+  }
+  console.warn(`[Sensors] Failed to load ${moduleName} from all candidate roots:`, lastError)
+  return null
 }
-catch (err) {
-  console.warn('[Sensors] Failed to load systeminformation module.', err)
+
+let activeWindow: any = resolveSensorModule('active-win')
+if (activeWindow && typeof activeWindow.activeWindow === 'function') {
+  activeWindow = activeWindow.activeWindow
 }
+
+const loudness: any = resolveSensorModule('loudness')
+const si: any = resolveSensorModule('systeminformation')
 
 const log = useLogg('main/sensors').useGlobalConfig()
 
@@ -65,7 +79,9 @@ const ERROR_LOG_INTERVAL = 60000 // Only log once per minute
 let win32Bridge: any = null
 if (platform === 'win32') {
   try {
-    const koffi: any = require('koffi')
+    const koffi: any = resolveSensorModule('koffi')
+    if (!koffi)
+      throw new Error('koffi could not be resolved')
     const user32 = koffi.load('user32.dll')
     const kernel32 = koffi.load('kernel32.dll')
 
@@ -274,6 +290,16 @@ function stopTracking() {
 export async function createSensorsService(params: { context: ReturnType<typeof createContext>['context'] }) {
   const { context } = params
 
+  if (!activeWindow) {
+    try {
+      const mod: any = await import('active-win')
+      activeWindow = typeof mod?.activeWindow === 'function' ? mod.activeWindow : mod
+    }
+    catch (err) {
+      log.withError(err).debug('Async import fallback for active-win did not succeed.')
+    }
+  }
+
   // Start background tracking automatically so window history accumulates across all windows
   startTracking()
 
@@ -325,17 +351,42 @@ export async function createSensorsService(params: { context: ReturnType<typeof 
   )
 
   async function getVolumeLevel(): Promise<number> {
-    try {
-      if (!loudness)
-        return 0
-      const vol = await loudness.getVolume()
-      const muted = await loudness.getMuted()
-      if (muted)
-        return 0
-      return vol
+    if (loudness) {
+      try {
+        const vol = await loudness.getVolume()
+        const muted = await loudness.getMuted()
+        if (muted)
+          return 0
+        return vol
+      }
+      catch (err) {
+        log.withError(err).warn('Failed to get system volume via loudness')
+      }
     }
-    catch (err) {
-      log.withError(err).warn('Failed to get system volume via loudness')
+
+    // On Windows packaged builds, loudness spawns an .exe that fails if inside app.asar.
+    // Probe unpacked locations directly if available.
+    if (platform === 'win32') {
+      const unpackedCandidates = [
+        resourcesPath ? join(resourcesPath, 'app.asar.unpacked', 'node_modules', 'loudness', 'impl', 'windows', 'adjust_get_current_system_volume_vista_plus.exe') : '',
+        app?.getAppPath ? join(app.getAppPath().replace(/app\.asar$/, 'app.asar.unpacked'), 'node_modules', 'loudness', 'impl', 'windows', 'adjust_get_current_system_volume_vista_plus.exe') : '',
+      ].filter(Boolean)
+
+      for (const exePath of unpackedCandidates) {
+        if (!existsSync(exePath))
+          continue
+        try {
+          const result = await x(exePath, [])
+          const parts = result.stdout.trim().split(' ')
+          const vol = Number.parseInt(parts[0] ?? '', 10)
+          const muted = Boolean(Number.parseInt(parts[1] ?? '0', 10))
+          if (!Number.isNaN(vol))
+            return muted ? 0 : vol
+        }
+        catch (err) {
+          log.withError(err).warn('Failed to execute unpacked loudness binary')
+        }
+      }
     }
 
     return 0

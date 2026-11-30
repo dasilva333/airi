@@ -211,6 +211,8 @@ export default {
   asar: true,
   asarUnpack: [
     '**/*.node',
+    '**/node_modules/loudness/**',
+    '**/node_modules/active-win/**',
   ],
   extraMetadata: {
     name: 'ai.moeru.airi.dasilva333',
