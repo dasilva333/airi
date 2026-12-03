@@ -125,6 +125,8 @@ Maintain an active rolling monitor of high-impact upstream PRs during scheduled 
 - **Reconnaissance Tracking (Observe Everything)**:
   - The upstream radar in `docs/UPSTREAM_RADAR.md` MUST capture the full macro picture: commits, PRs, comments, cloud features, Stripe, billing, auth, and community velocity.
   - The user wants visibility into upstream's total trajectory, even for features this fork will never adopt.
+- **Compact GitHub PR Links**:
+  - Every PR `#N` referenced in `docs/UPSTREAM_RADAR.md` (across Executive Highlights, Discussion & Community Buzz, Cherry-Pick Candidates, and Divergence / Collision Warnings) MUST be formatted as a compact markdown link to its GitHub page, e.g. `[#3673](https://github.com/moeru-ai/airi/pull/3673)`.
 - **Cherry-Pick Triage (Filter Deliberately)**:
   - When recommending **Cherry-Pick Candidates**, strictly filter against the architectural shifts above.
   - Never recommend `controls-island` fixes, hosted cloud auth/billing, or single-actor assumptions.
