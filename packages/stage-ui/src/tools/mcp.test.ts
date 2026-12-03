@@ -2,6 +2,7 @@ import type { McpToolBridge } from '../stores/mcp-tool-bridge'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { stripLargeInlineImagesForPersistence } from '../stores/chat/message-sanitizer'
 import { clearMcpToolBridge, setMcpToolBridge } from '../stores/mcp-tool-bridge'
 import { mcpTools } from './mcp'
 
@@ -164,5 +165,91 @@ describe('mCP builtin tools', () => {
       isError: true,
       content: [{ type: 'text', text: 'Connection timed out' }],
     })
+  })
+
+  it('projects MCP image blocks to xsAI image_url parts and strips oversized images before persistence (#3629)', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = ['mcp']
+    const base64Data = 'A'.repeat(40_000)
+    const mockBridge: McpToolBridge = {
+      listTools: vi.fn().mockResolvedValue([
+        {
+          serverName: 'vision',
+          name: 'vision::capture',
+          toolName: 'capture',
+          inputSchema: { type: 'object' },
+        },
+      ]),
+      callTool: vi.fn().mockResolvedValue({
+        structuredContent: { width: 1280, height: 720 },
+        content: [
+          { type: 'text', text: 'Captured screen.' },
+          { type: 'image', data: base64Data, mimeType: 'image/png' },
+        ],
+      }),
+      getRuntimeStatus: vi.fn(),
+    }
+    setMcpToolBridge(mockBridge)
+
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'vision::capture', parameters: [] },
+      { messages: [], toolCallId: 'call-image' },
+    )
+
+    expect(result).toEqual([
+      { type: 'text', text: 'Captured screen.' },
+      { type: 'image_url', image_url: { url: `data:image/png;base64,${base64Data}` } },
+      { type: 'text', text: JSON.stringify({ dispatchOutcome: 'response_received', structuredContent: { width: 1280, height: 720 } }) },
+    ])
+
+    const [sanitized] = stripLargeInlineImagesForPersistence([
+      {
+        id: 'assistant-1',
+        role: 'assistant',
+        content: '',
+        slices: [],
+        tool_results: [{ id: 'call-image', result: result as any }],
+        createdAt: 1,
+      },
+    ])
+    expect(sanitized.tool_results?.[0]?.result).toEqual([
+      { type: 'text', text: 'Captured screen.' },
+      { type: 'text', text: '[Image omitted — large inline attachment stripped before persistence]' },
+      { type: 'text', text: JSON.stringify({ dispatchOutcome: 'response_received', structuredContent: { width: 1280, height: 720 } }) },
+    ])
+  })
+
+  it('replaces invalid MCP image blocks with a safe text fallback (#3629)', async () => {
+    mockActiveCard.extensions.airi.generation.known.allowedTools = ['mcp']
+    const mockBridge: McpToolBridge = {
+      listTools: vi.fn().mockResolvedValue([
+        {
+          serverName: 'vision',
+          name: 'vision::capture',
+          toolName: 'capture',
+          inputSchema: { type: 'object' },
+        },
+      ]),
+      callTool: vi.fn().mockResolvedValue({
+        content: [
+          { type: 'image', data: 'abc', mimeType: 'text/html' },
+          { type: 'image', data: '', mimeType: 'image/png' },
+        ],
+      }),
+      getRuntimeStatus: vi.fn(),
+    }
+    setMcpToolBridge(mockBridge)
+
+    const [, callTool] = await mcpTools()
+    const result = await callTool.execute(
+      { name: 'vision::capture', parameters: [] },
+      { messages: [], toolCallId: 'call-invalid-image' },
+    )
+
+    expect(result).toEqual([
+      { type: 'text', text: 'The MCP server returned an invalid image block.' },
+      { type: 'text', text: 'The MCP server returned an invalid image block.' },
+      { type: 'text', text: JSON.stringify({ dispatchOutcome: 'response_received' }) },
+    ])
   })
 })

@@ -1,3 +1,5 @@
+import type { CommonContentPart } from '@xsai/shared-chat'
+
 import type { McpCallToolResult, McpDispatchOutcome, McpToolDescriptor } from '../stores/mcp-tool-bridge'
 
 import { tool } from '@xsai/tool'
@@ -8,6 +10,32 @@ import { useAiriCardStore } from '../stores/modules/airi-card'
 import { executeBashCommand } from '../stores/modules/tools/bash'
 
 export type { McpCallToolResult, McpDispatchOutcome }
+
+/**
+ * Ensure all parts of the content array have a format supported by xsAI
+ * (`text` or `image_url`) so xsAI does not JSON-serialize raw base64 image
+ * payloads as text tokens and `stripLargeInlineImagesForPersistence` can strip
+ * oversized inline `data:` image URLs before IndexedDB/BroadcastChannel writes.
+ */
+export function projectMcpToolResult(result: McpCallToolResult): McpCallToolResult | CommonContentPart[] {
+  if (!result.content?.some(part => part.type === 'image'))
+    return result
+
+  const { content, ...metadata } = result
+  const parts = content.map<CommonContentPart>((part) => {
+    if (part.type === 'image') {
+      if (typeof part.data !== 'string' || !part.data || typeof part.mimeType !== 'string' || !/^image\/[\w.+-]+$/i.test(part.mimeType))
+        return { type: 'text', text: 'The MCP server returned an invalid image block.' }
+      return { type: 'image_url', image_url: { url: `data:${part.mimeType};base64,${part.data}` } }
+    }
+    if (part.type === 'text' && typeof part.text === 'string')
+      return { type: 'text', text: part.text }
+    return { type: 'text', text: JSON.stringify(part) }
+  })
+  if (Object.keys(metadata).length > 0)
+    parts.push({ type: 'text', text: JSON.stringify(metadata) })
+  return parts
+}
 
 function filterToolsForCard(rawTools: McpToolDescriptor[]): McpToolDescriptor[] {
   const cardStore = useAiriCardStore()
@@ -203,10 +231,10 @@ const tools = [
         })
 
         console.log(`[mcp_call_tool] ✅ Result for "${name}":`, result)
-        return {
+        return projectMcpToolResult({
           dispatchOutcome: result.dispatchOutcome ?? 'response_received',
           ...result,
-        } satisfies McpCallToolResult
+        })
       }
       catch (error) {
         console.error(`[mcp_call_tool] ❌ Error calling "${name}":`, error)
