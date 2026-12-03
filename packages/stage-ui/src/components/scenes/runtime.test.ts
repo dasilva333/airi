@@ -17,6 +17,6 @@ describe('shouldRunLive2dLipSyncLoop', () => {
     expect(source).not.toContain('@proj-airi/drizzle-duckdb-wasm')
     expect(source).not.toContain('getImportUrlBundles')
     expect(source).not.toContain('memory_test')
-    expect(source).toMatch(/if\s*\(isElectron\.value\)\s*state\.value\s*=\s*['"]mounted['"]/)
+    expect(source).toMatch(/if\s*\(isElectronHost\.value\)\s*\{?\s*state\.value\s*=\s*['"]mounted['"]/)
   })
 })
