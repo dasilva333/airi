@@ -17,7 +17,7 @@ export interface SearchItem {
  * Converts a canonical CatalogNodeItem into a SearchItem for autocomplete indexing.
  */
 export function convertCatalogItemToSearchItem(item: CatalogNodeItem): SearchItem | null {
-  if (item.id === 'hub' || item.kind === 'root') {
+  if (item.id === 'hub' || item.kind === 'root' || item.hidden) {
     return null
   }
 

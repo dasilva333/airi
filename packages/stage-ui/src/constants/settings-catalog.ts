@@ -42,6 +42,7 @@ export interface CatalogNodeItem {
   parentId: string | null
   kind?: 'root' | 'area' | 'category' | 'page' | 'tool'
   desktopOnly?: boolean
+  hidden?: boolean
   keywords?: string[]
 }
 
@@ -1147,6 +1148,8 @@ export function buildSettingsCatalogTopology(
   const nodesById: Record<string, SettingsTopologyNode> = {}
 
   for (const item of allItems) {
+    if (item.hidden)
+      continue
     nodesById[item.id] = {
       id: item.id,
       label: item.label,
@@ -1162,6 +1165,7 @@ export function buildSettingsCatalogTopology(
       kind: item.kind || 'page',
       icon: item.icon,
       desktopOnly: item.desktopOnly,
+      hidden: item.hidden,
       metadata: {
         clusterGroup: item.clusterGroup,
       },

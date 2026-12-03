@@ -4,12 +4,49 @@ import process from 'node:process'
 
 import { execSync } from 'node:child_process'
 
-const REPO = 'dasilva333/airi'
 const args = process.argv.slice(2)
 const isWatch = args.includes('--watch') || args.includes('-w')
 const isRelease = args.includes('--release') || args.includes('-r')
 const isLogError = args.includes('--log-error') || args.includes('-e')
-const tagArg = args.find(a => a.startsWith('--tag='))?.split('=')[1] || 'v0.9.36-stable.20261001'
+const isSelfTest = args.includes('--self-test')
+const isAdvisory = args.includes('--advisory')
+const tagArg = args.find(a => a.startsWith('--tag='))?.split('=')[1]
+
+const FALLBACK_REPO = 'dasilva333/airi'
+function repoFromOrigin() {
+  try {
+    const url = execSync('git remote get-url origin', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] }).trim()
+    const match = url.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\/?$/)
+    return match ? match[1] : null
+  }
+  catch {
+    return null
+  }
+}
+const repoOverride = args.find(a => a.startsWith('--repo='))?.slice('--repo='.length) || process.env.CI_REPO
+const REPO = repoOverride || repoFromOrigin() || FALLBACK_REPO
+if (!/^[\w.-]+\/[\w.-]+$/.test(REPO)) {
+  console.error(`❌ Invalid repository slug: ${REPO}`)
+  process.exit(1)
+}
+
+const REQUIRED_RELEASE_ARTIFACTS = [
+  { label: 'macOS dmg', pattern: /\.dmg$/ },
+  { label: 'macOS zip', pattern: /-mac\.zip$/ },
+  { label: 'Windows installer', pattern: /-windows-x64-setup\.exe$/ },
+  { label: 'Windows zip', pattern: /-windows-x64\.zip$/ },
+  { label: 'Linux x64 bundle', pattern: /-linux-(?:x64|amd64).*\.(?:deb|rpm|flatpak|AppImage)$/i },
+  { label: 'Linux arm64 bundle', pattern: /-linux-(?:arm64|aarch64).*\.(?:deb|rpm|flatpak|AppImage)$/i },
+  { label: 'Android APK', pattern: /\.apk$/ },
+  { label: 'iOS IPA', pattern: /\.ipa$/ },
+]
+
+function missingReleaseArtifacts(assets) {
+  const names = assets.map(a => typeof a === 'string' ? a : a.name)
+  return REQUIRED_RELEASE_ARTIFACTS
+    .filter(({ pattern }) => !names.some(name => pattern.test(name)))
+    .map(({ label }) => label)
+}
 
 function gh(cmd) {
   try {
@@ -38,25 +75,83 @@ function formatDuration(startedAt, completedAt) {
   return `${min}m${remSec}s`
 }
 
-function printReleaseAssets(tag) {
-  console.log(`\n📦 Assets for Release [${tag}]:`)
-  try {
-    const data = ghJson(`release view ${tag} -R ${REPO} --json assets,tagName,publishedAt`)
-    if (!data || !data.assets || data.assets.length === 0) {
-      console.log('  No assets attached yet.')
-      return
-    }
+function printReleaseAssets(tag, assets, publishedAt) {
+  console.info(`\n📦 Assets for Release [${tag}]:`)
+  if (!assets || assets.length === 0) {
+    console.info('  No assets attached yet.')
+    return
+  }
 
-    console.log(`  Published: ${data.publishedAt} | Total Assets: ${data.assets.length}\n`)
-    const maxName = Math.max(...data.assets.map(a => a.name.length), 10)
-    for (const a of data.assets) {
-      const sizeMb = (a.size / (1024 * 1024)).toFixed(2)
-      console.log(`  • ${a.name.padEnd(maxName + 2)} ${sizeMb.padStart(7)} MB  (${a.contentType || 'file'})`)
+  console.info(`  Published: ${publishedAt} | Total Assets: ${assets.length}\n`)
+  const maxName = Math.max(...assets.map(a => a.name.length), 10)
+  for (const a of assets) {
+    const sizeMb = (a.size / (1024 * 1024)).toFixed(2)
+    console.info(`  • ${a.name.padEnd(maxName + 2)} ${sizeMb.padStart(7)} MB  (${a.contentType || 'file'})`)
+  }
+}
+
+function verifyReleaseAssets(tag, { advisory = false } = {}) {
+  const data = ghJson(`release view ${tag} -R ${REPO} --json assets,tagName,publishedAt`)
+  printReleaseAssets(tag, data?.assets, data?.publishedAt)
+  const missing = missingReleaseArtifacts(data?.assets ?? [])
+  if (missing.length === 0) {
+    console.info(`\n✅ Release ${tag} has all required platform artifacts.`)
+    return
+  }
+
+  const level = advisory ? console.warn : console.error
+  level(`\n${advisory ? '⚠️' : '❌'} Release ${tag} is incomplete. Missing artifacts:`)
+  for (const label of missing)
+    level(`  - ${label}`)
+
+  if (advisory) {
+    console.info(`ℹ️ Linux assets may still be building; the release gate has not failed.`)
+    return
+  }
+
+  process.exitCode = 1
+  throw new Error(`Release ${tag} is missing ${missing.length} required artifact(s)`)
+}
+
+function selfTest() {
+  const complete = [
+    'AIRI-1.2.3-ios.ipa',
+    'AIRI-1.2.3-pocket.apk',
+    'airi-1.2.3-darwin-arm64.dmg',
+    'airi-1.2.3-arm64-mac.zip',
+    'airi-1.2.3-windows-x64-setup.exe',
+    'airi-1.2.3-windows-x64.zip',
+    'airi-1.2.3-linux-amd64.deb',
+    'airi-1.2.3-linux-aarch64.rpm',
+  ]
+  const cases = [
+    { name: 'complete release', assets: complete, expected: [] },
+    { name: 'no assets', assets: [], expected: REQUIRED_RELEASE_ARTIFACTS.map(a => a.label) },
+    {
+      name: 'missing linux and mobile',
+      assets: complete.filter(n => !/-linux-|\.ipa$|\.apk$/.test(n)),
+      expected: [
+        'Linux x64 bundle',
+        'Linux arm64 bundle',
+        'Android APK',
+        'iOS IPA',
+      ],
+    },
+  ]
+
+  let failed = false
+  for (const { name, assets, expected } of cases) {
+    const actual = missingReleaseArtifacts(assets)
+    const ok = JSON.stringify(actual) === JSON.stringify(expected)
+    console.info(`${ok ? '✓' : '✗'} ${name}: ${actual.length} missing`)
+    if (!ok) {
+      console.error(`  expected: ${expected.join(', ') || '(none)'}`)
+      console.error(`  actual:   ${actual.join(', ') || '(none)'}`)
+      failed = true
     }
   }
-  catch (err) {
-    console.error(`  Failed to fetch release: ${err.message}`)
-  }
+
+  process.exitCode = failed ? 1 : 0
 }
 
 function getWorkflowSummary() {
@@ -163,32 +258,45 @@ function printStatusTable() {
 }
 
 async function main() {
+  if (isSelfTest) {
+    selfTest()
+    return
+  }
+
   if (isRelease) {
-    printReleaseAssets(tagArg)
+    if (!tagArg) {
+      console.error('❌ Error: --release requires --tag=<tag> (a release check without a tag verifies the wrong release).')
+      process.exit(1)
+    }
+    verifyReleaseAssets(tagArg, { advisory: isAdvisory })
     return
   }
 
   if (isLogError) {
     const runId = args.find(a => /^\d+$/.test(a))
     const target = runId ? `run view ${runId} --log-failed` : 'run view --log-failed'
-    console.log(gh(`${target} -R ${REPO}`))
+    console.info(gh(`${target} -R ${REPO}`))
     return
   }
 
   const { activeCount } = printStatusTable()
 
   if (isWatch && activeCount > 0) {
-    console.log(`\nWatching ${activeCount} active run(s)... (press Ctrl+C to stop)`)
+    console.info(`\nWatching ${activeCount} active run(s)... (press Ctrl+C to stop)`)
     while (true) {
       await new Promise(r => setTimeout(r, 20000))
       const res = printStatusTable()
       if (res.activeCount === 0) {
-        console.log('\n🎉 All runs completed.')
-        printReleaseAssets(tagArg)
-        process.exit(res.hasFailure ? 1 : 0)
+        console.info('\n🎉 All runs completed.')
+        if (tagArg)
+          verifyReleaseAssets(tagArg)
+        process.exit(res.hasFailure || process.exitCode ? 1 : 0)
       }
     }
   }
 }
 
-main()
+main().catch((err) => {
+  console.error(`❌ ${err.message}`)
+  process.exit(process.exitCode || 1)
+})

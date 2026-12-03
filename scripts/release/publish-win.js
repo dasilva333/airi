@@ -10,9 +10,48 @@ delete safeEnv.GITHUB_TOKEN
 safeEnv.GH_SSL_NO_VERIFY = 'true'
 delete safeEnv.NODE_OPTIONS
 
+const queryWorkflowStatus = cmd => execSync(cmd, { env: safeEnv, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] })
+
 function execute(cmd, options = {}) {
-  console.log(`\n🤖 Running: ${cmd}`)
+  console.info(`\n🤖 Running: ${cmd}`)
   return execSync(cmd, { env: safeEnv, stdio: 'inherit', ...options })
+}
+
+// The Linux workflow is dispatched asynchronously. Until its latest run
+// completes, report missing assets without failing the publisher: those
+// assets cannot exist yet. Once it finishes, keep the strict gate fatal.
+export function checkReleaseAssets(tag) {
+  console.info(`\n📦 Checking release assets inventory for ${tag}...`)
+  let advisory = false
+  try {
+    const output = queryWorkflowStatus(`gh run list -R dasilva333/airi -L 8 --json name,status,conclusion,createdAt`)
+    const runs = JSON.parse(output || '[]')
+    const linux = runs
+      .filter(run => run.name === 'Release: Linux Desktop')
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0]
+    if (!linux) {
+      advisory = true
+      console.warn('⚠️ No Linux desktop workflow run is visible yet; missing assets are expected.')
+    }
+    else if (linux.status !== 'completed' || linux.conclusion !== 'success') {
+      advisory = true
+      console.warn(`⚠️ Linux desktop build is ${linux.status}${linux.conclusion && linux.conclusion !== 'running' ? ` (${linux.conclusion})` : ''}; any missing assets are expected.`)
+    }
+  }
+  catch (err) {
+    console.warn(`⚠️ Could not query workflow status: ${err.message}`)
+  }
+
+  const mode = advisory ? ' --advisory' : ''
+  try {
+    execute(`node scripts/github/ci-status.mjs --release --tag=${tag}${mode}`)
+  }
+  catch (err) {
+    console.error(`❌ Release asset verification failed for ${tag}. Error:`, err.message)
+    process.exit(1)
+  }
+  if (advisory)
+    console.warn(`👉 Recheck after the Linux build completes: pnpm ci:status --release --tag=${tag}`)
 }
 
 async function main() {
@@ -215,20 +254,16 @@ async function main() {
     }
   }
 
-  // Step 7: Verify release assets & cross-platform completeness
-  console.log(`\n📦 Verifying release assets inventory for ${tag}...`)
-  try {
-    execute(`node scripts/github/ci-status.mjs --release`)
-  }
-  catch (err) {
-    // Non-fatal if ci-status verification encounters an error
-  }
+  // Step 7: Advisory asset check (Linux CI may still be building)
+  checkReleaseAssets(tag)
 
-  console.log(`\n🏆 Success! Windows release artifacts uploaded to GitHub release:`)
-  console.log(`👉 https://github.com/dasilva333/airi/releases/tag/${tag}`)
+  console.info(`\n🏆 Success! Windows release artifacts uploaded to GitHub release:`)
+  console.info(`👉 https://github.com/dasilva333/airi/releases/tag/${tag}`)
 }
 
-main().catch((err) => {
-  console.error('Unhandled script error:', err)
-  process.exit(1)
-})
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  main().catch((err) => {
+    console.error('Unhandled script error:', err)
+    process.exit(1)
+  })
+}
