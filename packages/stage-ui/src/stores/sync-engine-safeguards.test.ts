@@ -5,6 +5,7 @@ import { setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { storage, storageState } from '../database/storage'
+import { isSecretStorageKey } from '../libs/secret-storage-keys'
 import { S3StorageClient, useSyncEngineStore } from './sync-engine'
 import { extractAllowedSessionIds, shouldSkipMergeableKey } from './sync-engine-merge'
 import { markSyncTombstone, readSyncTombstones, SYNC_TOMBSTONE_CAP, SYNC_TOMBSTONES_KEY } from './sync-tombstones'
@@ -503,6 +504,38 @@ describe('sync-engine-safeguards', () => {
       expect(writeCalls).not.toContain('db/peers/device-keypair.json')
       expect(writeCalls).not.toContain('db/providers.json')
       expect(writeCalls).not.toContain('db/localstorage/settings/credentials/openai.json')
+    })
+
+    it('excludes every configured credential family while keeping non-secret neighbor keys syncable', () => {
+      for (const key of [
+        'settings/credentials/new-provider',
+        'settings/free-hub/test-key',
+        'settings/mcp/config',
+        'local:peers/device-keypair',
+        'local:providers',
+        'cf_oauth_verifier',
+        'settings/sync/s3-access-key-id',
+        'settings/sync/s3-secret-access-key',
+        'settings/cloudflare/cfAccountId',
+        'settings/discord/token',
+        'settings/twitter/access-token-secret',
+      ]) {
+        expect(isSecretStorageKey(key), `${key} should be excluded as a secret key`).toBe(true)
+      }
+
+      // Ordinary provider/peer/MCP keys must stay syncable so user settings are not dropped on restore.
+      for (const key of [
+        'settings/region',
+        'settings/sync/s3-endpoint',
+        'settings/cloudflare/cfSubdomain',
+        'settings/providers/added',
+        'settings/consciousness/active-provider',
+        'local:provider-catalog',
+        'local:peers/roster',
+        'settings/mcp/server-args',
+      ]) {
+        expect(isSecretStorageKey(key), `${key} should remain syncable`).toBe(false)
+      }
     })
   })
 

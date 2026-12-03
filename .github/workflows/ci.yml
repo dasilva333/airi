@@ -151,6 +151,8 @@ jobs:
           test -x "${ELECTRON_DIR}/dist/electron"
       - run: pnpm run build:packages
       - run: pnpm run test:run
+      - run: pnpm run test:doc-citations
+      - run: node --test scripts/tests/audit-doc-citations.test.mjs
 
   check-provenance:
     name: Check Provenance

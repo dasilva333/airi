@@ -6,7 +6,7 @@
  * Automated Upstream & Fork Radar Reconnaissance Engine.
  *
  * Inspects commits and diffs from upstream/main (moeru-ai/airi) or sister forks
- * (e.g. 7n1m4/airi via --7n1m4) relative to the last reviewed baseline commit,
+ * (e.g. 7n1m4/7n1m4 via --7n1m4) relative to the last reviewed baseline commit,
  * classifies changes by AIRI architectural subsystem, and maintains rolling logs:
  *   - Upstream: docs/UPSTREAM_RADAR.md (state: .upstream-tracker-state.json)
  *   - 7n1m4 Fork: docs/7N1M4_RADAR.md (state: .7n1m4-tracker-state.json)
@@ -107,6 +107,11 @@ const WATCHED_UPSTREAM_PRS = [
     title: 'fix(stage-layouts): safely fallback undefined route.meta in settings layout',
     focus: 'Route meta fallback during settings navigation (#3220); evaluated against fork Master-Detail topology and desktop Electron shell',
   },
+  {
+    number: 3664,
+    title: 'feat(lipsync): replace wLipSync with pyoko-web',
+    focus: 'Rust/WASM pyoko-web lip-sync (EN/JA/ZH, ParamMouthForm, VRM closure-frame ownership); wait for maintainer review & CI before selective port across Live2D/VRM/MMD',
+  },
 ]
 
 const WATCHED_7N1M4_ITEMS = [
@@ -157,14 +162,14 @@ const TARGET_CONFIGS = {
     name: '7n1m4 Fork',
     remote: '7n1m4',
     branch: 'main',
-    repo: '7n1m4/airi',
-    remoteUrl: 'https://github.com/7n1m4/airi.git',
+    repo: '7n1m4/7n1m4',
+    remoteUrl: 'https://github.com/7n1m4/7n1m4.git',
     stateFile: path.join(REPO_ROOT, '.7n1m4-tracker-state.json'),
     radarLogFile: path.join(REPO_ROOT, 'docs', '7N1M4_RADAR.md'),
     radarTitle: 'AIRI 7n1m4 Fork Radar',
-    radarSubtitle: 'Tracks continuous delta, PR activity, roadmap issues, and commits from the 7n1m4 sister fork (`7n1m4/airi`) to inform high-velocity cherry-picking and synchronization into `dasilva333/airi`.',
-    watchedItems: WATCHED_7N1M4_ITEMS,
-    trackIssues: true,
+    radarSubtitle: 'Tracks continuous delta, PR activity, and commits from the 7n1m4 sister fork (`7n1m4/7n1m4`) to inform high-velocity cherry-picking and synchronization into `dasilva333/airi`.',
+    watchedItems: [],
+    trackIssues: false,
   },
 }
 
@@ -992,7 +997,7 @@ async function main() {
 Usage: node scripts/upstream-tracker.mjs [options]
 
 Target Selection:
-  --7n1m4                 Target the 7n1m4/airi fork (writes to docs/7N1M4_RADAR.md).
+  --7n1m4                 Target the 7n1m4/7n1m4 fork (writes to docs/7N1M4_RADAR.md).
   --fork <name>           Target specific fork config ('7n1m4' supported).
 
 Commands:

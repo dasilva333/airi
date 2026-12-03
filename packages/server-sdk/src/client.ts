@@ -1,9 +1,14 @@
 import type {
+  EventTopic,
+  EventTopicPayloadMap,
+  GatewayEvent,
+  GatewayProtocolEvents,
   MetadataEventSource,
   ModuleConfigSchema,
   ModuleDependency,
   WebSocketBaseEvent,
   WebSocketEvent,
+  WebSocketEventBaseMetadata,
   WebSocketEventOptionalSource,
   WebSocketEvents,
 } from '@proj-airi/server-shared/types'
@@ -40,6 +45,18 @@ export interface ClientOptions<C = undefined> {
   onAnySend?: (data: WebSocketEvent<C>) => void
 }
 
+type GatewayFrameOptionalSource = {
+  [K in keyof GatewayProtocolEvents]: Omit<WebSocketBaseEvent<K, GatewayProtocolEvents[K]>, 'metadata'> & { metadata?: WebSocketEventBaseMetadata }
+}[keyof GatewayProtocolEvents]
+
+const GATEWAY_EVENT_TOPICS = new Set<string>([
+  'lip_sync.rms',
+  'emotion.tag',
+  'token.delta',
+  'presence.changed',
+  'status.changed',
+])
+
 function createInstanceId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 }
@@ -63,6 +80,12 @@ export class Client<C = undefined> {
   private readonly eventListeners = new Map<
     keyof WebSocketEvents<C>,
     Set<(data: WebSocketBaseEvent<any, any>) => void | Promise<void>>
+  >()
+
+  private readonly subscribedTopics = new Set<EventTopic>()
+  private readonly gatewayEventListeners = new Map<
+    EventTopic,
+    Set<(event: GatewayEvent<any>) => void | Promise<void>>
   >()
 
   constructor(options: ClientOptions<C>) {
@@ -273,6 +296,15 @@ export class Client<C = undefined> {
         configSchema: this.opts.configSchema,
       },
     })
+
+    if (this.subscribedTopics.size > 0) {
+      this.send({
+        type: 'event:subscribe',
+        data: {
+          topics: Array.from(this.subscribedTopics),
+        },
+      })
+    }
   }
 
   private tryAuthenticate() {
@@ -308,18 +340,28 @@ export class Client<C = undefined> {
       }
 
       this.opts.onAnyMessage?.(data)
-      const listeners = this.eventListeners.get(data.type)
-      if (!listeners?.size) {
-        return
-      }
-
-      // Execute all listeners concurrently
       const executions: Promise<void>[] = []
-      for (const listener of listeners) {
-        executions.push(Promise.resolve(listener(data as any)))
+
+      const listeners = this.eventListeners.get(data.type)
+      if (listeners?.size) {
+        for (const listener of listeners) {
+          executions.push(Promise.resolve(listener(data as any)))
+        }
       }
 
-      await Promise.allSettled(executions)
+      const gatewayEvent = this.extractGatewayEvent(data)
+      if (gatewayEvent) {
+        const topicListeners = this.gatewayEventListeners.get(gatewayEvent.topic)
+        if (topicListeners?.size) {
+          for (const listener of topicListeners) {
+            executions.push(Promise.resolve(listener(gatewayEvent)))
+          }
+        }
+      }
+
+      if (executions.length > 0) {
+        await Promise.allSettled(executions)
+      }
     }
     catch (err) {
       console.error('Failed to parse message:', err)
@@ -359,7 +401,111 @@ export class Client<C = undefined> {
     }
   }
 
-  send(data: WebSocketEventOptionalSource<C>): void {
+  private extractGatewayEvent(data: WebSocketEvent<C> | GatewayFrameOptionalSource): GatewayEvent | undefined {
+    if (data.type === 'gateway:event' && data.data && typeof data.data === 'object' && 'topic' in data.data) {
+      return data.data as GatewayEvent
+    }
+
+    if (GATEWAY_EVENT_TOPICS.has(data.type as string)) {
+      const topic = data.type as EventTopic
+      return {
+        topic,
+        data: data.data as EventTopicPayloadMap[typeof topic],
+        id: data.metadata?.event?.id,
+      } as GatewayEvent
+    }
+
+    return undefined
+  }
+
+  /**
+   * Subscribe to one or more server-initiated gateway event topics.
+   *
+   * Subscriptions are retained across automatic reconnects.
+   */
+  subscribeEvents(topics: EventTopic[]): void {
+    const added: EventTopic[] = []
+    for (const topic of topics) {
+      if (!this.subscribedTopics.has(topic)) {
+        this.subscribedTopics.add(topic)
+        added.push(topic)
+      }
+    }
+
+    if (added.length > 0 && this.connected) {
+      this.send({
+        type: 'event:subscribe',
+        data: { topics: added },
+      })
+    }
+  }
+
+  /**
+   * Unsubscribe from one or more server-initiated gateway event topics.
+   */
+  unsubscribeEvents(topics: EventTopic[]): void {
+    const removed: EventTopic[] = []
+    for (const topic of topics) {
+      if (this.subscribedTopics.delete(topic)) {
+        removed.push(topic)
+      }
+    }
+
+    if (removed.length > 0 && this.connected) {
+      this.send({
+        type: 'event:unsubscribe',
+        data: { topics: removed },
+      })
+    }
+  }
+
+  /** Return the currently registered gateway event topics in subscription order. */
+  getSubscribedTopics(): EventTopic[] {
+    return Array.from(this.subscribedTopics)
+  }
+
+  /**
+   * Register a typed listener for a specific `EventTopic`.
+   *
+   * Receives both wrapped `gateway:event` envelopes and direct topic frames.
+   * Returns an unsubscribe function.
+   */
+  onGatewayEvent<T extends EventTopic>(
+    topic: T,
+    callback: (event: GatewayEvent<T>) => void | Promise<void>,
+  ): () => void {
+    let listeners = this.gatewayEventListeners.get(topic)
+    if (!listeners) {
+      listeners = new Set()
+      this.gatewayEventListeners.set(topic, listeners)
+    }
+    listeners.add(callback as any)
+
+    return () => this.offGatewayEvent(topic, callback)
+  }
+
+  /** Remove a specific or all typed listeners for a given `EventTopic`. */
+  offGatewayEvent<T extends EventTopic>(
+    topic: T,
+    callback?: (event: GatewayEvent<T>) => void | Promise<void>,
+  ): void {
+    const listeners = this.gatewayEventListeners.get(topic)
+    if (!listeners) {
+      return
+    }
+
+    if (callback) {
+      listeners.delete(callback as any)
+      if (!listeners.size) {
+        this.gatewayEventListeners.delete(topic)
+      }
+    }
+    else {
+      this.gatewayEventListeners.delete(topic)
+    }
+  }
+
+  send(data: WebSocketEventOptionalSource<C> | GatewayFrameOptionalSource): void {
     if (this.websocket && this.connected) {
       const payload = {
         ...data,
