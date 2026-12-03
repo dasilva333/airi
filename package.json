@@ -17,6 +17,7 @@
   },
   "scripts": {
     "ci:status": "node scripts/github/ci-status.mjs",
+    "ci:status:self-test": "node scripts/github/ci-status.mjs --self-test",
     "postinstall": "npx simple-git-hooks && pnpm run build:packages && node apps/stage-tamagotchi/scripts/ensure-electron.js",
     "dev": "pnpm -r -F @proj-airi/stage-web dev",
     "dev:docs": "pnpm -rF @proj-airi/docs run dev",
@@ -42,7 +43,8 @@
     "build:apps": "node scripts/prune-turbo-cache.js && turbo run build -F=\"./apps/*\"",
     "build:packages": "node scripts/prune-turbo-cache.js && turbo run build -F=\"./packages/*\" -F @proj-airi/stage-edge",
     "build:crates": "cargo build --workspace",
-    "test": "vitest --coverage",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest --coverage",
     "test:dsl": "tsx scripts/tests/live2d-dsl-harness/test-dsl-interpreter.ts",
     "test:attention": "tsx scripts/tests/attention-ecology-harness/eval-attention-ecology.ts",
     "test:attention:live": "tsx scripts/tests/attention-ecology-harness/live-ticker-observer.ts",
@@ -54,6 +56,10 @@
     "test:nan0": "tsx packages/nan0-runtime/scripts/nan0-cli.ts",
     "test:mcp-registry": "tsx scripts/tests/test-mcp-registry-health.ts",
     "test:catalog:audit": "node scripts/audit-test-catalog.mjs",
+    "test:write-shrink-guard": "node --test scripts/tests/test-write-shrink-guard.mjs",
+    "test:ci-repo-selection": "node --test scripts/tests/test-ci-repo-selection.mjs",
+    "test:doc-citations": "node scripts/tests/audit-doc-citations.mjs",
+    "test:doc-citations:unit": "node --test scripts/tests/audit-doc-citations.test.mjs",
     "free-ai:sync-platforms": "tsx scripts/sync-free-ai-platforms.ts",
     "i18n:audit": "node scripts/audit-i18n.mjs",
     "lint": "moeru-lint .",
@@ -123,7 +129,7 @@
     "vite": "^7.3.1",
     "vite-plugin-inspect": "^11.3.3",
     "vitest": "^4.0.18",
-    "yaml": "^2.8.2"
+    "yaml": "^2.9.1"
   },
   "workspaces": [
     "packages/**",

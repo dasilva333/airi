@@ -156,7 +156,7 @@
     "shiki": "^3.23.0",
     "sucrase": "catalog:",
     "tesseract.js": "^7.0.0",
-    "three": "^0.174.0",
+    "three": "catalog:",
     "unified": "catalog:",
     "unist-util-visit": "^5.1.0",
     "unspeech": "catalog:xsai",

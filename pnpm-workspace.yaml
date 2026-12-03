@@ -19,7 +19,9 @@ overrides:
   safer-buffer: npm:@nolyfill/safer-buffer@^1.0.44
   side-channel: npm:@nolyfill/side-channel@^1.0.44
   string.prototype.matchall: npm:@nolyfill/string.prototype.matchall@^1.0.44
+  three: 0.183.1
   vite: ~6.2.5
+  yaml: 2.9.1
 patchedDependencies:
   '@huggingface/transformers@3.8.1': patches/@huggingface__transformers.patch
   '@huggingface/transformers@4.3.1': patches/@huggingface__transformers@4.3.1.patch
@@ -147,7 +149,7 @@ catalog:
   wlipsync: ^1.3.0
   ws: ^8.19.0
   xsschema: 0.4.0-beta.13
-  yaml: ^2.8.2
+  yaml: ^2.9.1
   zod: ^4.3.6
 catalogs:
   vitest:
