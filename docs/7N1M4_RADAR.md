@@ -18,6 +18,7219 @@
 
 <!-- RADAR_ENTRIES -->
 
+## [2026-12-03] 7n1m4 Fork Delta: `fec679f0..0d9a773c` (246 commits, 324 files)
+
+### 🎯 Executive Highlights
+Sister Fork Intelligence Briefing — Repository Migration (7n1m4/airi -> 7n1m4/7n1m4), Daemon/Flutter Parity & Tooling Guards:
+
+• **Executive Highlights**:
+  - **Repository Migration**: 7n1m4 retired `7n1m4/airi` and re-forked `moeru-ai/airi` as `7n1m4/7n1m4` (`has_issues: false`), preserving history from `fec679f0` and landing 246 commits across 324 files up to `0d9a773c3`.
+  - **Daemon & Core Extraction (`crates/`)**: Ported TS chat context/session state, compaction, canonical catalogs, MCP config verbs, retrieval grounding, onboarding rules/draft persistence, outfit CRUD, Discord settings/verbs, pacing core, bounded attachment ingest, `sessions.export` frame caps, SHA-256-keyed provider validation state with SQLite CAS (`84abf8450`, `38f0c729e`), and `sha2` zeroize convergence (`99cf4580d`).
+  - **Flutter Thin-Client Parity (`apps/flutter/`)**: Continued rapid Flutter parity work across sticky-bottom chat autoscroll (`51ae72c6b`), reconnect turn reconciliation (`73a5c3503`, `9b2f9dde5`), sequence-aware buffered token replay (`6a08b4765`), turn-scoped terminal-frame attribution (`04963c67d`, `832d2e4c1`), archetype bubble styling (`e599d23cc`, `2caf352aa`), sentence/session-safe captions, dream-state console (`1bcec65cc`), SSML/speech transformers, and pure Dart provider registry core (`b9741b794`).
+  - **Tooling & Guardrails (`scripts/tests/`)**: Added doc-citation auditor (`audit-doc-citations.mjs` + `audit-doc-citations.test.mjs`, `0dbf3f519`, `b0e883f6a`, `1c0d01b46`), `nano-staged` scope/hook-chain guards (`6d59669a0`, `c905c9c5b`), Flutter boundary graph guard (`85b9237e4`), and state/handoff validators.
+
+• **Discussion Velocity**:
+  - **0 PR/Issue Changes**: `7n1m4/7n1m4` disables GitHub Issues/PRs (`has_issues: false`); all 246 commits were pushed directly to `main`.
+
+• **Cherry-Pick Candidates (Adopted in this Sync)**:
+  - **Doc Citation Auditor (`scripts/tests/audit-doc-citations.mjs`, `scripts/tests/audit-doc-citations.test.mjs`)**: Adopted and adapted `DEFAULT_DOCS` (`docs/data-catalog.md`) and test fixtures for `dasilva333/airi`, wired into `package.json` (`test:doc-citations`, `test:doc-citations:unit`) and `.github/workflows/ci.yml`.
+  - **Secret-Key Exclusion Edge Cases (`d0c8111fd`)**: Added unit coverage in `packages/stage-ui/src/stores/sync-engine-safeguards.test.ts` verifying all `SECRET_STORAGE_KEYS` credential families are excluded while non-secret neighbor keys remain syncable.
+
+• **Collision Warnings**:
+  - **`nano-staged` Hook Guards (`check-nano-staged-scope.mjs`, `check-precommit-hook-chain.mjs`)**: Hardcode `7n1m4`'s `rustfmt` + `dart format` + `eslint` split; skipped because `dasilva333/airi` uses `"*": "moeru-lint --fix"`.
+  - **`daemon-secret-policy.ts` (`d0c8111fd`) & `locales.test.ts` (`5991bec42`)**: Depend on `anima-daemon` and `apps/flutter/lib/features/settings/settings_catalog.dart`, both absent in `dasilva333/airi`.
+
+### 📋 7n1m4 Fork Commits
+- `0d9a773c3` test(tools): add preflight backlog hygiene filter  _(7n1m4, 2026-11-29)_
+- `f3a1c69ca` feat(chat): add provider setup nudge  _(7n1m4, 2026-11-29)_
+- `4159bf83d` perf(chat): cache active-card persona per send  _(7n1m4, 2026-11-29)_
+- `cd69bc45e` fix(core): clear anima-core clippy debt  _(7n1m4, 2026-11-29)_
+- `b9741b794` feat(speech): add pure Dart provider registry core  _(7n1m4, 2026-11-29)_
+- `2987e7525` fix(chat): scope metadata writes by generation and card  _(7n1m4, 2026-11-29)_
+- `57df5b8da` test(chat): pin cap eviction for asymmetric and unstamped stamps  _(7n1m4, 2026-11-29)_
+- `9b2f9dde5` test(chat): bind reconnect turns before token deltas  _(7n1m4, 2026-11-29)_
+- `b2ebfe994` test(tools): pin full-shape handoff duplicate detection  _(7n1m4, 2026-11-29)_
+- `91113b857` test(chat): restore baseline terminal text tests with bound acks  _(7n1m4, 2026-11-29)_
+- `4d292c70b` test(stage): pin non-final terminal guards per reason  _(7n1m4, 2026-11-29)_
+- `5c15e5b77` fix(chat): free evicted early-frame stamp key per mid  _(7n1m4, 2026-11-29)_
+- `6a08b4765` fix(chat): make buffered token replay sequence-aware  _(7n1m4, 2026-11-29)_
+- `b8f7248cf` fix(chat): bind markdown stream tests to an acked turn  _(7n1m4, 2026-11-29)_
+- `63bb60a23` test(tools): wire shared wave-validator parser into CI  _(7n1m4, 2026-11-29)_
+- `832d2e4c1` refactor(chat): unify terminal-frame predicates in stage surfaces  _(7n1m4, 2026-11-29)_
+- `eea7862ff` test(tools): validate canonical wave receipts  _(7n1m4, 2026-11-29)_
+- `2cdae29ab` test(tools): validate lane-lead trailing JSON handoffs  _(7n1m4, 2026-11-29)_
+- `c905c9c5b` chore(ci): run tested precommit hook-chain guard  _(7n1m4, 2026-11-29)_
+- `0e740313d` fix(chat): harden early-frame terminal attribution  _(7n1m4, 2026-11-29)_
+- `2584de555` fix(chat): keep toggles busy when a stale metadata read lands mid-write  _(7n1m4, 2026-11-29)_
+- `82b95ad75` fix(chat): retain terminal frames past the early-frame cap  _(7n1m4, 2026-11-29)_
+- `9e5450fc7` docs(daemon): correct stale sha2 comment after zeroize convergence  _(7n1m4, 2026-11-29)_
+- `1c9f04b07` ci(rust): serialize workspace tests to avoid daemon flakiness  _(7n1m4, 2026-11-29)_
+- `04963c67d` fix(chat): attribute terminal frames to their owning turn  _(7n1m4, 2026-11-29)_
+- `99cf4580d` fix(deps): converge workspace sha2 on zeroize-capable line  _(7n1m4, 2026-11-29)_
+- `c0dc007dc` refactor(daemon): use lib module wiring in bin  _(7n1m4, 2026-11-29)_
+- `91768e515` fix(core): cancel queued LatestOperation work on invalidate  _(7n1m4, 2026-11-29)_
+- `ad413f418` chore(state): seal v53 ledger head  _(7n1m4, 2026-11-29)_
+- `1c0d01b46` test(ci): wire doc-citation unit tests into CI  _(7n1m4, 2026-11-29)_
+- `a5c3c57e9` fix(lint): clear daemon-wide clippy debt without waivers  _(7n1m4, 2026-11-29)_
+- `f7aa235d1` refactor(flutter): move LatestOperation to shared core async  _(7n1m4, 2026-11-29)_
+- `de0a4117a` fix(chat): guard send ack and stop against session switches  _(7n1m4, 2026-11-29)_
+- `a9c1d88f2` chore(state): seal v52 ledger head  _(7n1m4, 2026-11-29)_
+- `b9136b6bf` test(wire): share PersonaPrompt golden fixtures across TS and Dart  _(7n1m4, 2026-11-29)_
+- `466af4197` refactor(chat): tint assistant card surface directly  _(7n1m4, 2026-11-29)_
+- `542b548ea` fix(chat): pin send session id before persona refresh  _(7n1m4, 2026-11-29)_
+- `b0e883f6a` fix(docs): resolve .agents skill citations in auditor  _(7n1m4, 2026-11-29)_
+- `4bf8bbf25` chore(state): seal v51 ledger head  _(7n1m4, 2026-11-29)_
+- `cd379545e` feat(chat): send daemon-owned persona sections from Flutter  _(7n1m4, 2026-11-29)_
+- `4599bc561` refactor(memory): centralize async operation freshness in LatestOperation  _(7n1m4, 2026-11-28)_
+- `fa7fba790` docs: replace stale citation anchors with stable references  _(7n1m4, 2026-11-28)_
+- `f938d1fe0` refactor(chat): extract pure archetype envelope parser  _(7n1m4, 2026-11-28)_
+- `fe035cf37` chore(state): seal v50 ledger head  _(7n1m4, 2026-11-28)_
+- `230915374` test(memory): cover dispose on null-vault and error paths  _(7n1m4, 2026-11-28)_
+- `7942cb1a0` test(providers): cover omitted validation fields  _(7n1m4, 2026-11-28)_
+- `5b66d4b44` fix(chat): avoid splitting surrogate pairs in fence clamp  _(7n1m4, 2026-11-28)_
+- `f5e07f993` fix(chat): paint archetype tint over opaque bubble surface  _(7n1m4, 2026-11-28)_
+- `089f0d470` chore(state): seal v49 ledger head  _(7n1m4, 2026-11-28)_
+- `9d2419a20` fix(memory): guard _load setState after dispose  _(7n1m4, 2026-11-28)_
+- `2caf352aa` feat(chat): wire card archetype key into assistant bubbles  _(7n1m4, 2026-11-28)_
+- `cf7e67259` fix(chat): bound oversized code-fence balancing  _(7n1m4, 2026-11-28)_
+- `59df5d947` docs(catalog): replace stale line anchors with stable symbols  _(7n1m4, 2026-11-28)_
+- `91bd665f3` chore(state): seal v48 ledger head  _(7n1m4, 2026-11-28)_
+- `5550a3a8d` feat(wire): add daemon-owned persona prompt contract  _(7n1m4, 2026-11-28)_
+- `fc108826a` refactor(chat): extract bounded pure code-fence balancer  _(7n1m4, 2026-11-28)_
+- `ed4ab657e` fix(memory): discard stale search replies and post-dispose callbacks  _(7n1m4, 2026-11-28)_
+- `abacea6de` fix(lint): clear clippy debt in daemon core.rs  _(7n1m4, 2026-11-28)_
+- `c2dc5b92b` chore(state): seal v47 ledger head  _(7n1m4, 2026-11-28)_
+- `1a5d6928a` fix(memory): debounce journal search without unmounting the field  _(7n1m4, 2026-11-28)_
+- `271dd5adc` fix(chat): render fenced code while keeping streamed prose visible  _(7n1m4, 2026-11-28)_
+- `fd0cb907b` fix(security): zeroize transient provider fingerprint buffers  _(7n1m4, 2026-11-28)_
+- `35f117901` fix(lint): clear scoped clippy debt in anima-channel and anima-store  _(7n1m4, 2026-11-28)_
+- `22e41fa34` chore(state): seal v46 runbook gate-tier round  _(7n1m4, 2026-11-28)_
+- `478fc73bc` docs(agents): split Wave-0 gates from baseline audits in runbook  _(7n1m4, 2026-11-28)_
+- `d574b09d9` chore(state): seal v45 handler-drift guard round  _(7n1m4, 2026-11-28)_
+- `9fb9142e7` test(guards): pin handler docs by symbol, not volatile line numbers  _(7n1m4, 2026-11-28)_
+- `f1ee97fd8` chore(state): seal v44 full-automation lint fix  _(7n1m4, 2026-11-28)_
+- `f59c3ba7d` fix(tests): satisfy eslint node:test convention in handler-count guard  _(7n1m4, 2026-11-28)_
+- `7537d89ae` chore(state): seal v43 guard fix  _(7n1m4, 2026-11-28)_
+- `79daf5987` fix(tests): use node:test in handler-count guard  _(7n1m4, 2026-11-28)_
+- `0624a4569` chore(state): seal round v43 ledger head  _(7n1m4, 2026-11-28)_
+- `7aa60861f` docs(agents): codify continuous loop, dormant backoff and quarantine  _(7n1m4, 2026-11-28)_
+- `3bb4d0f54` docs(parity): sync handler counts to 56 insertions / 57 verbs with drift guard  _(7n1m4, 2026-11-28)_
+- `29a1a1195` chore(state): seal round v42 ledger head  _(7n1m4, 2026-11-28)_
+- `e66b277cf` fix(wire): refresh providers_list golden to canonical kind and ms timestamp  _(7n1m4, 2026-11-28)_
+- `6a4aebc06` fix(wire): correct status app identities and bless stale goldens  _(7n1m4, 2026-11-28)_
+- `45aa3e6b7` fix(flutter): align card wrappers with canonical {name,document} wire shapes  _(7n1m4, 2026-11-28)_
+- `7a8ccddb7` chore(state): seal round v41 ledger head  _(7n1m4, 2026-11-28)_
+- `69a9e9d69` fix(wire): add keyset cursor to cards.list golden and reply  _(7n1m4, 2026-11-28)_
+- `a0a45eeaf` fix(stage): reset cue baselines on reconnect edge  _(7n1m4, 2026-11-28)_
+- `c746442e5` fix(settings): refresh captions fields on clean load and guard offset edits  _(7n1m4, 2026-11-28)_
+- `d12ff861d` chore(state): seal round v35 ledger head  _(7n1m4, 2026-11-28)_
+- `0fdb23856` test(flutter): bind golden token.delta trace to stage caption consumer  _(7n1m4, 2026-11-28)_
+- `89be1a877` chore(state): seal round v32 ledger head  _(7n1m4, 2026-11-28)_
+- `edc34bb31` test(wire): prove display-model.resolve through real handler and ModelStage  _(7n1m4, 2026-11-28)_
+- `8c73cfebf` chore(state): seal round v31 ledger head  _(7n1m4, 2026-11-28)_
+- `a3748996b` test(wire): prove journal.append/search and retrieval.status through real handlers  _(7n1m4, 2026-11-28)_
+- `cef72a005` chore(state): seal round v30 ledger head  _(7n1m4, 2026-11-28)_
+- `1b13f1a8a` test(wire): prove vault.status golden through real handler and DataScreen  _(7n1m4, 2026-11-28)_
+- `3fcd46969` test(wire): prove chat.send attachment descriptors through real handler and client  _(7n1m4, 2026-11-28)_
+- `7df5967b9` chore(state): seal round v29 ledger head  _(7n1m4, 2026-11-28)_
+- `37ce423fc` test(wire): prove sessions export/import/fork golden through real handlers and screen  _(7n1m4, 2026-11-28)_
+- `2c26ffc77` test(wire): prove providers.models golden through real handler and ProvidersScreen  _(7n1m4, 2026-11-28)_
+- `897bef23b` chore(state): seal round v28 ledger head  _(7n1m4, 2026-11-28)_
+- `469002cac` test(wire): prove presence/status golden through real publisher and chip  _(7n1m4, 2026-11-28)_
+- `5ed46ac9d` test(wire): prove cards CRUD golden through real handlers and CardsScreen  _(7n1m4, 2026-11-28)_
+- `3ee1a5663` chore(state): seal round v27 ledger head  _(7n1m4, 2026-11-27)_
+- `d1df9c476` test(wire): prove ACT marker to emotion.tag cue through real handlers and stage widget  _(7n1m4, 2026-11-27)_
+- `27de65def` test(wire): prove STMM authority golden through real handlers and widget  _(7n1m4, 2026-11-27)_
+- `3053d4dcd` chore(state): seal round v26 ledger head  _(7n1m4, 2026-11-27)_
+- `57bdc6bf6` test(flutter): replay settings golden through real DaemonClient  _(7n1m4, 2026-11-27)_
+- `75cb1505c` test(wire): upgrade chat golden to 5-frame empty-delta terminal  _(7n1m4, 2026-11-27)_
+- `54cd5f49e` chore(state): seal round v25 ledger head  _(7n1m4, 2026-11-27)_
+- `41dc55460` docs(agents): codify Google AI Mode architect consult protocol  _(7n1m4, 2026-11-27)_
+- `f35650f33` test(flutter): replay golden token.delta into real ChatScreen  _(7n1m4, 2026-11-27)_
+- `9146d81b3` test(daemon): prove chat.send golden trace through real handler  _(7n1m4, 2026-11-27)_
+- `bf90c1203` chore(state): seal round v24b ledger head  _(7n1m4, 2026-11-27)_
+- `fa928434b` test(wire): add STMM authority interaction trace  _(7n1m4, 2026-11-27)_
+- `56ae640fc` test(wire): add settings bridge interaction trace with raw-wire replies  _(7n1m4, 2026-11-27)_
+- `97217090c` test(wire): add shared chat.send -> token.delta interaction trace  _(7n1m4, 2026-11-27)_
+- `372acbbeb` chore(state): seal round v23 ledger head  _(7n1m4, 2026-11-27)_
+- `282eb3558` fix(daemon): emit no-provider attachments on shared core bus  _(7n1m4, 2026-11-27)_
+- `74fc0dca4` feat(core): port tool-marker parser with 19 parity vectors  _(7n1m4, 2026-11-27)_
+- `600ccac74` feat(flutter): add settings/chat editor with fail-closed validation  _(7n1m4, 2026-11-27)_
+- `6d76f3edd` chore(state): seal audit-fix wave ledger head  _(7n1m4, 2026-11-27)_
+- `667b90305` docs(agents): gate meta-edits on a fresh architect consult  _(7n1m4, 2026-11-27)_
+- `0ebd6f337` fix(daemon): retry conflicted provider validation writes  _(7n1m4, 2026-11-27)_
+- `88459af74` fix(modules): guard discord reload and normalize choice drafts  _(7n1m4, 2026-11-27)_
+- `0cb094cee` fix(settings): migrate legacy captions and isolate save races  _(7n1m4, 2026-11-27)_
+- `8292cb5e3` fix(state): close packet and projection bypasses with byte parity  _(7n1m4, 2026-11-27)_
+- `4dde233dd` ci: enforce state ledger, packet and parity gates  _(7n1m4, 2026-11-27)_
+- `a7aa85bfa` fix(flutter): drop inert cursor duplicates and handle empty tokens  _(7n1m4, 2026-11-27)_
+- `fce8c3fd3` chore(state): seal wave 21 parity-doc closeout  _(7n1m4, 2026-11-27)_
+- `4c5834f2e` docs(parity): record wave 21 wire ratification, settings and capability probe  _(7n1m4, 2026-11-27)_
+- `8be429ed3` chore(state): seal wave 21 ledger head and wire-type closeout  _(7n1m4, 2026-11-27)_
+- `bcf4cc4c0` chore(wire): regenerate Specta TypeScript types for StreamCursor  _(7n1m4, 2026-11-27)_
+- `dbc464346` merge(wave21): ratify wire cursor + stage strip + settings + GPU probe  _(7n1m4, 2026-11-27)_
+- `53fba1377` feat(flutter): add audio and LLM provider settings screen  _(7n1m4, 2026-11-27)_
+- `e0cebeb2a` feat(flutter): add gpu/vision capability probe state holder  _(omp, 2026-11-27)_
+- `192c3603f` feat(flutter): wire stage strip panel intents (stage/caption) to local render state  _(7n1m4, 2026-11-27)_
+- `2db262c0a` style(flutter): drop unused dart:math import in stream_cursor  _(7n1m4, 2026-11-27)_
+- `257d55358` feat(wire): ratify gap-recovery/cursor/epoch decisions and add StreamCursor  _(7n1m4, 2026-11-27)_
+- `0dc52e326` chore(state): seal round 20 ledger head and receipts  _(7n1m4, 2026-11-27)_
+- `608e49e5c` docs(parity): record r20 user-profile, Discord invalidation and pacing cast fixes  _(7n1m4, 2026-11-27)_
+- `ab1e7c53c` fix(flutter): match Rust u64 saturating cast in pacing decisions  _(7n1m4, 2026-11-27)_
+- `dc1d101b4` fix(flutter): invalidate Discord editor on config changes and lock in-flight saves  _(7n1m4, 2026-11-27)_
+- `350dd1508` feat(flutter): add user-profile settings editor with fail-closed validation  _(7n1m4, 2026-11-27)_
+- `1bc6fbf23` chore(state): seal round 19 ledger head and receipts  _(7n1m4, 2026-11-27)_
+- `57f5f34a9` docs(parity): record r19 landed captions, discord and pacing mirrors  _(7n1m4, 2026-11-27)_
+- `a69bb9df5` feat(flutter): mirror Rust pacing decision core in pure Dart  _(7n1m4, 2026-11-27)_
+- `632076f02` feat(flutter): add token-safe Discord settings editor  _(7n1m4, 2026-11-27)_
+- `44da1334f` feat(flutter): complete captions settings editor with fail-closed validation  _(7n1m4, 2026-11-27)_
+- `a3f67a943` chore(state): seal round 18 ledger head and receipts  _(7n1m4, 2026-11-27)_
+- `25a96a116` feat(flutter): add pure settings search filter and results  _(7n1m4, 2026-11-27)_
+- `69d5e5bc2` feat(flutter): add opaque message key and fail-closed dedupe index  _(7n1m4, 2026-11-27)_
+- `a72e17eb3` feat(flutter): add UI-owned scripted chat feed slice  _(7n1m4, 2026-11-27)_
+- `536b86323` refactor(state): unify verification core with byte-for-byte CLI parity  _(7n1m4, 2026-11-27)_
+- `6002e242d` chore(state): advance ledger head after runbook integration  _(7n1m4, 2026-11-27)_
+- `b354dbcd0` docs(agents): add tool-agnostic hillclimb runbook  _(7n1m4, 2026-11-27)_
+- `20ef5a3f4` chore(state): advance ledger head after R17 integrations  _(7n1m4, 2026-11-27)_
+- `1ba9d1649` fix(state): treat state-only commits as head-equivalent in validators  _(7n1m4, 2026-11-27)_
+- `3126748aa` feat(flutter): add local stream cursor and gap tracker prep  _(7n1m4, 2026-11-27)_
+- `9bf851c32` chore(state): advance ledger head after S3 integration  _(7n1m4, 2026-11-27)_
+- `19cc1034f` feat(flutter): add pure peer predicate helpers  _(7n1m4, 2026-11-27)_
+- `bce7985bb` chore(state): advance ledger head after L0 integration  _(7n1m4, 2026-11-27)_
+- `a2a200380` feat(state): bootstrap fail-closed state ledger and packet validator  _(7n1m4, 2026-11-27)_
+- `38613b6eb` style(tools): satisfy eslint in mutation harness test  _(7n1m4, 2026-11-27)_
+- `eeac1498e` fix(tools): import Buffer explicitly in mutation harness  _(7n1m4, 2026-11-27)_
+- `cb9f6b7a0` test(tools): add dead-export and region-lock guard with live witness  _(7n1m4, 2026-11-27)_
+- `77d81b946` test(tools): add 5-mutation harness proving boundary guards fail closed  _(7n1m4, 2026-11-27)_
+- `e318fa1f2` feat(tools): wire fail-closed boundary graph guard into CI and live hook  _(7n1m4, 2026-11-27)_
+- `f7b23756c` test(tools): add scoped touched-.mjs eslint Wave-0 guard  _(7n1m4, 2026-11-27)_
+- `85b9237e4` test(tools): add fail-closed resolved-import boundary graph guard  _(7n1m4, 2026-11-27)_
+- `38f0c729e` fix(daemon): reject stale provider-validation snapshots with SQLite CAS  _(7n1m4, 2026-11-27)_
+- `e599d23cc` feat(flutter): add key-derived archetype bubble styling with fail-closed neutral  _(7n1m4, 2026-11-27)_
+- `51ae72c6b` feat(flutter): sticky-bottom autoscroll on chat append and finish  _(7n1m4, 2026-11-27)_
+- `e62e9567d` fix(tools): satisfy eslint in precommit chain guard  _(7n1m4, 2026-11-27)_
+- `ccb6837f1` fix(tools): satisfy eslint in flutter boundary guard  _(7n1m4, 2026-11-27)_
+- `73a5c3503` fix(flutter): reconcile lost turns on reconnect without duplicating bubbles  _(7n1m4, 2026-11-27)_
+- `446cff1ae` fix(tools): satisfy eslint in citation auditor and test  _(7n1m4, 2026-11-27)_
+- `409a04ffc` test(tools): validate nano-staged hook chain with mutation tests  _(7n1m4, 2026-11-27)_
+- `b4dec60f3` test(flutter): add fail-closed thin-client boundary guard  _(7n1m4, 2026-11-27)_
+- `0dbf3f519` test(docs): detect dangling relative and bare line citations  _(7n1m4, 2026-11-27)_
+- `6d59669a0` ci: wire nano-staged scope guard into unit-test job  _(7n1m4, 2026-11-27)_
+- `e6cd26008` chore: housekeeping  _(ヴィオレット, 2026-11-27)_
+- `df253b753` docs: upd  _(7n1m4, 2026-11-27)_
+- `45d11fee2` docs(agents): embed hillclimb cycle with architecture checkup  _(7n1m4, 2026-11-27)_
+- `d59a9bf94` fix(guard): satisfy eslint rules in nano-staged scope test  _(7n1m4, 2026-11-27)_
+- `120ee78b0` chore: run language-specific formatters in pre-commit hook  _(7n1m4, 2026-11-27)_
+- `71f3d72d5` docs: replace stale path:line citations with stable anchors  _(7n1m4, 2026-11-27)_
+- `aa54e1456` fix(flutter): align unparseable integer speech with TS NaN artifacts  _(7n1m4, 2026-11-27)_
+- `244396eda` docs(agents): record Mnemopi-unavailable evidence-comment fallback  _(7n1m4, 2026-11-27)_
+- `b71722601` test(beads): add read-only stale lease reporter with self-test  _(7n1m4, 2026-11-27)_
+- `5c21b25f7` test(flutter): make settings destination scanner prefix-agnostic  _(7n1m4, 2026-11-27)_
+- `84abf8450` feat(daemon): persist secret-free provider validation state with SHA-256 cache key  _(7n1m4, 2026-11-27)_
+- `e65dc7760` chore(beads): enable durable events journal  _(7n1m4, 2026-11-27)_
+- `45f2e5d4c` chore(agents): add read-only stateful lane lead profile  _(7n1m4, 2026-11-27)_
+- `085f92f17` bd: update sync.remote  _(7n1m4, 2026-11-27)_
+- `8d6471713` bd: clear sync.remote  _(7n1m4, 2026-11-27)_
+- `8f686f7f6` feat(flutter): port bounded math and chemistry speech transformers  _(7n1m4, 2026-11-27)_
+- `4fb27a503` feat(core): add TS-parity mini-script interpreter with injected RNG  _(7n1m4, 2026-11-27)_
+- `28030d920` feat(channel): add additive secret-free provider and asset wire DTOs  _(7n1m4, 2026-11-27)_
+- `7a8474ddf` docs(parity): record round 11 wave-2 results and landed evidence  _(7n1m4, 2026-11-27)_
+- `2dde1347b` docs: record round-10 parity log and settings projection decision  _(7n1m4, 2026-11-27)_
+- `1856146ad` feat(core): lenient LLM dating-sim choice parser  _(7n1m4, 2026-11-27)_
+- `3ed175ad8` fix(daemon): preserve undeclared settings keys without resurrecting null deletes  _(7n1m4, 2026-11-27)_
+- `740b5b5f4` feat(protocol): add secret-free CapabilitiesReply wire type  _(7n1m4, 2026-11-27)_
+- `5991bec42` test(i18n): drift-guard settings catalog translation keys  _(7n1m4, 2026-11-27)_
+- `464d82327` feat(flutter): port TS price verbalizer with BigInt magnitude  _(7n1m4, 2026-11-27)_
+- `1bcec65cc` feat(flutter): add dream-state console and catalog routing  _(7n1m4, 2026-11-27)_
+- `74280c6ca` test(stage-ui): pin bridgeDaemonSettingsField behavior  _(7n1m4, 2026-11-27)_
+- `2d16fedb0` docs: add citation drift check and record round 9  _(7n1m4, 2026-11-27)_
+- `bbdf37fa4` refactor(anima): add token-free Discord verbs and Amagami state core  _(7n1m4, 2026-11-27)_
+- `e1d304a00` build: stamp Flutter release builds with branch, commit and time  _(7n1m4, 2026-11-27)_
+- `64a9b88ed` feat(flutter): add reusable app snackbar helper  _(7n1m4, 2026-11-27)_
+- `2b249cd3d` feat(flutter): add speech audio-cache and provider-instance pure cores  _(7n1m4, 2026-11-27)_
+- `12c5c4c7b` feat(flutter): make settings search shortcut app-global and focus-safe  _(7n1m4, 2026-11-27)_
+- `6debfc426` docs: refresh parity inventory, data catalog and round log  _(7n1m4, 2026-11-26)_
+- `0585ce1a4` refactor(anima): bound sessions.export replies below the WS frame cap  _(7n1m4, 2026-11-26)_
+- `da76987bd` refactor(anima): add storyline presets and provider credential migration  _(7n1m4, 2026-11-26)_
+- `183564d06` feat(flutter): mirror Rust onboarding quick-start rules in Dart  _(7n1m4, 2026-11-26)_
+- `2f5fcd4e7` feat(flutter): add About build-info card and parity docs  _(7n1m4, 2026-11-26)_
+- `8b54f4fe1` feat(flutter): add pure SSML builder and onboarding rule mirror  _(7n1m4, 2026-11-26)_
+- `4a0b2b45e` feat(flutter): add platform-aware settings search shortcuts  _(7n1m4, 2026-11-26)_
+- `5bb6e1ada` docs: refresh parity inventory, anchors and composer draft catalog  _(7n1m4, 2026-11-26)_
+- `1bbe69425` refactor(anima): add token-safe Discord settings section  _(7n1m4, 2026-11-26)_
+- `6fabad140` refactor(anima): add pure outfit-apply expression transition  _(7n1m4, 2026-11-26)_
+- `8bebf33e8` feat(flutter): add official About links with pinned URL tests  _(7n1m4, 2026-11-26)_
+- `c0fcf0fef` feat(flutter): add ordered UST custom rules and live speech settings reload  _(7n1m4, 2026-11-26)_
+- `73a2ca32c` feat(flutter): add settings keywords, deep links and structured hearing editors  _(7n1m4, 2026-11-26)_
+- `046b5cb13` fix(flutter): order caption unsubscribe before await and refresh stale comment  _(7n1m4, 2026-11-26)_
+- `daf0c712d` feat(flutter): land chat scroll pinning, history guards and draft persistence  _(7n1m4, 2026-11-26)_
+- `52efa2d64` docs: refresh parity rows for captions, search, attachments and pacing  _(7n1m4, 2026-11-26)_
+- `db694b8d6` refactor(anima): add pacing core and bounded chat attachment ingest  _(7n1m4, 2026-11-26)_
+- `758e1308f` feat(flutter): land per-profile UST, session captions and settings search  _(7n1m4, 2026-11-26)_
+- `a8584df13` docs: add strict architecture blueprint and refresh parity rows  _(7n1m4, 2026-11-26)_
+- `f6d959d20` refactor(anima): add onboarding rules, outfit CRUD and TS onboarding bridge  _(7n1m4, 2026-11-26)_
+- `5500cf540` feat(flutter): land history timestamps, session-safe captions and stop cancellation  _(7n1m4, 2026-11-26)_
+- `d6d86ad0f` docs: refresh parity rows for UST, onboarding, status island and session cues  _(7n1m4, 2026-11-26)_
+- `ad8142295` refactor(anima): persist onboarding draft and add session-scoped emotion cues  _(7n1m4, 2026-11-26)_
+- `7575c23c5` feat(flutter): land UST transforms, cache refresh, loading island and palette  _(7n1m4, 2026-11-26)_
+- `184a2d8ad` docs: refresh parity rows for send modes, speech queue, a11y and secret policy  _(7n1m4, 2026-11-26)_
+- `d0c8111fd` refactor(anima): align grounding minScore and daemon secret-key policy  _(7n1m4, 2026-11-26)_
+- `49dc8be82` feat(flutter): land send modes, speech intent queue and connection a11y  _(7n1m4, 2026-11-26)_
+- `d628fff3b` docs: refresh parity rows for landed session, context and MCP slices  _(7n1m4, 2026-11-26)_
+- `c6a8af5fe` refactor(anima): add MCP config verbs and retrieval grounding  _(7n1m4, 2026-11-26)_
+- `6fa4fd3fb` feat(flutter): add read-only gateway discovery and share test helpers  _(7n1m4, 2026-11-26)_
+- `58d5ae627` refactor(anima): gate recent topics and add faculty defaults settings  _(7n1m4, 2026-11-26)_
+- `6936d6dc6` feat(flutter): land sentence captions, composer recall and CA path field  _(7n1m4, 2026-11-26)_
+- `8a95d6244` refactor(anima): port recent topics, favorites settings and gated universe write  _(7n1m4, 2026-11-26)_
+- `5b7fec74c` feat(flutter): close Vue parity gaps in session dates, atmosphere and catalog tests  _(7n1m4, 2026-11-26)_
+- `8a887fe13` feat(flutter): close Vue parity gaps in markdown, settings, data and loading  _(7n1m4, 2026-11-26)_
+- `4dd0c5a71` refactor(anima): port compaction and canonical catalogs into daemon  _(7n1m4, 2026-11-26)_
+- `327e1f001` feat(flutter): close Vue parity gaps in chat, stage, settings and data  _(7n1m4, 2026-11-26)_
+- `6c8f9f0ba` refactor(anima): port TS chat context and session state into daemon  _(7n1m4, 2026-11-26)_
+
+### 🔬 Subsystem Breakdown
+#### Other / Uncategorized (`🔍 inspect`) — 249 file(s) (+57661/-2066)
+- `.beads/config.yaml` *(+5/-1)*
+- `.beads/hooks/pre-commit` *(+6/-0)*
+- `Cargo.lock` *(+10/-29)*
+- `Cargo.toml` *(+4/-2)*
+- `apps/flutter/lib/connection/connection_settings_screen.dart` *(+66/-4)*
+- `apps/flutter/lib/connection/linux_gateway_discovery.dart` *(+102/-0)*
+- `apps/flutter/lib/core/async/latest_operation.dart` *(+137/-0)*
+- `apps/flutter/lib/daemon_client/daemon_client.dart` *(+56/-52)*
+- `apps/flutter/lib/features/about/about_screen.dart` *(+134/-0)*
+- `apps/flutter/lib/features/cards/cards_screen.dart` *(+33/-16)*
+- `apps/flutter/lib/features/chat/chat_archetype_style.dart` *(+168/-0)*
+- `apps/flutter/lib/features/chat/chat_composer_controller.dart` *(+553/-23)*
+- `apps/flutter/lib/features/chat/chat_fence_balancer.dart` *(+106/-0)*
+- `apps/flutter/lib/features/chat/chat_message_display.dart` *(+28/-0)*
+- `apps/flutter/lib/features/chat/chat_provider_nudge.dart` *(+53/-0)*
+- `apps/flutter/lib/features/chat/chat_screen.dart` *(+772/-123)*
+- `apps/flutter/lib/features/chat/chat_terminal_frame.dart` *(+11/-0)*
+- `apps/flutter/lib/features/chat/composer_draft_store.dart` *(+158/-0)*
+- `apps/flutter/lib/features/chat/feed/chat_feed_controller.dart` *(+166/-0)*
+- `apps/flutter/lib/features/chat/feed/chat_feed_event.dart` *(+88/-0)*
+- `apps/flutter/lib/features/chat/feed/chat_feed_gap_indicator.dart` *(+29/-0)*
+- `apps/flutter/lib/features/chat/feed/chat_feed_port.dart` *(+19/-0)*
+- `apps/flutter/lib/features/chat/state/chat_transport.dart` *(+20/-0)*
+- `apps/flutter/lib/features/chat/state/message_dedupe_index.dart` *(+38/-0)*
+- `apps/flutter/lib/features/chat/state/message_key.dart` *(+94/-0)*
+- `apps/flutter/lib/features/chat/state/stream_cursor.dart` *(+91/-0)*
+- `apps/flutter/lib/features/connections/connections_screen.dart` *(+7/-2)*
+- `apps/flutter/lib/features/data/data_screen.dart` *(+64/-4)*
+- `apps/flutter/lib/features/home/home_screen.dart` *(+4/-2)*
+- `apps/flutter/lib/features/memory/memory_screen.dart` *(+289/-188)*
+- `apps/flutter/lib/features/modules/discord_settings_patch.dart` *(+49/-0)*
+- `apps/flutter/lib/features/modules/modules_screen.dart` *(+798/-101)*
+- `apps/flutter/lib/features/onboarding/onboarding_rules.dart` *(+202/-0)*
+- `apps/flutter/lib/features/peers/peer_predicates.dart` *(+43/-0)*
+- `apps/flutter/lib/features/providers/providers_screen.dart` *(+35/-2)*
+- `apps/flutter/lib/features/sessions/sessions_screen.dart` *(+33/-1)*
+- `apps/flutter/lib/features/settings/audio_llm_settings_screen.dart` *(+218/-0)*
+- `apps/flutter/lib/features/settings/captions_values.dart` *(+135/-0)*
+- `apps/flutter/lib/features/settings/chat_values.dart` *(+109/-0)*
+- `apps/flutter/lib/features/settings/memory_signals_screen.dart` *(+470/-0)*
+- `apps/flutter/lib/features/settings/settings_catalog.dart` *(+29/-1)*
+- `apps/flutter/lib/features/settings/settings_filter.dart` *(+37/-0)*
+- `apps/flutter/lib/features/settings/settings_screen.dart` *(+1052/-137)*
+- `apps/flutter/lib/features/settings/settings_search.dart` *(+237/-0)*
+- `apps/flutter/lib/features/settings/settings_search_results.dart` *(+44/-0)*
+- `apps/flutter/lib/features/settings/user_profile_values.dart` *(+80/-0)*
+- `apps/flutter/lib/features/speech/pacing_decisions.dart` *(+986/-0)*
+- `apps/flutter/lib/features/stage/native_model_surface.dart` *(+6/-0)*
+- `apps/flutter/lib/features/stage/resource_status_island.dart` *(+208/-0)*
+- `apps/flutter/lib/features/stage/stage_atmosphere.dart` *(+145/-0)*
+- `apps/flutter/lib/features/stage/stage_overlay_state.dart` *(+215/-21)*
+- `apps/flutter/lib/features/stage/stage_overlays.dart` *(+232/-3)*
+- `apps/flutter/lib/features/stage/stage_screen.dart` *(+110/-12)*
+- `apps/flutter/lib/features/vision/gpu_vision_probe.dart` *(+109/-0)*
+- `apps/flutter/lib/main.dart` *(+198/-14)*
+- `apps/flutter/lib/navigation/navigation_shell.dart` *(+205/-33)*
+- `apps/flutter/lib/speech/audio_cache.dart` *(+168/-0)*
+- `apps/flutter/lib/speech/math_speech.dart` *(+390/-0)*
+- `apps/flutter/lib/speech/price_speech.dart` *(+98/-0)*
+- `apps/flutter/lib/speech/provider_instance.dart` *(+275/-0)*
+- `apps/flutter/lib/speech/speech.dart` *(+3/-0)*
+- `apps/flutter/lib/speech/speech_intent_queue.dart` *(+223/-0)*
+- `apps/flutter/lib/speech/speech_provider_registry.dart` *(+201/-0)*
+- `apps/flutter/lib/speech/ssml.dart` *(+119/-0)*
+- `apps/flutter/lib/speech/ust_transform.dart` *(+580/-0)*
+- `apps/flutter/lib/ui/app_snackbar.dart` *(+19/-0)*
+- `apps/flutter/lib/ui/lip_sync_controller.dart` *(+10/-9)*
+- `apps/flutter/lib/ui/loading_placeholder.dart` *(+72/-0)*
+- `apps/flutter/lib/ui/model_stage.dart` *(+7/-0)*
+- `apps/flutter/lib/ui/status_bits.dart` *(+16/-7)*
+- `apps/flutter/pubspec.lock` *(+3/-3)*
+- `apps/flutter/pubspec.yaml` *(+3/-0)*
+- `apps/flutter/test/about_screen_test.dart` *(+147/-0)*
+- `apps/flutter/test/app_snackbar_test.dart` *(+56/-0)*
+- `apps/flutter/test/audio_cache_test.dart` *(+292/-0)*
+- `apps/flutter/test/cards_crud_test.dart` *(+98/-63)*
+- `apps/flutter/test/cards_golden_execution_test.dart` *(+560/-0)*
+- `apps/flutter/test/chat_archetype_style_test.dart` *(+543/-0)*
+- `apps/flutter/test/chat_attachments_golden_execution_test.dart` *(+176/-0)*
+- `apps/flutter/test/chat_autoscroll_bottom_test.dart` *(+167/-0)*
+- `apps/flutter/test/chat_composer_context_test.dart` *(+588/-28)*
+- `apps/flutter/test/chat_composer_draft_test.dart` *(+247/-0)*
+- `apps/flutter/test/chat_composer_recall_test.dart` *(+220/-0)*
+- `apps/flutter/test/chat_early_terminal_test.dart` *(+969/-0)*
+- `apps/flutter/test/chat_feed_vertical_slice_test.dart` *(+353/-0)*
+- `apps/flutter/test/chat_genui_test.dart` *(+188/-6)*
+- `apps/flutter/test/chat_golden_trace_test.dart` *(+258/-0)*
+- `apps/flutter/test/chat_markdown_test.dart` *(+640/-0)*
+- `apps/flutter/test/chat_marker_stripping_test.dart` *(+119/-0)*
+- `apps/flutter/test/chat_metadata_busy_test.dart` *(+634/-0)*
+- `apps/flutter/test/chat_provider_nudge_test.dart` *(+122/-0)*
+- `apps/flutter/test/chat_reconnect_stream_test.dart` *(+604/-16)*
+- `apps/flutter/test/chat_screen_smoke_test.dart` *(+46/-0)*
+- `apps/flutter/test/chat_scroll_pinning_test.dart` *(+132/-0)*
+- `apps/flutter/test/chat_send_mode_test.dart` *(+249/-0)*
+- `apps/flutter/test/chat_session_ux_test.dart` *(+1048/-8)*
+- `apps/flutter/test/chat_settings_changed_reload_test.dart` *(+465/-0)*
+- `apps/flutter/test/chat_stream_cursor_test.dart` *(+110/-0)*
+- `apps/flutter/test/chat_timestamps_test.dart` *(+115/-0)*
+- `apps/flutter/test/chat_transport_error_test.dart` *(+305/-34)*
+- `apps/flutter/test/connection_settings_screen_test.dart` *(+197/-0)*
+- `apps/flutter/test/connection_status_test.dart` *(+69/-0)*
+- `apps/flutter/test/daemon_client_test.dart` *(+207/-164)*
+- `apps/flutter/test/data_export_selection_test.dart` *(+269/-0)*
+- `apps/flutter/test/display_model_golden_execution_test.dart` *(+247/-0)*
+- `apps/flutter/test/emotion_tag_golden_widget_replay_test.dart` *(+306/-0)*
+- `apps/flutter/test/emotion_tag_test.dart` *(+0/-22)*
+- `apps/flutter/test/golden_fixtures_test.dart` *(+14/-2)*
+- `apps/flutter/test/home_screen_test.dart` *(+39/-0)*
+- `apps/flutter/test/journal_retrieval_golden_execution_test.dart` *(+314/-0)*
+- `apps/flutter/test/latest_operation_test.dart` *(+327/-0)*
+- `apps/flutter/test/linux_gateway_discovery_test.dart` *(+198/-0)*
+- `apps/flutter/test/loading_placeholder_test.dart` *(+70/-0)*
+- `apps/flutter/test/math_speech_test.dart` *(+328/-0)*
+- `apps/flutter/test/memory_signals_screen_test.dart` *(+366/-0)*
+- `apps/flutter/test/memory_ui_test.dart` *(+790/-18)*
+- `apps/flutter/test/message_key_test.dart` *(+172/-0)*
+- `apps/flutter/test/modules_audit_fixes_test.dart` *(+388/-0)*
+- `apps/flutter/test/modules_discord_editor_test.dart` *(+516/-0)*
+- `apps/flutter/test/modules_screen_test.dart` *(+428/-49)*
+- `apps/flutter/test/navigation_tab_activation_refresh_test.dart` *(+335/-0)*
+- `apps/flutter/test/onboarding_rules_parity_test.dart` *(+303/-0)*
+- `apps/flutter/test/pacing_decisions_test.dart` *(+435/-0)*
+- `apps/flutter/test/peer_predicates_test.dart` *(+59/-0)*
+- `apps/flutter/test/presence_status_golden_widget_replay_test.dart` *(+348/-0)*
+- `apps/flutter/test/price_speech_test.dart` *(+81/-0)*
+- `apps/flutter/test/provider_instance_test.dart` *(+350/-0)*
+- `apps/flutter/test/providers_models_golden_execution_test.dart` *(+241/-0)*
+- `apps/flutter/test/providers_screen_test.dart` *(+198/-89)*
+- `apps/flutter/test/resource_status_island_test.dart` *(+180/-0)*
+- `apps/flutter/test/sessions_golden_execution_test.dart` *(+378/-0)*
+- `apps/flutter/test/sessions_ui_test.dart` *(+58/-0)*
+- `apps/flutter/test/settings_audit_fixes_test.dart` *(+317/-0)*
+- `apps/flutter/test/settings_captions_editor_test.dart` *(+204/-0)*
+- `apps/flutter/test/settings_catalog_test.dart` *(+18/-3)*
+- `apps/flutter/test/settings_chat_editor_test.dart` *(+422/-0)*
+- `apps/flutter/test/settings_destinations_test.dart` *(+21/-9)*
+- `apps/flutter/test/settings_filter_test.dart` *(+132/-0)*
+- `apps/flutter/test/settings_golden_trace_test.dart` *(+234/-0)*
+- `apps/flutter/test/settings_golden_widget_replay_test.dart` *(+478/-0)*
+- `apps/flutter/test/settings_screen_test.dart` *(+707/-65)*
+- `apps/flutter/test/settings_search_test.dart` *(+664/-0)*
+- `apps/flutter/test/settings_user_profile_editor_test.dart` *(+229/-0)*
+- `apps/flutter/test/speech_intent_queue_test.dart` *(+374/-0)*
+- `apps/flutter/test/speech_provider_registry_test.dart` *(+215/-0)*
+- `apps/flutter/test/speech_stop_test.dart` *(+196/-0)*
+- `apps/flutter/test/ssml_test.dart` *(+110/-0)*
+- `apps/flutter/test/stage_atmosphere_test.dart` *(+161/-0)*
+- `apps/flutter/test/stage_caption_golden_execution_test.dart` *(+348/-0)*
+- `apps/flutter/test/stage_caption_overlay_test.dart` *(+885/-24)*
+- `apps/flutter/test/stage_parity_test.dart` *(+62/-0)*
+- `apps/flutter/test/stmm_authority_execution_test.dart` *(+311/-0)*
+- `apps/flutter/test/stmm_golden_trace_test.dart` *(+227/-0)*
+- `apps/flutter/test/support/fakes.dart` *(+59/-0)*
+- `apps/flutter/test/support/scripted_chat_feed_adapter.dart` *(+51/-0)*
+- `apps/flutter/test/theme_swatch_palette_test.dart` *(+146/-0)*
+- `apps/flutter/test/ust_settings_reload_test.dart` *(+266/-0)*
+- `apps/flutter/test/ust_transform_test.dart` *(+659/-0)*
+- `apps/flutter/test/vault_status_golden_execution_test.dart` *(+369/-0)*
+- `crates/anima-channel/examples/export-golden-fixtures.rs` *(+124/-13)*
+- `crates/anima-channel/fixtures/golden/asset.catalog.manifest.json` *(+15/-0)*
+- `crates/anima-channel/fixtures/golden/asset.download.metadata.json` *(+7/-0)*
+- `crates/anima-channel/fixtures/golden/capabilities.reply.json` *(+8/-0)*
+- `crates/anima-channel/fixtures/golden/cards.list.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/chat.send.attachments.request.json` *(+12/-0)*
+- `crates/anima-channel/fixtures/golden/chat.send.persona.request.json` *(+25/-0)*
+- `crates/anima-channel/fixtures/golden/core_status.reply.json` *(+1/-1)*
+- `crates/anima-channel/fixtures/golden/discord_status.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/event.emotion_tag.with_session.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/provider.validation.state.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/providers_list.reply.json` *(+2/-2)*
+- `crates/anima-channel/fixtures/golden/runtime_status.reply.json` *(+1/-1)*
+- `crates/anima-channel/fixtures/golden/trace.chat.send.token_delta.json` *(+67/-0)*
+- `crates/anima-channel/fixtures/golden/trace.display.model.resolve.json` *(+140/-0)*
+- `crates/anima-channel/fixtures/golden/trace.journal.retrieval.json` *(+85/-0)*
+- `crates/anima-channel/fixtures/golden/trace.settings.captions.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/trace.stmm.authority.json` *(+96/-0)*
+- `crates/anima-channel/src/asset.rs` *(+77/-0)*
+- `crates/anima-channel/src/client.rs` *(+6/-12)*
+- `crates/anima-channel/src/event_bus.rs` *(+1/-0)*
+- `crates/anima-channel/src/lib.rs` *(+6/-4)*
+- `crates/anima-channel/src/provider.rs` *(+41/-0)*
+- `crates/anima-channel/src/server.rs` *(+43/-56)*
+- `crates/anima-channel/src/wire.rs` *(+413/-1)*
+- `crates/anima-channel/tests/golden_fixtures.rs` *(+201/-4)*
+- `crates/anima-channel/tests/handler_deadline_test.rs` *(+1/-2)*
+- `crates/anima-channel/tests/interaction_chat_trace.rs` *(+149/-0)*
+- `crates/anima-channel/tests/interaction_settings_trace.rs` *(+195/-0)*
+- `crates/anima-channel/tests/interaction_stmm_trace.rs` *(+166/-0)*
+- `crates/anima-core/src/cards.rs` *(+199/-0)*
+- `crates/anima-core/src/chat.rs` *(+1642/-89)*
+- `crates/anima-core/src/compaction.rs` *(+449/-0)*
+- `crates/anima-core/src/dating_sim.rs` *(+369/-0)*
+- `crates/anima-core/src/dating_sim_choices.rs` *(+231/-0)*
+- `crates/anima-core/src/grounding.rs` *(+735/-0)*
+- `crates/anima-core/src/lib.rs` *(+67/-1)*
+- `crates/anima-core/src/memory/retrieval.rs` *(+62/-13)*
+- `crates/anima-core/src/onboarding_rules.rs` *(+436/-0)*
+- `crates/anima-core/src/pacing.rs` *(+1319/-0)*
+- `crates/anima-core/src/providers.rs` *(+527/-17)*
+- `crates/anima-core/src/recent_topics.rs` *(+505/-0)*
+- `crates/anima-core/src/sessions.rs` *(+1/-1)*
+- `crates/anima-core/src/settings.rs` *(+1621/-92)*
+- `crates/anima-core/src/storylines.rs` *(+631/-0)*
+- `crates/anima-core/src/tool_bridge.rs` *(+809/-0)*
+- `crates/anima-daemon/Cargo.toml` *(+5/-0)*
+- `crates/anima-daemon/src/control.rs` *(+2/-0)*
+- `crates/anima-daemon/src/core.rs` *(+832/-21)*
+- `crates/anima-daemon/src/display_model_execution_tests.rs` *(+233/-0)*
+- `crates/anima-daemon/src/emotion_tag_execution_tests.rs` *(+371/-0)*
+- `crates/anima-daemon/src/events.rs` *(+24/-3)*
+- `crates/anima-daemon/src/gateway.rs` *(+2127/-91)*
+- `crates/anima-daemon/src/gateway_contract_tests.rs` *(+1102/-5)*
+- `crates/anima-daemon/src/journal_retrieval_execution_tests.rs` *(+289/-0)*
+- `crates/anima-daemon/src/lib.rs` *(+1/-0)*
+- `crates/anima-daemon/src/main.rs` *(+111/-101)*
+- `crates/anima-daemon/src/provider_validation.rs` *(+1057/-0)*
+- `crates/anima-daemon/src/session_execution_tests.rs` *(+314/-0)*
+- `crates/anima-daemon/src/stmm_upsert_tests.rs` *(+160/-0)*
+- `crates/anima-daemon/src/vault_execution_tests.rs` *(+253/-0)*
+- `crates/anima-daemon/tests/golden_chat.rs` *(+55/-0)*
+- `crates/anima-daemon/tests/ownership.rs` *(+0/-1)*
+- `crates/anima-render/Cargo.toml` *(+1/-1)*
+- `crates/anima-speech/src/client_kokoro.rs` *(+11/-2)*
+- `crates/anima-speech/src/client_polly.rs` *(+1/-1)*
+- `crates/anima-store/src/lib.rs` *(+139/-6)*
+- `crates/anima-stt/Cargo.toml` *(+1/-1)*
+- `crates/anima-sync/src/ops.rs` *(+8/-1)*
+- `crates/anima-sync/tests/sync_tests.rs` *(+4/-1)*
+- `packages/server-shared/src/types/generated/anima-channel.ts` *(+218/-0)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/stores/useOnboardingV3Draft.ts` *(+15/-0)*
+- `packages/stage-ui/src/composables/daemon-secret-policy.ts` *(+119/-0)*
+- `packages/stage-ui/src/composables/daemon-settings.test.ts` *(+103/-0)*
+- `packages/stage-ui/src/composables/daemon-settings.ts` *(+29/-0)*
+- `packages/stage-ui/src/database/storage.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/secret-storage-keys.ts` *(+4/-41)*
+- `packages/stage-ui/src/stores/backup.ts` *(+5/-1)*
+- `packages/stage-ui/src/stores/modules/airi-card.test.ts` *(+183/-2)*
+- `packages/stage-ui/src/stores/modules/airi-card.ts` *(+158/-66)*
+- `packages/stage-ui/src/stores/modules/persona-prompt.fixtures.json` *(+721/-0)*
+- `packages/stage-ui/src/stores/onboarding.test.ts` *(+166/-11)*
+- `packages/stage-ui/src/stores/onboarding.ts` *(+12/-0)*
+- `packages/stage-ui/src/stores/sync-engine-safeguards.test.ts` *(+64/-9)*
+- `packages/stage-ui/src/stores/sync-engine.ts` *(+5/-1)*
+- `state/bindings.json` *(+95/-0)*
+- `state/current_wave.json` *(+53/-0)*
+- `state/events.ndjson` *(+37/-0)*
+- `state/index.json` *(+30/-0)*
+- `state/pinned-guards.sha` *(+4/-0)*
+
+#### Documentation & Scaffolding (`⚪ ignore`) — 30 file(s) (+925/-118)
+- `.github/workflows/ci.yml` *(+30/-1)*
+- `.github/workflows/release-flutter-mobile.yml` *(+27/-3)*
+- `.opencode/agents/lane-lead.md` *(+49/-0)*
+- `AGENTS.md` *(+9/-0)*
+- `ARCHITECTURE.md` *(+111/-0)*
+- `docs/README.md` *(+1/-1)*
+- `docs/agents/hillclimb-cycle.md` *(+65/-0)*
+- `docs/agents/hillclimb-runbook.md` *(+113/-0)*
+- `docs/analysis-slint-logic-inventory.md` *(+42/-42)*
+- `docs/archive/qt-port/p5-tts.md` *(+1/-1)*
+- `docs/autonomous-parity/parity-loop-charter.md` *(+8/-0)*
+- `docs/autonomous-parity/parity-loop-log.md` *(+53/-0)*
+- `docs/autonomous-parity/parity-surfaces.md` *(+2/-0)*
+- `docs/coordinator-boot.md` *(+17/-0)*
+- `docs/data-catalog.md` *(+142/-8)*
+- `docs/decision-byos-identity.md` *(+1/-1)*
+- `docs/decision-server-endpoints.md` *(+5/-5)*
+- `docs/decision-session-scoped-cues.md` *(+13/-0)*
+- `docs/decision-token-safe-settings-projection.md` *(+16/-0)*
+- `docs/design-daemon-gateway.md` *(+1/-1)*
+- `docs/design-daemon-process-lifecycle.md` *(+5/-5)*
+- `docs/design-flutter-godot-pivot.md` *(+4/-4)*
+- `docs/feature-parity-checklist.md` *(+41/-21)*
+- `docs/plan-flutter-native-model-rendering.md` *(+1/-1)*
+- `docs/plan-ts-remote-sync-retirement.md` *(+2/-2)*
+- `docs/protocol/wire-decisions.md` *(+51/-0)*
+- `docs/research-emotion-mapping-reference.md` *(+18/-18)*
+- `docs/research-godot-renderer-spike.md` *(+3/-3)*
+- `docs/rosetta-stone.md` *(+1/-1)*
+- `state/SUMMARY.md` *(+93/-0)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 43 file(s) (+8531/-2)
+- `package.json` *(+14/-2)*
+- `scripts/bootstrap-state.mjs` *(+113/-0)*
+- `scripts/lib/state-verifier.mjs` *(+355/-0)*
+- `scripts/sm.mjs` *(+994/-0)*
+- `scripts/tests/audit-doc-citations.mjs` *(+293/-0)*
+- `scripts/tests/audit-doc-citations.test.mjs` *(+122/-0)*
+- `scripts/tests/audit-packet.mjs` *(+307/-0)*
+- `scripts/tests/audit-packet.test.mjs` *(+376/-0)*
+- `scripts/tests/audit-stale-bead-leases.mjs` *(+267/-0)*
+- `scripts/tests/check-nano-staged-scope.mjs` *(+92/-0)*
+- `scripts/tests/check-precommit-hook-chain.mjs` *(+180/-0)*
+- `scripts/tests/check-precommit-hook-chain.test.mjs` *(+138/-0)*
+- `scripts/tests/fixtures/audit-packet/invalid-missing-invariant.json` *(+85/-0)*
+- `scripts/tests/fixtures/audit-packet/invalid-placeholder.json` *(+86/-0)*
+- `scripts/tests/fixtures/audit-packet/valid.json` *(+86/-0)*
+- `scripts/tests/fixtures/flutter_boundary_graph_bypass.dart` *(+32/-0)*
+- `scripts/tests/fixtures/mutations/conditional-dart-library-io.dart` *(+22/-0)*
+- `scripts/tests/fixtures/mutations/direct-restricted-import.dart` *(+10/-0)*
+- `scripts/tests/fixtures/mutations/manifest.json` *(+177/-0)*
+- `scripts/tests/fixtures/mutations/multiline-deferred-alias-import.dart` *(+11/-0)*
+- `scripts/tests/fixtures/mutations/relative-traversal.dart` *(+16/-0)*
+- `scripts/tests/fixtures/mutations/transitive-barrel-reexport.dart` *(+20/-0)*
+- `scripts/tests/fixtures/mutations/valid-import-control.dart` *(+12/-0)*
+- `scripts/tests/fixtures/no-dead-exports-region-lock.dart` *(+124/-0)*
+- `scripts/tests/flutter-boundary.test.mjs` *(+772/-0)*
+- `scripts/tests/flutter_boundary_graph.mjs` *(+445/-0)*
+- `scripts/tests/flutter_boundary_graph.test.mjs` *(+229/-0)*
+- `scripts/tests/guard-eslint-mjs.mjs` *(+66/-0)*
+- `scripts/tests/guard-eslint-mjs.test.mjs` *(+80/-0)*
+- `scripts/tests/handler-count-drift.test.mjs` *(+118/-0)*
+- `scripts/tests/lib/trailing-json.mjs` *(+86/-0)*
+- `scripts/tests/mutate-guard.mjs` *(+366/-0)*
+- `scripts/tests/mutate-guard.test.mjs` *(+156/-0)*
+- `scripts/tests/no-dead-exports.mjs` *(+491/-0)*
+- `scripts/tests/no-dead-exports.test.mjs` *(+253/-0)*
+- `scripts/tests/preflight-backlog-hygiene.mjs` *(+179/-0)*
+- `scripts/tests/preflight-backlog-hygiene.test.mjs` *(+217/-0)*
+- `scripts/tests/test-ci-guard-wiring.mjs` *(+102/-0)*
+- `scripts/tests/validate-lane-handoff.mjs` *(+88/-0)*
+- `scripts/tests/validate-lane-handoff.test.mjs` *(+175/-0)*
+- `scripts/tests/validate-receipt.mjs` *(+162/-0)*
+- `scripts/tests/validate-receipt.test.mjs` *(+259/-0)*
+- `scripts/tests/verify-parity.test.mjs` *(+355/-0)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 2 file(s) (+91/-6)
+- `packages/i18n/src/locales.test.ts` *(+32/-5)*
+- `packages/i18n/src/locales/en/settings.yaml` *(+59/-1)*
+
+---
+## [2026-11-26] 7n1m4 Fork Delta: `9179d7eb..fec679f0` (55 commits, 1103 files)
+
+### 🎯 Executive Highlights
+Sister Fork Intelligence Briefing — Godot Retirement, Flutter Native Renderer Gate, Local-First Vue Cutover & Artistry Deprecation:
+
+• **Executive Highlights**:
+  - **Godot Retirement & Flutter + Native Rust Renderer Pivot (`c4dbcf1a1`, `a657f0408`, `3003d0c45`, `fec679f00`)**: Deleted the entire Godot 4 C# client (`godot/`, 41 files / ~4,776 lines removed, plus `ci-godot-packaging.yml` and Electron `'godot-stage'` migration entry). Pivoted to Flutter + native Rust FFI (`crates/anima-render` +9,400/-27 lines across 33 files; `packages/flutter_anima_render` +1,169 lines; `apps/flutter` +26,816/-947 lines across 173 files plus `linux/`/`macos/`/`windows/` host scaffolds and `flutter-desktop-hosts` CI job). Accepted maintainer gates in `docs/plan-flutter-native-model-rendering.md` (Spine → VRM → MMD 3D-first order, Spine 4.2 default) and enforced a hard Live2D Cubism legal gate (`docs/design-live2d-legal-gate.md`). Landed full Flutter parity across chat/composer, sessions (CRUD + keyset paging), card CRUD + `active_state` sync, provider discovery, live `settings.changed` editors, STMM/LTMM memory UI, presence status chip (`5615bcba9`), and bundled builtin stage backgrounds (`fec679f00`).
+  - **Complete Local-First Vue Cutover & Hosted Sync Removal (`b03a45554`, `b8f07b79d`, `f02aac3e1`, `dfa5e0588`, `85b854952`, `57eff0761`)**: Deleted `better-auth` and `apps/server`'s remote-sync HTTP routes/services/schemas (~2,500 lines) plus `apps/stage-web/src/pages/auth/*`. Removed `useAuthStore`, `LoginDrawer.vue`, `api.ts`, and `use-local-first.ts` from `packages/stage-ui` in favor of `LOCAL_USER_ID = 'local'` (`packages/stage-ui/src/local-user.ts`). Rewired `characters.ts`, `provider-catalog.ts`, `memory-short-term.ts`, `memory-text-journal.ts`, `memory-lifetime.ts`, and 10 `settings/*` stores to `anima-daemon` WebSocket RPCs (`cards.*`, `providers.models`, `stmm.delete`, `journal.delete`, `settings.changed`), backed by `gateway_contract_tests.rs`.
+  - **Temporary Deprecation of Built-in Artistry Image Generation (`b5035e830`, `fa8819c60`, `8126a9832`, `e499727f4`)**: Gated off `image_journal.create`, headless `artistryGenerateHeadless` / `artistryComfyHealthCheck` IPCs, `artistry` / `comfy` widgets, autonomous visual-novel director UI, and Card Editor Artistry tab ahead of a planned external SAI integration (preserving `image_journal.apply` and existing journal artwork). Added `hidden`/`deprecated` catalog filtering across `settings-catalog.ts`, `settings-search-index.ts`, `SettingsSidebarNav.vue`, and settings pages.
+  - **Docs Consolidation & Tooling Hardening (`46b3d906c`, `b665ad793`, `7dd2a7151`, `4a4cc7d3b`, `3003d0c45`, `57eff0761`)**: Removed VitePress site machinery and Chinese/Japanese doc trees (`docs/content` -12,848 lines), adopting in-code `README.md` and JSDoc pointers as source of truth. Added `.omp/hooks/pre/write-shrink-guard.js`, Python eval ratchet harness (`scripts/eval/ratchet/`), atomic `.turbo/cache` pruner (`scripts/prune-turbo-cache.js`), non-watch `pnpm test` (`vitest run --coverage`), and advisory Linux release asset checking in `ci-status.mjs`, `publish-mac.js`, and `publish-win.js`.
+
+• **Discussion Velocity**:
+  - **0 PR / Issue Changes**: 0 new PRs/issues opened, 0 status transitions, 0 new comments, and 0 actionable mentions across tracked items (`Issue #1` remains `OPEN` at 34 comments; `PR #6`, `PR #7`, `PR #8` remain `MERGED`; `Issue #4` remains `CLOSED`). All 55 commits pushed directly to `7n1m4/main`.
+
+• **Cherry-Pick Candidates**:
+  - **`scripts/prune-turbo-cache.js` & `scripts/tests/test-prune-turbo-cache.mjs` (`3003d0c45`)**: `dasilva333/airi` currently unlinks individual `.turbo/cache` files in-place (`getDirSizeAndFiles`), which can leave half-deleted `<hash>.tar.zst` / `<hash>-meta.json` pairs during concurrent builds. Porting 7n1m4's atomic rename-to-trash + pair-wise entry pruning (while preserving our `ensureEdgeBundleStub()` helper) + test suite prevents cache corruption.
+  - **`package.json` Non-Watch Test Script (`3003d0c45`)**: `dasilva333/airi` has `"test": "vitest --coverage"` (interactive watch mode). Adopting `"test": "vitest run --coverage"` and `"test:watch": "vitest --coverage"` prevents hangs in non-interactive runs.
+  - **Settings `hidden` Filtering Consistency (`fa8819c60`)**: `dasilva333/airi` `SettingsTopologyNode` already declares `hidden?: boolean`, yet `CatalogNodeItem`, `buildSettingsCatalogTopology`, `convertCatalogItemToSearchItem`, `SettingsSidebarNav.vue`, and settings index/provider pages do not filter `!item.hidden`. Porting the `!item.hidden` checks (excluding the Artistry deprecation changes) closes hidden-node leakage.
+  - **Advisory Linux Release Gate (`scripts/release/publish-mac.js`, `publish-win.js`, `scripts/github/ci-status.mjs`, `scripts/tests/test-release-asset-gate.mjs`, `test-publish-asset-check.mjs`)**: Adds `checkReleaseAssets(tag)` + `--advisory` mode when `Release: Linux Desktop` CI is still running (adapt `REQUIRED_RELEASE_ARTIFACTS` to `dasilva333/airi`'s Electron artifacts and drop `anima-daemon`/`anima-supervisor`/Hutch patterns).
+  - **Optional Agent Safety Hook (`.omp/hooks/pre/write-shrink-guard.js` + `scripts/tests/test-write-shrink-guard.mjs`) & Offline `v2/index.vue` Fix**: Worth evaluating the pure-Node write-shrink guard; in `packages/stage-pages/src/pages/v2/index.vue`, prefer `authStore.userId` (per 2026-11-25 radar) rather than 7n1m4's `'local'` hardcode since `dasilva333/airi` retains `useAuthStore`.
+  - *(Policy Reminder)*: Per `docs/7N1M4_RADAR.md` strict ban on blind vibe-code adoption, empirically test every ported script/fix before merging.
+
+• **Collision Warnings**:
+  - **Auth & Remote-Sync Removal (`f02aac3e1`, `b8f07b79d`, `dfa5e0588`, `b03a45554`)**: Deletes `useAuthStore`, `LoginDrawer.vue`, `api.ts`, `use-local-first.ts`, `better-auth`/`hono` deps in `stage-ui`, `apps/stage-web/src/pages/auth/*`, and ~2,500 lines of `apps/server` routes/services/schemas (`characters`, `chats`, `gdrive`, `providers`, `auth`). Conflicts with `dasilva333/airi`'s opt-in `remoteSyncEnabled` and server API support.
+  - **`anima-daemon` WebSocket Store Bridges (`c4dbcf1a1`, `0d68d1e81`, `85b854952`, `3003d0c45`, `57eff0761`)**: `characters.ts`, `provider-catalog.ts`, `memory-short-term.ts`, `memory-text-journal.ts`, `memory-lifetime.ts`, and 10 `packages/stage-ui/src/stores/settings/*.ts` files now depend on `daemon-rpc.ts`, `daemon-memory.ts`, `daemon-settings.ts`, and `daemon-card-metadata.ts` targeting `anima-daemon` (absent in `dasilva333/airi`, where `memory-text-journal.ts` also uses `markSyncTombstone`).
+  - **Built-in Artistry Deprecation (`b5035e830`, `fa8819c60`)**: Disables ComfyUI/Replicate/NanoBanana/Pollinations image generation, `image_journal.create`, autonomous visual-novel mode, and `artistry`/`comfy` widgets across `apps/stage-tamagotchi`, `packages/stage-pages`, and `packages/stage-ui`.
+  - **Divergent Rust/Flutter/Hutch Stack & Font Build Change (`crates/anima-*`, `apps/flutter/*`, `packages/flutter_anima_render/*`, `godot/*` deletion, `turbo.json`, `packages/font-*/tsdown.config.ts`)**: `@proj-anima` Rust daemon/renderer, Flutter desktop/mobile targets, and Hutch/Electrobun packaging are incompatible with `dasilva333/airi`'s Electron + `@proj-airi` architecture; also verify font CSS paths (`./files/*.ttf`) before adopting `to: 'dist'` in `packages/font-*/tsdown.config.ts`.
+
+### 📋 7n1m4 Fork Commits
+- `fec679f00` feat(flutter): bundle builtin stage backgrounds and stabilize parity tests  _(7n1m4, 2026-11-26)_
+- `5615bcba9` fix(flutter): consume presence events and align card state with Vue  _(7n1m4, 2026-11-26)_
+- `628a996a8` feat(flutter): close parity gaps in paging, cues, card state, memory, and presence  _(7n1m4, 2026-11-26)_
+- `57eff0761` fix: close review blockers across daemon, wire, Flutter, and CI  _(7n1m4, 2026-11-26)_
+- `baeb4bb38` wip: daemon settings events, Flutter parity, and paging work  _(7n1m4, 2026-11-26)_
+- `e16131783` feat: harden daemon settings, cue parsing, deadlines, and Flutter client  _(7n1m4, 2026-11-26)_
+- `fe4a4f121` chore: ignore local eval harness scratch state and reports  _(7n1m4, 2026-11-26)_
+- `3003d0c45` chore: land full verified daemon, renderer, and client work  _(7n1m4, 2026-11-26)_
+- `a657f0408` docs: add active supervisor and native renderer gate decisions  _(7n1m4, 2026-11-25)_
+- `d5a4f734a` complete(flutter): finish daemon settings editor work  _(7n1m4, 2026-11-25)_
+- `5304b13b5` feat(flutter): add settings editors and daemon RPC hardening  _(7n1m4, 2026-11-25)_
+- `fbec2d9f2` feat(flutter): land native stage, chat parity and daemon client hardening  _(7n1m4, 2026-11-25)_
+- `fa807735b` feat(flutter): bring chat, sessions and memory UI to Vue parity  _(7n1m4, 2026-11-25)_
+- `dfa5e0588` chore(deps): drop obsolete auth deps and normalize provider kinds  _(7n1m4, 2026-11-25)_
+- `f02aac3e1` refactor(stage-ui): repoint Vue stores to daemon and remove auth UI  _(7n1m4, 2026-11-25)_
+- `b8f07b79d` refactor(stage-ui): complete local-first Vue cutover  _(7n1m4, 2026-11-25)_
+- `85b854952` feat(daemon): implement provider model discovery and wire contract tests  _(7n1m4, 2026-11-25)_
+- `b03a45554` refactor(server): remove retired remote-sync HTTP stack  _(7n1m4, 2026-11-25)_
+- `36466ed05` docs: repoint dangling canvas embed to daemon gateway doc  _(7n1m4, 2026-11-25)_
+- `882adf139` docs: record approved remote-sync cutover and correct stale citations  _(7n1m4, 2026-11-25)_
+- `e20c7a9c3` docs(skills): finish relative doc link repair  _(7n1m4, 2026-11-25)_
+- `e499727f4` fix(stage-pages): restore card tools flex wrapper  _(7n1m4, 2026-11-25)_
+- `d61fbb49b` docs(rust): correct stale anima-llm and anima-mmd comments  _(7n1m4, 2026-11-25)_
+- `01095ec50` chore(daemon): drop unused png dev-dependency  _(7n1m4, 2026-11-25)_
+- `6adfce74c` style(stage-pages): adjust card creation tools notice wrapper  _(7n1m4, 2026-11-25)_
+- `7d880817d` docs: unify and repair the documentation corpus  _(7n1m4, 2026-11-25)_
+- `85e2b860e` feat(flutter): add session delete UX, settings catalog and tests  _(7n1m4, 2026-11-25)_
+- `16d1e4a09` docs(rust): document provider capability status and harden STT temp paths  _(7n1m4, 2026-11-25)_
+- `0d68d1e81` feat(daemon): complete card CRUD and wire contract tests  _(7n1m4, 2026-11-25)_
+- `f05e1ac99` docs(skills): repair relative doc links across agent skills  _(7n1m4, 2026-11-25)_
+- `39a975a88` test(flutter): cover model stage kind routing  _(7n1m4, 2026-11-25)_
+- `ac25dba16` feat(flutter): add model stage shell and kind router  _(7n1m4, 2026-11-25)_
+- `8126a9832` i18n: translate Artistry deprecation onboarding strings  _(7n1m4, 2026-11-25)_
+- `12a9559f1` feat(flutter): complete card CRUD on the cards screen  _(7n1m4, 2026-11-25)_
+- `ef5b976a5` feat(daemon): complete card store and golden fixtures  _(7n1m4, 2026-11-25)_
+- `91b8cd883` feat(daemon): add full-fidelity card CRUD RPCs  _(7n1m4, 2026-11-25)_
+- `e208d3b72` docs: correct code-doc pointer claims  _(7n1m4, 2026-11-25)_
+- `fa8819c60` fix(settings): filter hidden and deprecated catalog entries  _(7n1m4, 2026-11-25)_
+- `4a4cc7d3b` docs: adopt in-code docs as source of truth  _(7n1m4, 2026-11-25)_
+- `c17333f0f` feat: expose daemon session deletion to Flutter  _(7n1m4, 2026-11-25)_
+- `b5035e830` feat: temporarily deprecate AI-generated Artistry  _(7n1m4, 2026-11-25)_
+- `63015cc85` feat(flutter): extract chat composer controller  _(7n1m4, 2026-11-25)_
+- `b0a8f2acd` docs(archive): mark superseded records and add qt-port note  _(7n1m4, 2026-11-25)_
+- `7268e5989` docs: make async execution the workflow default  _(7n1m4, 2026-11-25)_
+- `d9ed4e55d` chore: drop docs workspace from lockfile  _(7n1m4, 2026-11-25)_
+- `945196ceb` docs: delete VitePress config and lockfile importer  _(7n1m4, 2026-11-25)_
+- `7dd2a7151` docs: remove VitePress site machinery  _(7n1m4, 2026-11-25)_
+- `b665ad793` docs: delete Japanese documentation tree  _(7n1m4, 2026-11-25)_
+- `89ba9d55d` docs: remove Japanese docs references  _(7n1m4, 2026-11-25)_
+- `7aafecb6d` docs: add dual-memory protocol to AGENTS.md  _(7n1m4, 2026-11-25)_
+- `46b3d906c` docs: delete Chinese documentation tree and assets  _(7n1m4, 2026-11-25)_
+- `f92f84a02` docs: remove Chinese documentation  _(7n1m4, 2026-11-25)_
+- `777d82217` chore: ignore generated local noise  _(7n1m4, 2026-11-25)_
+- `79959e67e` fix: address audited port correctness and load issues  _(7n1m4, 2026-11-25)_
+- `c4dbcf1a1` feat: land Rust daemon and Flutter/Godot port integration  _(7n1m4, 2026-11-25)_
+
+### 🔬 Subsystem Breakdown
+#### Documentation & Scaffolding (`⚪ ignore`) — 525 file(s) (+7025/-20099)
+- `.agents/skills/airi-app-entry-wiring/SKILL.md` *(+12/-12)*
+- `.agents/skills/airi-artistry-comfyui-widgets/SKILL.md` *(+19/-16)*
+- `.agents/skills/airi-attention-ecology-vision/SKILL.md` *(+26/-26)*
+- `.agents/skills/airi-audio-pipeline/SKILL.md` *(+12/-12)*
+- `.agents/skills/airi-binary-safety/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-broadcast-channels/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-caption-subsystem/SKILL.md` *(+17/-18)*
+- `.agents/skills/airi-card-editor-wizard/SKILL.md` *(+8/-8)*
+- `.agents/skills/airi-card-schema/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-character-rendering/SKILL.md` *(+12/-12)*
+- `.agents/skills/airi-cloud-relay-infrastructure/SKILL.md` *(+13/-13)*
+- `.agents/skills/airi-code-testing-hygiene/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-codebase-verification/SKILL.md` *(+8/-7)*
+- `.agents/skills/airi-comfyui-provider-bridge/SKILL.md` *(+11/-6)*
+- `.agents/skills/airi-controlstrip-customizer/SKILL.md` *(+7/-22)*
+- `.agents/skills/airi-data-persistence/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-dating-sim-engine/SKILL.md` *(+5/-5)*
+- `.agents/skills/airi-desktop-chatbox/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-desktop-chatbox/references/composer.md` *(+1/-1)*
+- `.agents/skills/airi-desktop-chatbox/references/transcript-rendering.md` *(+1/-1)*
+- `.agents/skills/airi-desktop-chatbox/references/workspace-navigation.md` *(+2/-2)*
+- `.agents/skills/airi-desktop-lifecycle-power-throttling/SKILL.md` *(+13/-13)*
+- `.agents/skills/airi-discord-integration/SKILL.md` *(+16/-16)*
+- `.agents/skills/airi-docs-site-maintenance/SKILL.md` *(+9/-16)*
+- `.agents/skills/airi-gateway-websocket-protocol/SKILL.md` *(+5/-5)*
+- `.agents/skills/airi-gemini-live-api/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-generative-motion-vrma/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-i18n-localization/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-infra-library-references/references/tsdown.md` *(+1/-1)*
+- `.agents/skills/airi-interaction-pipelines/references/input-routes.md` *(+1/-1)*
+- `.agents/skills/airi-ipc-eventa/SKILL.md` *(+9/-9)*
+- `.agents/skills/airi-live2d-dsl-interpreter/SKILL.md` *(+10/-12)*
+- `.agents/skills/airi-local-inference-engines/SKILL.md` *(+17/-17)*
+- `.agents/skills/airi-mcp-integration/SKILL.md` *(+7/-7)*
+- `.agents/skills/airi-memory-consolidation-dreaming/SKILL.md` *(+7/-7)*
+- `.agents/skills/airi-memory-image-journal/SKILL.md` *(+9/-5)*
+- `.agents/skills/airi-memory-retrieval-engine/SKILL.md` *(+8/-8)*
+- `.agents/skills/airi-memory-short-term/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-memory-systems/SKILL.md` *(+10/-10)*
+- `.agents/skills/airi-memory-ui-pages/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-model-customizer/SKILL.md` *(+5/-5)*
+- `.agents/skills/airi-model-preview-caching/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-modular-outfits-system/SKILL.md` *(+7/-7)*
+- `.agents/skills/airi-onboarding-v2/SKILL.md` *(+9/-9)*
+- `.agents/skills/airi-onboarding-v3/SKILL.md` *(+3/-5)*
+- `.agents/skills/airi-prefix-cache-alignment/SKILL.md` *(+5/-5)*
+- `.agents/skills/airi-prompt-builder-engine/SKILL.md` *(+8/-8)*
+- `.agents/skills/airi-provider-core-registry/SKILL.md` *(+12/-12)*
+- `.agents/skills/airi-provider-store-instances/SKILL.md` *(+18/-18)*
+- `.agents/skills/airi-provider-ui-pages/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-release-packaging-deploy/SKILL.md` *(+74/-100)*
+- `.agents/skills/airi-roadmap-upstream-research/SKILL.md` *(+21/-21)*
+- `.agents/skills/airi-rwkv-webgpu-engine/SKILL.md` *(+5/-5)*
+- `.agents/skills/airi-scenes-backgrounds/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-stage-ui-surfaces/SKILL.md` *(+34/-34)*
+- `.agents/skills/airi-tool-registry-builtin-tools/SKILL.md` *(+3/-4)*
+- `.agents/skills/airi-ui-design-conventions/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-vrm-vhack-studio/SKILL.md` *(+4/-4)*
+- `.github/CONTRIBUTING.md` *(+2/-12)*
+- `.github/workflows/ci-godot-packaging.yml` *(+0/-129)*
+- `.github/workflows/ci-wire-conformance.yml` *(+2/-27)*
+- `.github/workflows/ci.yml` *(+41/-0)*
+- `.github/workflows/deploy-frontends.yml` *(+1/-1)*
+- `.github/workflows/release-linux-desktop.yml` *(+50/-7)*
+- `AGENTS.md` *(+37/-4)*
+- `LICENSES/Apache-2.0.txt` *(+201/-0)*
+- `LICENSES/BSD-3-Clause.txt` *(+25/-0)*
+- `LICENSES/GPL-3.0-or-later.txt` *(+202/-0)*
+- `LICENSES/ISC.txt` *(+13/-0)*
+- `LICENSES/MIT.txt` *(+21/-0)*
+- `LICENSES/MPL-2.0.txt` *(+373/-0)*
+- `LICENSES/OFL-1.1.txt` *(+38/-0)*
+- `LICENSES/Spine-Runtimes-License-Agreement-2019-05-01.txt` *(+26/-0)*
+- `LICENSES/Spine-Runtimes-License-Agreement-2025-04-05.txt` *(+26/-0)*
+- `README.md` *(+20/-15)*
+- `THIRD_PARTY_NOTICES.md` *(+259/-0)*
+- `apps/component-calling/src/plugins/plugin-component-calling-weather/assets/README.md` *(+4/-0)*
+- `apps/flutter/README.md` *(+23/-12)*
+- `apps/flutter/assets/notices/LICENSES/Apache-2.0.txt` *(+201/-0)*
+- `apps/flutter/assets/notices/LICENSES/BSD-3-Clause.txt` *(+25/-0)*
+- `apps/flutter/assets/notices/LICENSES/GPL-3.0-or-later.txt` *(+202/-0)*
+- `apps/flutter/assets/notices/LICENSES/ISC.txt` *(+13/-0)*
+- `apps/flutter/assets/notices/LICENSES/MIT.txt` *(+21/-0)*
+- `apps/flutter/assets/notices/LICENSES/MPL-2.0.txt` *(+373/-0)*
+- `apps/flutter/assets/notices/LICENSES/OFL-1.1.txt` *(+38/-0)*
+- `apps/flutter/assets/notices/LICENSES/Spine-Runtimes-License-Agreement-2019-05-01.txt` *(+26/-0)*
+- `apps/flutter/assets/notices/LICENSES/Spine-Runtimes-License-Agreement-2025-04-05.txt` *(+26/-0)*
+- `apps/flutter/assets/notices/README.md` *(+14/-0)*
+- `apps/flutter/assets/notices/THIRD_PARTY_NOTICES.md` *(+259/-0)*
+- `crates/anima-core/src/memory/README.md` *(+107/-0)*
+- `crates/anima-llm/README.md` *(+5/-72)*
+- `crates/anima-mmd/README.md` *(+9/-56)*
+- `crates/anima-speech/README.md` *(+7/-98)*
+- `crates/anima-stt/README.md` *(+9/-158)*
+- `docs/README.md` *(+39/-33)*
+- `docs/UPSTREAM_RADAR.md` *(+1/-1)*
+- `docs/Untitled.canvas` *(+3/-10)*
+- `docs/agents/issue-tracker.md` *(+24/-0)*
+- `docs/analysis-pocket-tts-viability.md` *(+10/-10)*
+- `docs/analysis-slint-logic-inventory.md` *(+21/-18)*
+- `docs/arch-indexeddb-storage.md` *(+9/-57)*
+- `docs/arch-provider-store-current-structure.md` *(+12/-76)*
+- `docs/arch-short-term-memory-summaries.md` *(+4/-2)*
+- `docs/archive/AIRI-Mind-Map-Design-Review.md` *(+2/-0)*
+- `docs/archive/bugfix-apply-btn-race.md` *(+3/-3)*
+- `docs/archive/design-actor-token-sync-postmortem.md` *(+2/-0)*
+- `docs/archive/design-expression-emoji-mapping.md` *(+2/-0)*
+- `docs/archive/design-tamagotchi-chatbox-ux-improvements.md` *(+2/-0)*
+- `docs/archive/handoff-live2d-dsl-phase2.md` *(+3/-1)*
+- `docs/archive/orbital-settings-topology-handoff.md` *(+2/-0)*
+- `docs/archive/project-hmr-resilience-kimi-review.md` *(+31/-29)*
+- `docs/archive/project-hmr-resilience-sol-review.md` *(+2/-0)*
+- `docs/archive/project-mobile-revamp.md` *(+2/-0)*
+- `docs/archive/project-positioning-store-migration.md` *(+2/-0)*
+- `docs/archive/project-provider-store-phase4-handoff.md` *(+8/-8)*
+- `docs/archive/project-provider-store-phase5-handoff.md` *(+8/-8)*
+- `docs/archive/proposal-acting-sidebar.md` *(+7/-7)*
+- `docs/archive/proposal-onboarding-overhaul.md` *(+11/-9)*
+- `docs/archive/qt-port/README.md` *(+5/-0)*
+- `docs/archive/sentence-sync-streaming-tts-architecture-review.md` *(+2/-0)*
+- `docs/autonomous-parity/index.md` *(+13/-0)*
+- `docs/autonomous-parity/parity-loop-charter.md` *(+19/-0)*
+- `docs/autonomous-parity/parity-loop-log.md` *(+48/-0)*
+- `docs/autonomous-parity/parity-surfaces.md` *(+11/-0)*
+- `docs/blueprint-semantic-search-integration.md` *(+23/-23)*
+- `docs/blueprint-tts-universal-speech-transformer.md` *(+11/-77)*
+- `docs/content/en/about/privacy.md` *(+5/-0)*
+- `docs/content/en/docs/chronicles/feature-report.md` *(+7/-424)*
+- `docs/content/en/docs/chronicles/roadmap.md` *(+22/-22)*
+- `docs/content/en/docs/contributing/docs.md` *(+1/-13)*
+- `docs/content/en/docs/contributing/index.md` *(+5/-214)*
+- `docs/content/en/docs/contributing/macos-release-guide.md` *(+58/-199)*
+- `docs/content/en/docs/contributing/windows-release-guide.md` *(+104/-85)*
+- `docs/content/en/docs/manual/ai-producer.md` *(+2/-44)*
+- `docs/content/en/docs/manual/animadex-creator.md` *(+2/-50)*
+- `docs/content/en/docs/manual/captions-and-subtitles.md` *(+2/-33)*
+- `docs/content/en/docs/manual/comfyui.md` *(+8/-4)*
+- `docs/content/en/docs/manual/config/character-card.md` *(+2/-58)*
+- `docs/content/en/docs/manual/config/discord-commands.md` *(+7/-5)*
+- `docs/content/en/docs/manual/config/gateway.md` *(+4/-50)*
+- `docs/content/en/docs/manual/config/modules.md` *(+2/-25)*
+- `docs/content/en/docs/manual/config/studio.md` *(+4/-382)*
+- `docs/content/en/docs/manual/config/system-data.md` *(+2/-61)*
+- `docs/content/en/docs/manual/custom-models.md` *(+2/-52)*
+- `docs/content/en/docs/manual/dating-sim.md` *(+2/-45)*
+- `docs/content/en/docs/manual/desktop-controls.md` *(+2/-55)*
+- `docs/content/en/docs/manual/interacting.md` *(+2/-84)*
+- `docs/content/en/docs/manual/mcp-tools.md` *(+2/-80)*
+- `docs/content/en/docs/manual/memory.md` *(+2/-111)*
+- `docs/content/en/docs/manual/motion-and-gestures.md` *(+2/-53)*
+- `docs/content/en/docs/manual/multi-actor-staging.md` *(+4/-39)*
+- `docs/content/en/docs/manual/proactivity.md` *(+2/-63)*
+- `docs/content/en/docs/manual/tamagotchi/index.md` *(+5/-169)*
+- `docs/content/en/docs/manual/vhack-avatar-modding.md` *(+2/-34)*
+- `docs/content/en/docs/manual/vision.md` *(+2/-60)*
+- `docs/content/en/docs/manual/web/index.md` *(+6/-0)*
+- `docs/content/en/docs/overview/about-ai-vtuber.md` *(+6/-2)*
+- `docs/content/en/docs/overview/about-neuro-sama.md` *(+5/-17)*
+- `docs/content/en/docs/overview/index.md` *(+1/-1)*
+- `docs/content/en/docs/overview/other-similar-projects.md` *(+5/-0)*
+- `docs/content/en/docs/overview/versions.md` *(+5/-16)*
+- `docs/content/en/docs/showcase/01-card-system.md` *(+5/-95)*
+- `docs/content/en/docs/showcase/09-artistry.md` *(+10/-4)*
+- `docs/content/en/docs/showcase/12-settings-hub.md` *(+6/-72)*
+- `docs/content/en/docs/showcase/index.md` *(+33/-32)*
+- `docs/content/ja/about/privacy.md` *(+0/-84)*
+- `docs/content/ja/about/terms.md` *(+0/-43)*
+- `docs/content/ja/blog/DevLog-2025.03.05/index.md` *(+0/-95)*
+- `docs/content/ja/blog/DevLog-2025.03.06/index.md` *(+0/-57)*
+- `docs/content/ja/blog/DevLog-2025.03.10/index.md` *(+0/-85)*
+- `docs/content/ja/blog/DevLog-2025.03.20/index.md` *(+0/-154)*
+- `docs/content/ja/blog/DevLog-2025.04.06/index.md` *(+0/-522)*
+- `docs/content/ja/blog/DevLog-2025.04.14/index.md` *(+0/-235)*
+- `docs/content/ja/blog/DevLog-2025.04.22/index.md` *(+0/-71)*
+- `docs/content/ja/blog/DevLog-2025.04.28/index.md` *(+0/-187)*
+- `docs/content/ja/blog/DevLog-2025.05.16/index.md` *(+0/-247)*
+- `docs/content/ja/blog/DevLog-2025.06.08/index.md` *(+0/-84)*
+- `docs/content/ja/blog/DevLog-2025.07.18/index.md` *(+0/-85)*
+- `docs/content/ja/blog/DevLog-2025.08.01/index.md` *(+0/-148)*
+- `docs/content/ja/blog/DevLog-2025.08.05/index.md` *(+0/-541)*
+- `docs/content/ja/blog/DevLog-2025.08.26/index.md` *(+0/-199)*
+- `docs/content/ja/blog/Devlog-2025.10.20/index.md` *(+0/-95)*
+- `docs/content/ja/blog/DreamLog-0x1/index.md` *(+0/-425)*
+- `docs/content/ja/blog/happy-halloween-2025/index.md` *(+0/-15)*
+- `docs/content/ja/blog/index.md` *(+0/-12)*
+- `docs/content/ja/blog/merry-christmas-2025/index.md` *(+0/-44)*
+- `docs/content/ja/docs/chronicles/version-v0.0.1/index.md` *(+0/-200)*
+- `docs/content/ja/docs/chronicles/version-v0.1.0/index.md` *(+0/-78)*
+- `docs/content/ja/docs/contributing/design-guidelines/index.md` *(+0/-13)*
+- `docs/content/ja/docs/contributing/design-guidelines/resources.md` *(+0/-21)*
+- `docs/content/ja/docs/contributing/design-guidelines/tools.md` *(+0/-29)*
+- `docs/content/ja/docs/contributing/docs.md` *(+0/-20)*
+- `docs/content/ja/docs/contributing/index.md` *(+0/-222)*
+- `docs/content/ja/docs/contributing/services/discord.md` *(+0/-34)*
+- `docs/content/ja/docs/contributing/services/satori.md` *(+0/-34)*
+- `docs/content/ja/docs/contributing/services/telegram.md` *(+0/-44)*
+- `docs/content/ja/docs/contributing/tamagotchi.md` *(+0/-20)*
+- `docs/content/ja/docs/contributing/webui.md` *(+0/-20)*
+- `docs/content/ja/docs/manual/config/index.md` *(+0/-41)*
+- `docs/content/ja/docs/manual/tamagotchi/index.md` *(+0/-168)*
+- `docs/content/ja/docs/manual/web/index.md` *(+0/-10)*
+- `docs/content/ja/docs/overview/about-ai-vtuber.md` *(+0/-7)*
+- `docs/content/ja/docs/overview/about-neuro-sama.md` *(+0/-24)*
+- `docs/content/ja/docs/overview/index.md` *(+0/-101)*
+- `docs/content/ja/docs/overview/other-similar-projects.md` *(+0/-5)*
+- `docs/content/ja/docs/overview/versions.md` *(+0/-60)*
+- `docs/content/ja/index.md` *(+0/-4)*
+- `docs/content/privacy.md` *(+0/-81)*
+- `docs/content/public/_redirects` *(+0/-4)*
+- `docs/content/public/assets/download-buttons/download-buttons.browser.dark.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.browser.light.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.linux.dark.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.linux.light.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.macos.dark.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.macos.light.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.mobile.dark.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.mobile.light.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.windows.dark.zh-Hans.avif` *(+0/-0)*
+- `docs/content/public/assets/download-buttons/download-buttons.windows.light.zh-Hans.avif` *(+0/-0)*
+- `docs/content/terms-of-use.md` *(+0/-40)*
+- `docs/content/zh-Hans/about/privacy.md` *(+0/-84)*
+- `docs/content/zh-Hans/about/terms.md` *(+0/-43)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-build-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-build-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logo-v2-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logo-v2.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-final.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-v1.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-v2.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-v3.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-v4.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/assets/airi-logos-v5.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/index.md` *(+0/-95)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.06/assets/live-stream-layout-update.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.06/index.md` *(+0/-57)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/assets/new-ui-v1-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/assets/new-ui-v1.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/assets/new-ui-v2.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/assets/new-ui-v3-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/assets/new-ui-v3.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/index.md` *(+0/-85)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/ashley-pitch-test.mp3` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/elevenlabs-api-key.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/elevenlabs.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/histoire-color-slider-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/histoire-color-slider.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/histoire-logo-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/histoire-logo.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/modules-i18n.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/new-ui-v4-speech-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/new-ui-v4-speech.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/settings-i18n.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/steins-gate-gelnana-from-elpsycongrooblog.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/assets/steins-gate-mayori.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/index.md` *(+0/-154)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/awesome-ai-vtuber-logo-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/character-card-detail.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/character-card.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/memory-decay.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/memory-retrieval.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/more-theme-colors.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/assets/relu-sticker-wow.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/index.md` *(+0/-522)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-controler.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-decay.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-driver.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-emotional-model.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-emotional-score.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-emotional-simulator.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/memory-retrieval.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/review-1.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/assets/review-2.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/index.md` *(+0/-235)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.22/assets/develop-with-cursor.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.22/index.md` *(+0/-71)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.28/assets/airi-mcp-arch.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.28/index.md` *(+0/-187)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-menu-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-menu-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-settings-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-settings-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-showcase-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/character-card-showcase-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-1.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-2.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-3.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/velin-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/velin-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/velin-playground-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/velin-playground-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/assets/webai-examples-demo.MP4` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/index.md` *(+0/-247)*
+- `docs/content/zh-Hans/blog/DevLog-2025.06.08/assets/250608-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.06.08/assets/250608-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.06.08/assets/screen.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.06.08/index.md` *(+0/-108)*
+- `docs/content/zh-Hans/blog/DevLog-2025.07.18/assets/structure-after.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.07.18/assets/structure-before.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.07.18/index.md` *(+0/-85)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.01/index.md` *(+0/-148)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-demo-onboarding-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-demo-onboarding-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-demo-vrm-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-demo-vrm-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-docs-blogs-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-docs-blogs-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-packages-i18n-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-packages-i18n-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-ui-level-meter-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-ui-level-meter-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-ui-time-series-chart-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-ui-time-series-chart-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/airi-vrm.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/cover-dark.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/cover-light.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/assets/relu-sticker-thinks.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/index.md` *(+0/-552)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.26/assets/factorio-ultralytics-hub-preview.jpg` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.26/components/nms-iou.vue` *(+0/-203)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.26/index.md` *(+0/-199)*
+- `docs/content/zh-Hans/blog/DevLog-2026.01.01/assets/cover-dark.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2026.01.01/assets/cover-light.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2026.01.01/assets/helldiver-laughing.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2026.01.01/index.md` *(+0/-120)*
+- `docs/content/zh-Hans/blog/DevLog-2026.02.16/assets/add-button-to-menu.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2026.02.16/assets/some-collected-data.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/DevLog-2026.02.16/index.md` *(+0/-86)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/control-island.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/electron.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/moeru.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/project-airi.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/rust-tts.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/three-mmd.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/assets/velin.png` *(+0/-0)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/index.md` *(+0/-95)*
+- `docs/content/zh-Hans/blog/DreamLog-0x1/index.md` *(+0/-426)*
+- `docs/content/zh-Hans/blog/happy-halloween-2025/assets/halloween-airi.avif` *(+0/-0)*
+- `docs/content/zh-Hans/blog/happy-halloween-2025/index.md` *(+0/-15)*
+- `docs/content/zh-Hans/blog/index.md` *(+0/-12)*
+- `docs/content/zh-Hans/blog/merry-christmas-2025/index.md` *(+0/-44)*
+- `docs/content/zh-Hans/docs/chronicles/version-v0.0.1/index.md` *(+0/-508)*
+- `docs/content/zh-Hans/docs/chronicles/version-v0.1.0/index.md` *(+0/-76)*
+- `docs/content/zh-Hans/docs/contributing/design-guidelines/index.md` *(+0/-13)*
+- `docs/content/zh-Hans/docs/contributing/design-guidelines/resources.md` *(+0/-21)*
+- `docs/content/zh-Hans/docs/contributing/design-guidelines/tools.md` *(+0/-29)*
+- `docs/content/zh-Hans/docs/contributing/docs.md` *(+0/-20)*
+- `docs/content/zh-Hans/docs/contributing/index.md` *(+0/-221)*
+- `docs/content/zh-Hans/docs/contributing/services/discord.md` *(+0/-34)*
+- `docs/content/zh-Hans/docs/contributing/services/satori.md` *(+0/-34)*
+- `docs/content/zh-Hans/docs/contributing/services/telegram.md` *(+0/-44)*
+- `docs/content/zh-Hans/docs/contributing/tamagotchi.md` *(+0/-20)*
+- `docs/content/zh-Hans/docs/contributing/webui.md` *(+0/-20)*
+- `docs/content/zh-Hans/docs/manual/config/index.md` *(+0/-40)*
+- `docs/content/zh-Hans/docs/manual/tamagotchi/index.md` *(+0/-173)*
+- `docs/content/zh-Hans/docs/manual/web/index.md` *(+0/-4)*
+- `docs/content/zh-Hans/docs/overview/about-ai-vtuber.md` *(+0/-7)*
+- `docs/content/zh-Hans/docs/overview/about-neuro-sama.md` *(+0/-24)*
+- `docs/content/zh-Hans/docs/overview/index.md` *(+0/-101)*
+- `docs/content/zh-Hans/docs/overview/other-similar-projects.md` *(+0/-4)*
+- `docs/content/zh-Hans/docs/overview/versions.md` *(+0/-60)*
+- `docs/content/zh-Hans/index.md` *(+0/-5)*
+- `docs/content/zh-Hans/references/research/lipsync.md` *(+0/-28)*
+- `docs/content/zh-Hans/references/research/mocap.md` *(+0/-1)*
+- `docs/content/zh-Hans/references/research/text-to-motion.md` *(+0/-24)*
+- `docs/content/zh-Hans/references/research/tts.md` *(+0/-3)*
+- `docs/contributing/mobile-release-guide.md` *(+9/-1)*
+- `docs/daemon-client-connection.md` *(+0/-108)*
+- `docs/data-catalog.md` *(+184/-37)*
+- `docs/decision-audit-archive-retention.md` *(+1/-1)*
+- `docs/decision-bridge-scope.md` *(+4/-4)*
+- `docs/decision-byos-identity.md` *(+7/-7)*
+- `docs/decision-card-ownership.md` *(+57/-0)*
+- `docs/decision-client-bindings.md` *(+38/-36)*
+- `docs/decision-client-local-tts-pcm.md` *(+17/-19)*
+- `docs/decision-cross-client-dynamic-widgets.md` *(+28/-0)*
+- `docs/decision-flutter-godot-mobile-coexistence.md` *(+19/-12)*
+- `docs/decision-indexeddb-memory-disposition.md` *(+45/-0)*
+- `docs/decision-ios-on-device-inference.md` *(+3/-3)*
+- `docs/decision-mobile-distribution-and-code-signing.md` *(+1/-1)*
+- `docs/decision-remote-client-trust.md` *(+62/-36)*
+- `docs/decision-server-endpoints.md` *(+9/-9)*
+- `docs/delivery/AIRI-customer-deployment-guide.zh-CN.md` *(+0/-723)*
+- `docs/design-airi-audio-server.md` *(+7/-7)*
+- `docs/design-airi-card.md` *(+51/-511)*
+- `docs/design-attention-ecology-screen-watching.md` *(+1/-1)*
+- `docs/design-capability-packs.md` *(+5/-5)*
+- `docs/design-captions-widget-system.md` *(+10/-90)*
+- `docs/design-character-card-import-export.md` *(+1/-1)*
+- `docs/design-chatbox-embedded-avatar-viewport.md` *(+2/-2)*
+- `docs/design-coordinated-startup-splash.md` *(+1/-1)*
+- `docs/design-daemon-ca-distribution.md` *(+1/-1)*
+- `docs/design-daemon-client.md` *(+4/-4)*
+- `docs/design-daemon-core-rpc.md` *(+1/-1)*
+- `docs/design-daemon-event-lanes.md` *(+0/-47)*
+- `docs/design-daemon-gateway.md` *(+1/-1)*
+- `docs/design-daemon-process-lifecycle.md` *(+3/-1)*
+- `docs/design-daemon-provider-rpc.md` *(+4/-4)*
+- `docs/design-desktop-update-checker.md` *(+3/-3)*
+- `docs/design-director-producer-roles.md` *(+3/-3)*
+- `docs/design-flutter-a11y-i18n-parity.md` *(+1/-1)*
+- `docs/design-flutter-godot-pivot.md` *(+142/-182)*
+- `docs/design-free-ai-catalog-and-resilient-fallback.md` *(+5/-4)*
+- `docs/design-global-fallbacks-and-default-faculties.md` *(+5/-5)*
+- `docs/design-godot-emotion-expression-mapping.md` *(+8/-8)*
+- `docs/design-head-tethered-captions.md` *(+13/-728)*
+- `docs/design-image-journal-storage.md` *(+24/-46)*
+- `docs/design-journal-actor-token-sync.md` *(+10/-129)*
+- `docs/design-live2d-caption.md` *(+2/-0)*
+- `docs/design-live2d-change-cos-challenge.md` *(+11/-61)*
+- `docs/design-live2d-dsl-interpreter-spec.md` *(+12/-302)*
+- `docs/design-live2d-dsl-test-cases.md` *(+9/-49)*
+- `docs/design-live2d-gimmick-deck-introspection.md` *(+7/-7)*
+- `docs/design-live2d-legal-gate.md` *(+86/-0)*
+- `docs/design-live2d-multimoc-changecos.md` *(+11/-107)*
+- `docs/design-local-whisper-stt.md` *(+5/-5)*
+- `docs/design-modular-outfits-system.md` *(+26/-52)*
+- `docs/design-nan0-integration-feedback.md` *(+2/-81)*
+- `docs/design-needle-subconscious-runtime.md` *(+1/-1)*
+- `docs/design-onboarding-v3-emotions.md` *(+1/-1)*
+- `docs/design-plugin-architecture.md` *(+7/-7)*
+- `docs/design-prompt-crafting-catalog.md` *(+5/-5)*
+- `docs/design-rwkv-persona-foundry-and-state-cartridges.md` *(+14/-14)*
+- `docs/design-spine-model.md` *(+31/-262)*
+- `docs/design-stage-radial-menu.md` *(+2/-2)*
+- `docs/design-text-journal-storage.md` *(+8/-267)*
+- `docs/design-text-to-motion.md` *(+3/-3)*
+- `docs/design-timeline-nested.md` *(+12/-10)*
+- `docs/design-token-usage-metrics.md` *(+11/-132)*
+- `docs/design-vision-system-support.md` *(+7/-7)*
+- `docs/design-vrm-animation-ecosystem.md` *(+5/-5)*
+- `docs/design-web-stage-pages-deployment.md` *(+3/-8)*
+- `docs/env.d.ts` *(+0/-10)*
+- `docs/feat-discord-revamp.md` *(+2/-0)*
+- `docs/feature-parity-checklist.md` *(+81/-72)*
+- `docs/guide-client-local-tts-runtime.md` *(+13/-13)*
+- `docs/guide-flutter-genui-widgets.md` *(+63/-0)*
+- `docs/mapping-ts-emotion-to-godot.md` *(+8/-8)*
+- `docs/memory_lab/ChatGPT Ultimate Hybrid Design Doc.md` *(+1/-141)*
+- `docs/memory_lab/LoCoMo-Pass3-Full-Jev-Architecture.md` *(+3/-3)*
+- `docs/memory_lab/LoCoMo-Pass4-Dual-Process-Peer-Review.md` *(+9/-9)*
+- `docs/memory_lab/LoCoMo-Pass6-Peer-Review.md` *(+20/-20)*
+- `docs/memory_lab/archive-index.md` *(+4/-169)*
+- `docs/memory_lab/great_merger_cheat_sheet.md` *(+9/-41)*
+- `docs/memory_lab/in_progress.md` *(+4/-2)*
+- `docs/memory_lab/locomo-system1-coprocessor-spec.md` *(+1/-1)*
+- `docs/mode-selection-matrix.md` *(+0/-45)*
+- `docs/nan0/design-nan0-cognition-runtime.md` *(+2/-2)*
+- `docs/nan0/nan0-integration-feedback.md` *(+9/-7)*
+- `docs/nan0/peer-review-brief-hybrid-pragmatics.md` *(+1/-1)*
+- `docs/netlify.toml` *(+0/-25)*
+- `docs/plan-byos-chat-sync.md` *(+5/-5)*
+- `docs/plan-flutter-native-model-rendering.md` *(+75/-0)*
+- `docs/plan-ts-remote-sync-retirement.md` *(+26/-40)*
+- `docs/port-manifest/i18n-keys.md` *(+3/-3)*
+- `docs/project-animadex-wizard-pending-items.md` *(+2/-2)*
+- `docs/project-artistry-porting-report.md` *(+9/-0)*
+- `docs/project-audit-cloudsync.md` *(+3/-3)*
+- `docs/project-generic-cloudflare-framework-plan.md` *(+2/-2)*
+- `docs/project-how-to-maintain-manual.md` *(+5/-5)*
+- `docs/project-major-features-added.md` *(+8/-8)*
+- `docs/project-proactivity-enrichment-roadmap.md` *(+7/-7)*
+- `docs/project-rwkv-cleanroom-harness-plan.md` *(+5/-5)*
+- `docs/project-selective-upstream-sync-protocol.md` *(+6/-2)*
+- `docs/project-selective-upstream-sync-shortlist.md` *(+21/-19)*
+- `docs/project-specialized-skills.md` *(+70/-17)*
+- `docs/project-spine-interactions.md` *(+5/-5)*
+- `docs/project-standalone-live2d-engine-plan.md` *(+14/-6)*
+- `docs/project-testing-parity.md` *(+18/-1)*
+- `docs/proposal-built-in-llm-webgpu.md` *(+12/-12)*
+- `docs/proposal-chatbox-slash-commands.md` *(+4/-4)*
+- `docs/proposal-director-cache-alignment-analysis.md` *(+2/-2)*
+- `docs/proposal-dynamic-memory-rag-injection.md` *(+6/-6)*
+- `docs/proposal-echo-chips-rwkv-synthesis.md` *(+3/-3)*
+- `docs/proposal-emotion-motion-library.md` *(+1/-1)*
+- `docs/proposal-higgs-audio-v3-tts-integration.md` *(+2/-2)*
+- `docs/proposal-jev-integration.md` *(+11/-11)*
+- `docs/proposal-novel-stage-concepts.md` *(+8/-8)*
+- `docs/proposal-peer-ingestion.md` *(+2/-2)*
+- `docs/proposal-pollinations-free-artistry-provider.md` *(+2/-0)*
+- `docs/proposal-prefix-cache-alignment.md` *(+7/-7)*
+- `docs/proposal-proactivity-vision.md` *(+1/-1)*
+- `docs/proposal-text-to-vrma-system.md` *(+2/-2)*
+- `docs/proposal-toggle4-rework-and-rwkv-harness.md` *(+9/-9)*
+- `docs/proposal-unified-rust-native-app.md` *(+23/-16)*
+- `docs/proposal-vision-witness.md` *(+3/-3)*
+- `docs/proposal-visual-state-outfit-hook-evolution.md` *(+3/-3)*
+- `docs/proposal-vlm-forward-to-llm.md` *(+1/-1)*
+- `docs/proposal-wd14tagged-models.md` *(+4/-4)*
+- `docs/provider-catalog.md` *(+11/-11)*
+- `docs/rehearsal-systemd-lan-wss.md` *(+1/-1)*
+- `docs/research-emotion-mapping-reference.md` *(+5/-2)*
+- `docs/research-forks-ecosystem.md` *(+1/-1)*
+- `docs/research-godot-renderer-spike.md` *(+30/-30)*
+- `docs/research-vrm-cloth-interaction.md` *(+2/-2)*
+- `docs/rosetta-stone.md` *(+28/-17)*
+- `docs/scripts/update-contributors.ts` *(+0/-34)*
+- `docs/settings-yaml.md` *(+1/-1)*
+- `docs/shared-sidebar.ts` *(+1/-6)*
+- `docs/showcase-image-pool.md` *(+1/-1)*
+- `docs/superpowers/README.md` *(+1/-1)*
+- `docs/superpowers/plans/2026-07-04-commercial-backend-phase-1-provider-data-boundary.md` *(+0/-0)*
+- `docs/superpowers/plans/2026-07-10-character-first-web-performance.md` *(+9/-9)*
+- `docs/superpowers/plans/2026-07-11-admin-upstream-model-discovery.md` *(+3/-3)*
+- `docs/superpowers/plans/2026-07-11-header-avatar-flux-menu-localization.md` *(+17/-17)*
+- `docs/superpowers/plans/2026-07-13-web-interface-localization.md` *(+76/-76)*
+- `docs/superpowers/specs/2026-07-04-commercial-backend-phase-1-provider-data-boundary-design.md` *(+3/-3)*
+- `docs/superpowers/specs/2026-07-13-web-interface-localization-design.md` *(+17/-17)*
+- `docs/tsconfig.json` *(+0/-44)*
+- `docs/uno.config.ts` *(+0/-283)*
+- `docs/vite-env.d.ts` *(+0/-6)*
+- `godot/README.md` *(+0/-177)*
+- `packages/flutter_anima_render/LICENSE` *(+202/-0)*
+- `packages/flutter_anima_render/README.md` *(+96/-0)*
+- `packages/live2d-runtime/src/dsl/README.md` *(+161/-0)*
+- `packages/nan0-runtime/src/heartbeat/README.md` *(+62/-0)*
+- `packages/stage-ui/src/components/scenarios/layout/DESKTOP-CONTROLS.md` *(+56/-0)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/README.md` *(+51/-0)*
+- `packages/stage-ui/src/composables/AI-PRODUCER.md` *(+53/-0)*
+- `packages/stage-ui/src/database/README.md` *(+87/-0)*
+- `packages/stage-ui/src/database/repos/README-text-journal.md` *(+111/-0)*
+- `packages/stage-ui/src/stores/DATING-SIM.md` *(+46/-0)*
+- `packages/stage-ui/src/stores/modules/README-speech-transformer.md` *(+92/-0)*
+- `packages/stage-ui/src/stores/modules/STUDIO-CONCEPTS.md` *(+94/-0)*
+- `packages/stage-ui/src/stores/modules/vision/README.md` *(+61/-0)*
+- `packaging/README.md` *(+29/-1)*
+
+#### Telemetry & Analytics (`⚪ ignore / rejected in fork`) — 1 file(s) (+9/-9)
+- `.agents/skills/airi-proactivity-sensory-telemetry/SKILL.md` *(+9/-9)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 456 file(s) (+52653/-12252)
+- `.gitignore` *(+10/-0)*
+- `.omp/hooks/pre/write-shrink-guard.js` *(+89/-0)*
+- `.vscode/launch.json` *(+5/-5)*
+- `Cargo.lock` *(+537/-6)*
+- `apps/flutter/.gitignore` *(+1/-0)*
+- `apps/flutter/.metadata` *(+12/-3)*
+- `apps/flutter/analysis_options.yaml` *(+3/-0)*
+- `apps/flutter/assets/backgrounds/cozy-tea-corner-in-pastel-hues.jpg` *(+0/-0)*
+- `apps/flutter/assets/backgrounds/cute-streaming-room-with-pastel-decor.jpg` *(+0/-0)*
+- `apps/flutter/lib/app.dart` *(+81/-4)*
+- `apps/flutter/lib/connection/connection_error.dart` *(+44/-0)*
+- `apps/flutter/lib/connection/connection_settings.dart` *(+7/-0)*
+- `apps/flutter/lib/connection/connection_settings_screen.dart` *(+7/-2)*
+- `apps/flutter/lib/daemon_client/daemon_client.dart` *(+957/-93)*
+- `apps/flutter/lib/daemon_client/direct_websocket_transport.dart` *(+109/-9)*
+- `apps/flutter/lib/daemon_client/protocol.dart` *(+82/-1)*
+- `apps/flutter/lib/daemon_client/rpc.dart` *(+3/-0)*
+- `apps/flutter/lib/daemon_client/transport.dart` *(+5/-0)*
+- `apps/flutter/lib/features/about/about_screen.dart` *(+93/-8)*
+- `apps/flutter/lib/features/about/third_party_notices.dart` *(+89/-0)*
+- `apps/flutter/lib/features/cards/cards_screen.dart` *(+518/-24)*
+- `apps/flutter/lib/features/chat/chat_composer_controller.dart` *(+252/-0)*
+- `apps/flutter/lib/features/chat/chat_screen.dart` *(+648/-178)*
+- `apps/flutter/lib/features/chat/genui_catalog.dart` *(+9/-0)*
+- `apps/flutter/lib/features/chat/genui_surface_controller.dart` *(+175/-0)*
+- `apps/flutter/lib/features/data/daemon_vault_ports.dart` *(+58/-0)*
+- `apps/flutter/lib/features/data/data_screen.dart` *(+501/-0)*
+- `apps/flutter/lib/features/home/home_screen.dart` *(+3/-3)*
+- `apps/flutter/lib/features/memory/memory_screen.dart` *(+230/-6)*
+- `apps/flutter/lib/features/modules/modules_screen.dart` *(+491/-0)*
+- `apps/flutter/lib/features/providers/providers_screen.dart` *(+296/-75)*
+- `apps/flutter/lib/features/sessions/sessions_screen.dart` *(+190/-13)*
+- `apps/flutter/lib/features/settings/settings_catalog.dart` *(+422/-0)*
+- `apps/flutter/lib/features/settings/settings_screen.dart` *(+559/-102)*
+- `apps/flutter/lib/features/stage/method_channel_backend.dart` *(+98/-0)*
+- `apps/flutter/lib/features/stage/model_asset_resolver.dart` *(+202/-0)*
+- `apps/flutter/lib/features/stage/model_backend.dart` *(+189/-0)*
+- `apps/flutter/lib/features/stage/model_expression.dart` *(+97/-0)*
+- `apps/flutter/lib/features/stage/model_failure.dart` *(+12/-0)*
+- `apps/flutter/lib/features/stage/model_runtime.dart` *(+135/-0)*
+- `apps/flutter/lib/features/stage/model_stage_runtime.dart` *(+191/-0)*
+- `apps/flutter/lib/features/stage/model_stage_state.dart` *(+66/-0)*
+- `apps/flutter/lib/features/stage/native_model_surface.dart` *(+244/-0)*
+- `apps/flutter/lib/features/stage/presence_event_state.dart` *(+173/-0)*
+- `apps/flutter/lib/features/stage/presence_status_chip.dart` *(+120/-0)*
+- `apps/flutter/lib/features/stage/stage_background.dart` *(+118/-0)*
+- `apps/flutter/lib/features/stage/stage_caption_overlay.dart` *(+115/-0)*
+- `apps/flutter/lib/features/stage/stage_control_strip.dart` *(+94/-0)*
+- `apps/flutter/lib/features/stage/stage_control_strip_state.dart` *(+126/-0)*
+- `apps/flutter/lib/features/stage/stage_overlay_state.dart` *(+464/-0)*
+- `apps/flutter/lib/features/stage/stage_overlays.dart` *(+148/-0)*
+- `apps/flutter/lib/features/stage/stage_scene_manager.dart` *(+380/-0)*
+- `apps/flutter/lib/features/stage/stage_scenes_screen.dart` *(+236/-0)*
+- `apps/flutter/lib/features/stage/stage_screen.dart` *(+238/-0)*
+- `apps/flutter/lib/l10n/app_en.arb` *(+1/-0)*
+- `apps/flutter/lib/l10n/app_localizations.dart` *(+17/-10)*
+- `apps/flutter/lib/l10n/app_localizations_en.dart` *(+4/-0)*
+- `apps/flutter/lib/main.dart` *(+60/-1)*
+- `apps/flutter/lib/navigation/navigation_shell.dart` *(+490/-4)*
+- `apps/flutter/lib/speech/lip_sync_generator.dart` *(+2/-4)*
+- `apps/flutter/lib/theme/app_theme.dart` *(+99/-13)*
+- `apps/flutter/lib/ui/lip_sync_controller.dart` *(+71/-0)*
+- `apps/flutter/lib/ui/lipsync_renderer.dart` *(+122/-0)*
+- `apps/flutter/lib/ui/model_stage.dart` *(+552/-0)*
+- `apps/flutter/linux/.gitignore` *(+1/-0)*
+- `apps/flutter/linux/CMakeLists.txt` *(+128/-0)*
+- `apps/flutter/linux/flutter/CMakeLists.txt` *(+88/-0)*
+- `apps/flutter/linux/flutter/generated_plugin_registrant.cc` *(+23/-0)*
+- `apps/flutter/linux/flutter/generated_plugin_registrant.h` *(+15/-0)*
+- `apps/flutter/linux/flutter/generated_plugins.cmake` *(+27/-0)*
+- `apps/flutter/linux/runner/CMakeLists.txt` *(+26/-0)*
+- `apps/flutter/linux/runner/main.cc` *(+6/-0)*
+- `apps/flutter/linux/runner/my_application.cc` *(+129/-0)*
+- `apps/flutter/linux/runner/my_application.h` *(+21/-0)*
+- `apps/flutter/macos/.gitignore` *(+7/-0)*
+- `apps/flutter/macos/Flutter/Flutter-Debug.xcconfig` *(+1/-0)*
+- `apps/flutter/macos/Flutter/Flutter-Release.xcconfig` *(+1/-0)*
+- `apps/flutter/macos/Flutter/GeneratedPluginRegistrant.swift` *(+18/-0)*
+- `apps/flutter/macos/Runner.xcodeproj/project.pbxproj` *(+729/-0)*
+- `apps/flutter/macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` *(+8/-0)*
+- `apps/flutter/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme` *(+117/-0)*
+- `apps/flutter/macos/Runner.xcworkspace/contents.xcworkspacedata` *(+7/-0)*
+- `apps/flutter/macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` *(+8/-0)*
+- `apps/flutter/macos/Runner/AppDelegate.swift` *(+13/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json` *(+68/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png` *(+0/-0)*
+- `apps/flutter/macos/Runner/Base.lproj/MainMenu.xib` *(+343/-0)*
+- `apps/flutter/macos/Runner/Configs/AppInfo.xcconfig` *(+14/-0)*
+- `apps/flutter/macos/Runner/Configs/Debug.xcconfig` *(+2/-0)*
+- `apps/flutter/macos/Runner/Configs/Release.xcconfig` *(+2/-0)*
+- `apps/flutter/macos/Runner/Configs/Warnings.xcconfig` *(+13/-0)*
+- `apps/flutter/macos/Runner/DebugProfile.entitlements` *(+12/-0)*
+- `apps/flutter/macos/Runner/Info.plist` *(+32/-0)*
+- `apps/flutter/macos/Runner/MainFlutterWindow.swift` *(+15/-0)*
+- `apps/flutter/macos/Runner/Release.entitlements` *(+8/-0)*
+- `apps/flutter/macos/RunnerTests/RunnerTests.swift` *(+13/-0)*
+- `apps/flutter/pubspec.lock` *(+630/-2)*
+- `apps/flutter/pubspec.yaml` *(+14/-1)*
+- `apps/flutter/test/app_theme_test.dart` *(+171/-0)*
+- `apps/flutter/test/cards_crud_test.dart` *(+687/-0)*
+- `apps/flutter/test/cards_file_import_test.dart` *(+324/-0)*
+- `apps/flutter/test/cards_metadata_test.dart` *(+97/-114)*
+- `apps/flutter/test/chat_composer_context_test.dart` *(+126/-0)*
+- `apps/flutter/test/chat_genui_test.dart` *(+264/-0)*
+- `apps/flutter/test/chat_metadata_toggles_test.dart` *(+312/-0)*
+- `apps/flutter/test/chat_reconnect_stream_test.dart` *(+103/-0)*
+- `apps/flutter/test/chat_screen_smoke_test.dart` *(+106/-6)*
+- `apps/flutter/test/chat_session_ux_test.dart` *(+240/-0)*
+- `apps/flutter/test/chat_transport_error_test.dart` *(+152/-0)*
+- `apps/flutter/test/connection_error_test.dart` *(+133/-0)*
+- `apps/flutter/test/connection_status_test.dart` *(+91/-0)*
+- `apps/flutter/test/daemon_client_test.dart` *(+1062/-173)*
+- `apps/flutter/test/daemon_tls_test.dart` *(+206/-0)*
+- `apps/flutter/test/data_screen_test.dart` *(+591/-0)*
+- `apps/flutter/test/golden_fixtures_test.dart` *(+53/-24)*
+- `apps/flutter/test/lipsync_renderer_test.dart` *(+155/-0)*
+- `apps/flutter/test/memory_ui_test.dart` *(+294/-0)*
+- `apps/flutter/test/model_runtime_test.dart` *(+116/-0)*
+- `apps/flutter/test/model_stage_error_test.dart` *(+116/-0)*
+- `apps/flutter/test/model_stage_init_test.dart` *(+27/-0)*
+- `apps/flutter/test/model_stage_lipsync_sink_test.dart` *(+39/-0)*
+- `apps/flutter/test/model_stage_router_test.dart` *(+394/-0)*
+- `apps/flutter/test/modules_screen_test.dart` *(+306/-0)*
+- `apps/flutter/test/presence_event_state_test.dart` *(+242/-0)*
+- `apps/flutter/test/presence_ui_consumer_test.dart` *(+223/-0)*
+- `apps/flutter/test/provider_selection_test.dart` *(+165/-0)*
+- `apps/flutter/test/providers_models_ui_test.dart` *(+155/-0)*
+- `apps/flutter/test/providers_screen_test.dart` *(+208/-56)*
+- `apps/flutter/test/rms_vrm_stage_test.dart` *(+267/-0)*
+- `apps/flutter/test/sessions_delete_test.dart` *(+129/-0)*
+- `apps/flutter/test/sessions_import_test.dart` *(+8/-2)*
+- `apps/flutter/test/sessions_ui_test.dart` *(+202/-0)*
+- `apps/flutter/test/settings_catalog_test.dart` *(+131/-0)*
+- `apps/flutter/test/settings_destinations_test.dart` *(+98/-0)*
+- `apps/flutter/test/settings_screen_test.dart` *(+226/-10)*
+- `apps/flutter/test/speech_tts_runtime_test.dart` *(+74/-0)*
+- `apps/flutter/test/stage_asset_resolver_test.dart` *(+134/-0)*
+- `apps/flutter/test/stage_background_test.dart` *(+188/-0)*
+- `apps/flutter/test/stage_cache_provider_test.dart` *(+102/-0)*
+- `apps/flutter/test/stage_caption_overlay_test.dart` *(+280/-0)*
+- `apps/flutter/test/stage_card_selection_test.dart` *(+922/-0)*
+- `apps/flutter/test/stage_control_strip_test.dart` *(+159/-0)*
+- `apps/flutter/test/stage_cue_rendering_test.dart` *(+254/-0)*
+- `apps/flutter/test/stage_expression_test.dart` *(+84/-0)*
+- `apps/flutter/test/stage_native_surface_test.dart` *(+285/-0)*
+- `apps/flutter/test/stage_parity_test.dart` *(+631/-0)*
+- `apps/flutter/test/stage_runtime_test.dart` *(+229/-0)*
+- `apps/flutter/test/stage_scene_management_test.dart` *(+321/-0)*
+- `apps/flutter/test/stage_smoothing_conformance_test.dart` *(+61/-0)*
+- `apps/flutter/test/support/fakes.dart` *(+29/-6)*
+- `apps/flutter/test/third_party_notices_test.dart` *(+43/-0)*
+- `apps/flutter/test/vrm_desktop_integration_test.dart` *(+224/-0)*
+- `apps/flutter/test/vrm_platform_backend_test.dart` *(+217/-0)*
+- `apps/flutter/windows/.gitignore` *(+17/-0)*
+- `apps/flutter/windows/CMakeLists.txt` *(+108/-0)*
+- `apps/flutter/windows/flutter/CMakeLists.txt` *(+109/-0)*
+- `apps/flutter/windows/flutter/generated_plugin_registrant.cc` *(+20/-0)*
+- `apps/flutter/windows/flutter/generated_plugin_registrant.h` *(+15/-0)*
+- `apps/flutter/windows/flutter/generated_plugins.cmake` *(+27/-0)*
+- `apps/flutter/windows/runner/CMakeLists.txt` *(+40/-0)*
+- `apps/flutter/windows/runner/Runner.rc` *(+121/-0)*
+- `apps/flutter/windows/runner/flutter_window.cpp` *(+71/-0)*
+- `apps/flutter/windows/runner/flutter_window.h` *(+33/-0)*
+- `apps/flutter/windows/runner/main.cpp` *(+43/-0)*
+- `apps/flutter/windows/runner/resource.h` *(+16/-0)*
+- `apps/flutter/windows/runner/resources/app_icon.ico` *(+0/-0)*
+- `apps/flutter/windows/runner/runner.exe.manifest` *(+14/-0)*
+- `apps/flutter/windows/runner/utils.cpp` *(+69/-0)*
+- `apps/flutter/windows/runner/utils.h` *(+19/-0)*
+- `apps/flutter/windows/runner/win32_window.cpp` *(+288/-0)*
+- `apps/flutter/windows/runner/win32_window.h` *(+102/-0)*
+- `apps/server/.env.example` *(+0/-8)*
+- `apps/server/src/api/__test__/chats.schema.test.ts` *(+0/-33)*
+- `apps/server/src/api/characters.schema.ts` *(+0/-113)*
+- `apps/server/src/api/chats.schema.ts` *(+0/-50)*
+- `apps/server/src/api/providers.schema.ts` *(+0/-26)*
+- `apps/server/src/app.ts` *(+8/-119)*
+- `apps/server/src/libs/__test__/auth.test.ts` *(+0/-19)*
+- `apps/server/src/libs/__test__/env.test.ts` *(+5/-17)*
+- `apps/server/src/libs/auth.ts` *(+0/-81)*
+- `apps/server/src/libs/env.ts` *(+1/-12)*
+- `apps/server/src/libs/mock-db.ts` *(+2/-2)*
+- `apps/server/src/middlewares/__test__/require-origin.test.ts` *(+0/-55)*
+- `apps/server/src/middlewares/auth.ts` *(+0/-40)*
+- `apps/server/src/middlewares/otel.ts` *(+2/-4)*
+- `apps/server/src/middlewares/require-origin.ts` *(+0/-28)*
+- `apps/server/src/routes/__test__/characters.test.ts` *(+0/-245)*
+- `apps/server/src/routes/__test__/json-body.test.ts` *(+0/-48)*
+- `apps/server/src/routes/__test__/providers.test.ts` *(+0/-192)*
+- `apps/server/src/routes/characters.ts` *(+0/-95)*
+- `apps/server/src/routes/chats.ts` *(+0/-27)*
+- `apps/server/src/routes/gdrive.ts` *(+0/-50)*
+- `apps/server/src/routes/providers.ts` *(+0/-81)*
+- `apps/server/src/schemas/chats.ts` *(+0/-96)*
+- `apps/server/src/schemas/index.ts` *(+0/-2)*
+- `apps/server/src/schemas/providers.ts` *(+0/-56)*
+- `apps/server/src/scripts/auth.ts` *(+0/-8)*
+- `apps/server/src/services/__test__/characters.test.ts` *(+0/-104)*
+- `apps/server/src/services/__test__/chats.test.ts` *(+0/-33)*
+- `apps/server/src/services/__test__/providers.test.ts` *(+0/-97)*
+- `apps/server/src/services/characters.ts` *(+0/-250)*
+- `apps/server/src/services/chats.ts` *(+0/-177)*
+- `apps/server/src/services/gdrive.ts` *(+0/-191)*
+- `apps/server/src/services/providers.ts` *(+0/-141)*
+- `apps/server/src/types/hono.ts` *(+0/-8)*
+- `apps/server/src/utils/origin.ts` *(+0/-26)*
+- `crates/anima-channel/conformance-tests/ConformanceTests.csproj` *(+0/-34)*
+- `crates/anima-channel/conformance-tests/GoldenFixtureConformanceTests.cs` *(+0/-194)*
+- `crates/anima-channel/examples/export-golden-fixtures.rs` *(+117/-9)*
+- `crates/anima-channel/fixtures/golden/cards.create.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/cards.create.request.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/cards.delete.reply.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/cards.delete.request.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/cards.get.reply.json` *(+8/-0)*
+- `crates/anima-channel/fixtures/golden/cards.import.reply.json` *(+5/-0)*
+- `crates/anima-channel/fixtures/golden/cards.import.request.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/cards.list.reply.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/cards.update.reply.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/cards.update.request.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/chat.cancel.request.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/event.settings_changed.captions.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/event.token_delta.final.json` *(+1/-0)*
+- `crates/anima-channel/fixtures/golden/event_subscribe.reply.json` *(+2/-1)*
+- `crates/anima-channel/fixtures/golden/providers.models.reply.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/sessions.delete.reply.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/sessions.delete.request.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/lipsync/smoothing.basic.json` *(+16/-0)*
+- `crates/anima-channel/src/config.rs` *(+6/-2)*
+- `crates/anima-channel/src/dispatch.rs` *(+141/-29)*
+- `crates/anima-channel/src/lib.rs` *(+25/-3)*
+- `crates/anima-channel/src/server.rs` *(+76/-7)*
+- `crates/anima-channel/src/session.rs` *(+17/-4)*
+- `crates/anima-channel/src/wire.rs` *(+415/-4)*
+- `crates/anima-channel/tests/channel_server.rs` *(+71/-2)*
+- `crates/anima-channel/tests/event_payload_conformance.rs` *(+255/-0)*
+- `crates/anima-channel/tests/golden_fixtures.rs` *(+102/-5)*
+- `crates/anima-channel/tests/golden_transcript.rs` *(+20/-0)*
+- `crates/anima-channel/tests/handler_deadline_test.rs` *(+145/-0)*
+- `crates/anima-core/Cargo.toml` *(+1/-0)*
+- `crates/anima-core/src/chat.rs` *(+322/-10)*
+- `crates/anima-core/src/lib.rs` *(+59/-0)*
+- `crates/anima-core/src/providers.rs` *(+189/-8)*
+- `crates/anima-core/src/sessions.rs` *(+70/-20)*
+- `crates/anima-core/src/settings.rs` *(+683/-6)*
+- `crates/anima-daemon/Cargo.toml` *(+3/-0)*
+- `crates/anima-daemon/src/audit.rs` *(+8/-22)*
+- `crates/anima-daemon/src/control.rs` *(+15/-32)*
+- `crates/anima-daemon/src/core.rs` *(+1258/-150)*
+- `crates/anima-daemon/src/events.rs` *(+178/-13)*
+- `crates/anima-daemon/src/gateway.rs` *(+3537/-755)*
+- `crates/anima-daemon/src/gateway_contract_tests.rs` *(+1393/-0)*
+- `crates/anima-daemon/src/logging.rs` *(+21/-0)*
+- `crates/anima-daemon/src/main.rs` *(+187/-3)*
+- `crates/anima-daemon/src/screen.rs` *(+2/-4)*
+- `crates/anima-daemon/src/stmm_upsert_tests.rs` *(+414/-0)*
+- `crates/anima-daemon/tests/ownership.rs` *(+29/-0)*
+- `crates/anima-daemon/tests/systemd_unit_test.rs` *(+15/-0)*
+- `crates/anima-llm/src/client_anthropic.rs` *(+4/-0)*
+- `crates/anima-llm/src/client_gemini.rs` *(+4/-0)*
+- `crates/anima-llm/src/client_openai.rs` *(+5/-5)*
+- `crates/anima-llm/src/client_stub.rs` *(+4/-0)*
+- `crates/anima-llm/src/lib.rs` *(+50/-5)*
+- `crates/anima-llm/src/registry.rs` *(+2/-1)*
+- `crates/anima-mmd/Cargo.toml` *(+1/-0)*
+- `crates/anima-mmd/src/cursor.rs` *(+45/-1)*
+- `crates/anima-mmd/src/lib.rs` *(+34/-5)*
+- `crates/anima-mmd/src/vmd.rs` *(+19/-23)*
+- `crates/anima-mmd/tests/common/mod.rs` *(+6/-1)*
+- `crates/anima-mmd/tests/vmd_parse.rs` *(+15/-11)*
+- `crates/anima-render/Cargo.toml` *(+6/-0)*
+- `crates/anima-render/build.rs` *(+53/-1)*
+- `crates/anima-render/cpp/mmd_backend.cpp` *(+325/-0)*
+- `crates/anima-render/cpp/mmd_backend.h` *(+153/-0)*
+- `crates/anima-render/cpp/render_contract.cpp` *(+425/-0)*
+- `crates/anima-render/cpp/render_contract.h` *(+175/-0)*
+- `crates/anima-render/cpp/render_contract_internal.h` *(+49/-0)*
+- `crates/anima-render/cpp/spine_shell.cpp` *(+54/-2)*
+- `crates/anima-render/cpp/spine_shell.h` *(+8/-0)*
+- `crates/anima-render/cpp/vrm_backend.cpp` *(+303/-0)*
+- `crates/anima-render/cpp/vrm_backend.h` *(+153/-0)*
+- `crates/anima-render/src/contract/backend.rs` *(+113/-0)*
+- `crates/anima-render/src/contract/contract.rs` *(+88/-0)*
+- `crates/anima-render/src/contract/ffi.rs` *(+535/-0)*
+- `crates/anima-render/src/contract/frame.rs` *(+148/-0)*
+- `crates/anima-render/src/contract/mod.rs` *(+36/-0)*
+- `crates/anima-render/src/lib.rs` *(+6/-0)*
+- `crates/anima-render/src/mmd_native/mod.rs` *(+1775/-0)*
+- `crates/anima-render/src/mmd_native/raster.rs` *(+373/-0)*
+- `crates/anima-render/src/spine/version.rs` *(+32/-24)*
+- `crates/anima-render/src/spine_native/mod.rs` *(+239/-0)*
+- `crates/anima-render/src/vrm/engine.rs` *(+31/-0)*
+- `crates/anima-render/src/vrm_native/mod.rs` *(+1061/-0)*
+- `crates/anima-render/src/vrm_native/raster.rs` *(+432/-0)*
+- `crates/anima-render/tests/lipsync_conformance.rs` *(+50/-0)*
+- `crates/anima-render/tests/mmd_lipsync_conformance.rs` *(+260/-0)*
+- `crates/anima-render/tests/mmd_native_test.rs` *(+451/-0)*
+- `crates/anima-render/tests/mmd_vmd_playback.rs` *(+331/-0)*
+- `crates/anima-render/tests/render_contract.rs` *(+135/-0)*
+- `crates/anima-render/tests/spine_native_test.rs` *(+191/-0)*
+- `crates/anima-render/tests/vrm_desktop_integration.rs` *(+696/-0)*
+- `crates/anima-render/tests/vrm_generic_contract_test.rs` *(+249/-0)*
+- `crates/anima-render/tests/vrm_native_test.rs` *(+464/-0)*
+- `crates/anima-speech/src/lib.rs` *(+77/-2)*
+- `crates/anima-store/src/lib.rs` *(+731/-21)*
+- `crates/anima-stt/src/capture.rs` *(+32/-15)*
+- `crates/anima-stt/src/lib.rs` *(+47/-3)*
+- `crates/anima-stt/src/stt/aliyun.rs` *(+1/-1)*
+- `crates/anima-stt/src/vad.rs` *(+10/-0)*
+- `crates/anima-supervisor/Cargo.toml` *(+1/-1)*
+- `crates/anima-supervisor/src/main.rs` *(+65/-58)*
+- `cspell.config.yaml` *(+0/-1)*
+- `godot/.gitignore` *(+0/-9)*
+- `godot/AnimaPet.csproj` *(+0/-19)*
+- `godot/Main.tscn` *(+0/-16)*
+- `godot/project.godot` *(+0/-25)*
+- `godot/scripts/Audio/AmplitudeTap.cs` *(+0/-143)*
+- `godot/scripts/Audio/IPcmSource.cs` *(+0/-53)*
+- `godot/scripts/Audio/LocalSpeechPipeline.cs` *(+0/-95)*
+- `godot/scripts/Audio/PcmLipSyncDriver.cs` *(+0/-73)*
+- `godot/scripts/Audio/PiperTtsEngine.cs` *(+0/-130)*
+- `godot/scripts/Audio/WavPcmReader.cs` *(+0/-119)*
+- `godot/scripts/Main.cs` *(+0/-442)*
+- `godot/scripts/Main.cs.uid` *(+0/-1)*
+- `godot/scripts/Net/DaemonClient.cs` *(+0/-923)*
+- `godot/scripts/Net/DaemonClient.cs.uid` *(+0/-1)*
+- `godot/scripts/Net/DaemonEvents.cs` *(+0/-155)*
+- `godot/scripts/Net/DaemonRpc.cs` *(+0/-138)*
+- `godot/scripts/Net/EventPayloadDecoder.cs` *(+0/-138)*
+- `godot/scripts/Renderers/CardRenderConfig.cs` *(+0/-23)*
+- `godot/scripts/Renderers/CardRenderConfig.cs.uid` *(+0/-1)*
+- `godot/scripts/Renderers/GenericPetRenderer.cs` *(+0/-155)*
+- `godot/scripts/Renderers/IPetRenderer.cs` *(+0/-34)*
+- `godot/scripts/Renderers/IPetRenderer.cs.uid` *(+0/-1)*
+- `godot/scripts/Renderers/LipSyncSmoother.cs` *(+0/-53)*
+- `godot/scripts/Renderers/Live2dRenderer.cs` *(+0/-14)*
+- `godot/scripts/Renderers/Live2dRenderer.cs.uid` *(+0/-1)*
+- `godot/scripts/Renderers/PetRendererFactory.cs` *(+0/-24)*
+- `godot/scripts/Renderers/PetRendererFactory.cs.uid` *(+0/-1)*
+- `godot/scripts/Renderers/VrmRenderer.cs` *(+0/-14)*
+- `godot/scripts/Renderers/VrmRenderer.cs.uid` *(+0/-1)*
+- `godot/scripts/Speech/SpeechSampleRate.cs` *(+0/-25)*
+- `godot/scripts/Speech/SpeechTurnAccumulator.cs` *(+0/-67)*
+- `godot/tests/AmplitudeTapTests.cs` *(+0/-86)*
+- `godot/tests/AnimaPet.Tests.csproj` *(+0/-58)*
+- `godot/tests/ChatHistoryImportRpcTests.cs` *(+0/-271)*
+- `godot/tests/DaemonCoordinationTests.cs` *(+0/-67)*
+- `godot/tests/EventPayloadDecoderTests.cs` *(+0/-227)*
+- `godot/tests/LipSyncSmootherTests.cs` *(+0/-65)*
+- `godot/tests/LocalSpeechPipelineTests.cs` *(+0/-401)*
+- `godot/tests/RendererBehaviourTests.cs` *(+0/-136)*
+- `godot/tests/RpcAndHeartbeatTests.cs` *(+0/-184)*
+- `godot/tests/SendRpcCorrelationTests.cs` *(+0/-173)*
+- `godot/tests/SpeechSampleRateTests.cs` *(+0/-56)*
+- `godot/tests/SpeechTurnAccumulatorTests.cs` *(+0/-64)*
+- `godot/tests/WavFixture.cs` *(+0/-66)*
+- `godot/tests/WavPcmReaderTests.cs` *(+0/-97)*
+- `packages/ccc/src/export/json.ts` *(+9/-1)*
+- `packages/flutter_anima_render/.gitignore` *(+2/-0)*
+- `packages/flutter_anima_render/analysis_options.yaml` *(+10/-0)*
+- `packages/flutter_anima_render/lib/flutter_anima_render.dart` *(+190/-0)*
+- `packages/flutter_anima_render/linux/CMakeLists.txt` *(+72/-0)*
+- `packages/flutter_anima_render/linux/build_native.sh` *(+16/-0)*
+- `packages/flutter_anima_render/linux/flutter_anima_render_plugin.cc` *(+480/-0)*
+- `packages/flutter_anima_render/linux/include/flutter_anima_render/flutter_anima_render_plugin.h` *(+34/-0)*
+- `packages/flutter_anima_render/pubspec.lock` *(+213/-0)*
+- `packages/flutter_anima_render/pubspec.yaml` *(+27/-0)*
+- `packages/flutter_anima_render/test/render_contract_test.dart` *(+125/-0)*
+- `packages/font-cjkfonts-allseto/tsdown.config.ts` *(+1/-1)*
+- `packages/font-departure-mono/tsdown.config.ts` *(+1/-1)*
+- `packages/font-xiaolai/tsdown.config.ts` *(+1/-1)*
+- `packages/live2d-runtime/src/dsl/command-parser.ts` *(+4/-1)*
+- `packages/live2d-runtime/src/dsl/interpreter.ts` *(+1/-0)*
+- `packages/live2d-runtime/src/dsl/selector.ts` *(+4/-1)*
+- `packages/live2d-runtime/src/dsl/var-store.ts` *(+1/-0)*
+- `packages/server-shared/src/index.test.ts` *(+0/-10)*
+- `packages/server-shared/src/index.ts` *(+0/-1)*
+- `packages/server-shared/src/types/generated/anima-channel.ts` *(+272/-3)*
+- `packages/stage-shared/src/text.ts` *(+3/-0)*
+- `packages/stage-shared/src/utils/caption-perspective.ts` *(+3/-0)*
+- `packages/stage-ui-spine/src/composables/spine/gesture-interaction.ts` *(+11/-0)*
+- `packages/stage-ui-spine/src/utils/spine-zip-loader.ts` *(+8/-3)*
+- `packages/stage-ui/src/components/auth/LoginDrawer.vue` *(+0/-74)*
+- `packages/stage-ui/src/components/auth/index.ts` *(+0/-1)*
+- `packages/stage-ui/src/components/index.ts` *(+0/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/composables/useStarterCardCommit.ts` *(+7/-0)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/quick-start.vue` *(+13/-31)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-artistry.vue` *(+27/-760)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-finale.vue` *(+13/-7)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-tools.vue` *(+14/-9)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-vessel.vue` *(+5/-4)*
+- `packages/stage-ui/src/components/scenarios/layout/ControlStrip.vue` *(+2/-2)*
+- `packages/stage-ui/src/composables/api.test.ts` *(+0/-27)*
+- `packages/stage-ui/src/composables/api.ts` *(+0/-16)*
+- `packages/stage-ui/src/composables/daemon-card-metadata.ts` *(+65/-103)*
+- `packages/stage-ui/src/composables/daemon-memory.test.ts` *(+372/-0)*
+- `packages/stage-ui/src/composables/daemon-memory.ts` *(+321/-0)*
+- `packages/stage-ui/src/composables/daemon-rpc.test.ts` *(+253/-0)*
+- `packages/stage-ui/src/composables/daemon-rpc.ts` *(+124/-0)*
+- `packages/stage-ui/src/composables/daemon-settings.test.ts` *(+254/-0)*
+- `packages/stage-ui/src/composables/daemon-settings.ts` *(+148/-0)*
+- `packages/stage-ui/src/composables/use-local-first.ts` *(+0/-59)*
+- `packages/stage-ui/src/constants/settings-catalog.ts` *(+14/-3)*
+- `packages/stage-ui/src/constants/settings-search-index.ts` *(+3/-0)*
+- `packages/stage-ui/src/database/repos/providers.repo.ts` *(+4/-0)*
+- `packages/stage-ui/src/database/repos/text-journal.repo.ts` *(+2/-0)*
+- `packages/stage-ui/src/libs/auth.test.ts` *(+0/-152)*
+- `packages/stage-ui/src/libs/auth.ts` *(+0/-93)*
+- `packages/stage-ui/src/local-user.ts` *(+1/-0)*
+- `packages/stage-ui/src/stores/auth.test.ts` *(+0/-129)*
+- `packages/stage-ui/src/stores/auth.ts` *(+0/-49)*
+- `packages/stage-ui/src/stores/characters.test.ts` *(+119/-367)*
+- `packages/stage-ui/src/stores/characters.ts` *(+122/-143)*
+- `packages/stage-ui/src/stores/echo-chips.test.ts` *(+0/-7)*
+- `packages/stage-ui/src/stores/echo-chips.ts` *(+2/-3)*
+- `packages/stage-ui/src/stores/entity-ledger.ts` *(+2/-3)*
+- `packages/stage-ui/src/stores/modules/airi-card.ts` *(+2/-3)*
+- `packages/stage-ui/src/stores/modules/artistry-autonomous.test.ts` *(+7/-0)*
+- `packages/stage-ui/src/stores/modules/artistry-autonomous.ts` *(+8/-109)*
+- `packages/stage-ui/src/stores/modules/artistry.test.ts` *(+4/-21)*
+- `packages/stage-ui/src/stores/modules/artistry.ts` *(+20/-0)*
+- `packages/stage-ui/src/stores/modules/live-session.ts` *(+39/-0)*
+- `packages/stage-ui/src/stores/modules/speech.ts` *(+8/-0)*
+- `packages/stage-ui/src/stores/provider-catalog.test.ts` *(+181/-29)*
+- `packages/stage-ui/src/stores/provider-catalog.ts` *(+127/-103)*
+- `packages/stage-ui/src/stores/settings/audio-device.ts` *(+22/-0)*
+- `packages/stage-ui/src/stores/settings/captions.ts` *(+30/-1)*
+- `packages/stage-ui/src/stores/settings/chat.ts` *(+30/-1)*
+- `packages/stage-ui/src/stores/settings/control-strip.ts` *(+87/-21)*
+- `packages/stage-ui/src/stores/settings/daemon-bridged.test.ts` *(+308/-0)*
+- `packages/stage-ui/src/stores/settings/general.ts` *(+44/-7)*
+- `packages/stage-ui/src/stores/settings/index.ts` *(+0/-1)*
+- `packages/stage-ui/src/stores/settings/live2d.ts` *(+36/-1)*
+- `packages/stage-ui/src/stores/settings/mmd.ts` *(+21/-1)*
+- `packages/stage-ui/src/stores/settings/positioning.ts` *(+15/-1)*
+- `packages/stage-ui/src/stores/settings/spine.ts` *(+43/-1)*
+- `packages/stage-ui/src/stores/settings/stage-model.test.ts` *(+175/-0)*
+- `packages/stage-ui/src/stores/settings/stage-model.ts` *(+31/-7)*
+- `packages/stage-ui/src/stores/settings/theme.ts` *(+33/-1)*
+- `packages/stage-ui/src/stores/settings/user-profile.ts` *(+27/-1)*
+- `packages/stage-ui/src/types/image-journal.ts` *(+6/-0)*
+- `packaging/dbus/org.moeru.airi.Daemon1.service` *(+4/-5)*
+- `packaging/scripts/install-user-services.sh` *(+43/-0)*
+- `packaging/systemd/airi-daemon.service` *(+6/-3)*
+- `packaging/systemd/anima-supervisor.service` *(+1/-1)*
+- `start_airi.bat` *(+1/-6)*
+- `start_airi.sh` *(+1/-1)*
+- `start_airi_isolated.sh` *(+1/-7)*
+- `start_airi_preview.bat` *(+2/-7)*
+- `start_airi_preview.sh` *(+2/-6)*
+- `start_airi_skipdl.bat` *(+1/-6)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 27 file(s) (+2679/-1779)
+- `apps/server/package.json` *(+1/-4)*
+- `apps/server/tsconfig.json` *(+2/-1)*
+- `package.json` *(+5/-1)*
+- `packages/font-cjkfonts-allseto/package.json` *(+1/-1)*
+- `packages/font-departure-mono/package.json` *(+1/-1)*
+- `packages/font-xiaolai/package.json` *(+1/-1)*
+- `packages/server-schema/package.json` *(+2/-1)*
+- `packages/stage-ui/package.json` *(+0/-2)*
+- `pnpm-lock.yaml` *(+16/-1668)*
+- `scripts/eval/ratchet/_placeholder.py` *(+1/-0)*
+- `scripts/eval/ratchet/cases.jsonl` *(+15/-0)*
+- `scripts/eval/ratchet/fixtures/fake_null_port06.py` *(+68/-0)*
+- `scripts/eval/ratchet/fixtures/fake_oracle_port02.py` *(+92/-0)*
+- `scripts/eval/ratchet/grader.py` *(+946/-0)*
+- `scripts/eval/ratchet/runner.py` *(+682/-0)*
+- `scripts/eval/ratchet/smoke_fixtures.py` *(+114/-0)*
+- `scripts/github/ci-status.mjs` *(+165/-20)*
+- `scripts/monitor-airi-memory.py` *(+2/-2)*
+- `scripts/prune-turbo-cache.js` *(+82/-49)*
+- `scripts/release/publish-mac.js` *(+48/-14)*
+- `scripts/release/publish-win.js` *(+47/-13)*
+- `scripts/tests/test-ci-repo-selection.mjs` *(+70/-0)*
+- `scripts/tests/test-prune-turbo-cache.mjs` *(+53/-0)*
+- `scripts/tests/test-publish-asset-check.mjs` *(+62/-0)*
+- `scripts/tests/test-release-asset-gate.mjs` *(+74/-0)*
+- `scripts/tests/test-write-shrink-guard.mjs` *(+128/-0)*
+- `turbo.json` *(+1/-1)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 12 file(s) (+81/-389)
+- `apps/stage-tamagotchi/src/main/app/migration.ts` *(+0/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/widgets/artistry-bridge.ts` *(+10/-167)*
+- `apps/stage-tamagotchi/src/main/services/airi/widgets/index.ts` *(+7/-30)*
+- `apps/stage-tamagotchi/src/renderer/pages/actor.vue` *(+2/-8)*
+- `apps/stage-tamagotchi/src/renderer/pages/chat.vue` *(+9/-118)*
+- `apps/stage-tamagotchi/src/renderer/pages/widgets.vue` *(+4/-3)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/image-journal.test.ts` *(+20/-39)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/image-journal.ts` *(+9/-4)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/index.ts` *(+3/-7)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/widgets.test.ts` *(+4/-11)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/widgets.ts` *(+9/-1)*
+- `apps/stage-tamagotchi/src/renderer/widgets/weather/assets/README.md` *(+4/-0)*
+
+#### Mobile & Web Platforms (`⚪ ignore / low-priority`) — 5 file(s) (+1/-109)
+- `apps/stage-web/Dockerfile` *(+0/-2)*
+- `apps/stage-web/netlify.toml` *(+1/-1)*
+- `apps/stage-web/public/_redirects` *(+0/-5)*
+- `apps/stage-web/src/pages/auth/index.vue` *(+0/-12)*
+- `apps/stage-web/src/pages/auth/login.vue` *(+0/-89)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 28 file(s) (+60/-97)
+- `packages/i18n/src/locales/en/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/en/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/es/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/es/settings.yaml` *(+0/-6)*
+- `packages/i18n/src/locales/es/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/fr/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/fr/settings.yaml` *(+0/-6)*
+- `packages/i18n/src/locales/fr/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/id/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/id/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/ja/onboarding.yaml` *(+6/-4)*
+- `packages/i18n/src/locales/ja/settings.yaml` *(+0/-5)*
+- `packages/i18n/src/locales/ja/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/ko/onboarding.yaml` *(+6/-4)*
+- `packages/i18n/src/locales/ko/settings.yaml` *(+0/-5)*
+- `packages/i18n/src/locales/ko/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/ru/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/ru/settings.yaml` *(+0/-6)*
+- `packages/i18n/src/locales/ru/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/vi/onboarding.yaml` *(+6/-5)*
+- `packages/i18n/src/locales/vi/settings.yaml` *(+0/-5)*
+- `packages/i18n/src/locales/vi/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/zh-Hans/onboarding.yaml` *(+6/-4)*
+- `packages/i18n/src/locales/zh-Hans/settings.yaml` *(+0/-4)*
+- `packages/i18n/src/locales/zh-Hans/shell.yaml` *(+0/-1)*
+- `packages/i18n/src/locales/zh-Hant/onboarding.yaml` *(+6/-4)*
+- `packages/i18n/src/locales/zh-Hant/settings.yaml` *(+0/-4)*
+- `packages/i18n/src/locales/zh-Hant/shell.yaml` *(+0/-1)*
+
+#### Stage Layouts & Shells (`🔍 inspect`) — 2 file(s) (+1/-8)
+- `packages/stage-layouts/src/components/Layouts/SettingsMasterDetail/SettingsSidebarNav.vue` *(+1/-1)*
+- `packages/stage-layouts/src/layouts/stage.vue` *(+0/-7)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 23 file(s) (+484/-2891)
+- `packages/stage-pages/src/components/settings-general-fields.vue` *(+0/-11)*
+- `packages/stage-pages/src/pages/settings/airi-card/README.md` *(+61/-0)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardDetailDialog.vue` *(+7/-71)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardEditorForm.vue` *(+1/-45)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabArtistry.vue` *(+11/-766)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabTools.vue` *(+25/-175)*
+- `packages/stage-pages/src/pages/settings/data/README.md` *(+57/-0)*
+- `packages/stage-pages/src/pages/settings/index.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/MCP-TOOLS.md` *(+84/-0)*
+- `packages/stage-pages/src/pages/settings/modules/MOTION-AND-GESTURES.md` *(+65/-0)*
+- `packages/stage-pages/src/pages/settings/modules/README.md` *(+55/-0)*
+- `packages/stage-pages/src/pages/settings/modules/artistry.vue` *(+38/-779)*
+- `packages/stage-pages/src/pages/settings/modules/index.vue` *(+1/-0)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/comfyui.vue` *(+17/-771)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/index.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/nanobanana.vue` *(+9/-48)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/pollinations.vue` *(+15/-145)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/replicate.vue` *(+16/-48)*
+- `packages/stage-pages/src/pages/settings/providers/index.vue` *(+5/-3)*
+- `packages/stage-pages/src/pages/settings/scene/index.vue` *(+10/-10)*
+- `packages/stage-pages/src/pages/settings/system/general.vue` *(+1/-12)*
+- `packages/stage-pages/src/pages/settings/system/index.vue` *(+1/-0)*
+- `packages/stage-pages/src/pages/v2/index.vue` *(+2/-4)*
+
+#### 3D, Live2D & Motion (`🔍 inspect`) — 8 file(s) (+651/-1)
+- `packages/stage-ui-live2d/src/runtime/README.md` *(+107/-0)*
+- `packages/stage-ui-live2d/src/runtime/live2d-runtime-adapter.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenes/CAPTIONS.md` *(+36/-0)*
+- `packages/stage-ui/src/components/scenes/CaptionPanel.vue` *(+3/-0)*
+- `packages/stage-ui/src/components/scenes/ControlStripHost.vue` *(+2/-0)*
+- `packages/stage-ui/src/components/scenes/MULTI-ACTOR-STAGING.md` *(+95/-0)*
+- `packages/stage-ui/src/components/scenes/README-actor-token-pipeline.md` *(+85/-0)*
+- `packages/stage-ui/src/components/scenes/README.md` *(+322/-0)*
+
+#### Audio & Speech Pipeline (`🔍 inspect`) — 1 file(s) (+3/-0)
+- `packages/stage-ui/src/composables/use-speech-caption-player.ts` *(+3/-0)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 13 file(s) (+813/-62)
+- `packages/stage-ui/src/stores/chat.ts` *(+5/-0)*
+- `packages/stage-ui/src/stores/chat/INTERACTION-PIPELINES.md` *(+82/-0)*
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+9/-10)*
+- `packages/stage-ui/src/stores/memory-lifetime.incremental.test.ts` *(+41/-13)*
+- `packages/stage-ui/src/stores/memory-lifetime.test.ts` *(+0/-1)*
+- `packages/stage-ui/src/stores/memory-lifetime.ts` *(+6/-6)*
+- `packages/stage-ui/src/stores/memory-short-term.daemon.test.ts` *(+296/-0)*
+- `packages/stage-ui/src/stores/memory-short-term.ts` *(+103/-5)*
+- `packages/stage-ui/src/stores/memory-text-journal.background-index.test.ts` *(+0/-8)*
+- `packages/stage-ui/src/stores/memory-text-journal.test.ts` *(+121/-7)*
+- `packages/stage-ui/src/stores/memory-text-journal.ts` *(+136/-4)*
+- `packages/stage-ui/src/stores/proactivity.ts` *(+3/-4)*
+- `packages/stage-ui/src/types/card.schema.ts` *(+11/-4)*
+
+#### Provider & Model Integrations (`📦 import / inspect`) — 2 file(s) (+95/-0)
+- `packages/stage-ui/src/stores/providers.ts` *(+1/-0)*
+- `packages/stage-ui/src/stores/providers/README.md` *(+94/-0)*
+
+### 👁️ Watched 7n1m4 Fork Monitor
+- [PR] [#7](https://github.com/7n1m4/airi/pull/7) `feat(agentic): presence single source + nap & companion nap-chat` [MERGED] — *(1 comments)*
+  - *Focus*: Presence-derived idle state triggering autonomous peer-to-peer companion nap-chat over libp2p with memory write-back & recap
+- [PR] [#6](https://github.com/7n1m4/airi/pull/6) `feat(libp2p): complete pairing over the wire and paired-device management` [MERGED] — *(0 comments)*
+  - *Focus*: Wire pairing negotiation, multiaddr identity storage, and eventa message transport
+- [PR] [#8](https://github.com/7n1m4/airi/pull/8) `fix: migrate zod imports to default for Node 26 Vite SSR interop` [MERGED] — *(0 comments)*
+  - *Focus*: Vite SSR interop for Node 26 runtime
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` [OPEN] — *(34 comments)*
+  - *Focus*: Violet's master roadmap and architectural milestone tracker
+- [Issue] [#4](https://github.com/7n1m4/airi/issues/4) `Phase 3: Agentic OS Integration` [CLOSED] — *(0 comments)*
+  - *Focus*: Autonomous mode toggle, memory-driven proactive intentions, Jev decision loop
+
+---
+## [2026-11-25] 7n1m4 Fork Delta: `fd7e3996..9179d7eb` (18 commits, 97 files)
+
+### 🎯 Executive Highlights
+Sister Fork Intelligence Briefing — Daemon Single-Writer Core, Local Piper/PCM Lip-Sync & Hosted Sync Retirement:
+
+• **Executive Highlights**:
+  - **Daemon Single-Writer Core & Gated RPCs (`ef8b6ad8b`, `683b1fda2`, `7b017d466`)**: Added strict `allowActions` opt-in gating on mutating WebSocket RPCs (`crates/anima-channel/src/config.rs`), daemon SQLite card metadata (`cards.metadata` / `cards.metadata.set`), deterministic JSONL `sessions.import` (`applied` / `duplicate` / `older` / `conflict` revision checks in `crates/anima-core/src/sessions.rs`), and single-writer ownership tests (`crates/anima-daemon/src/core.rs`, `gateway.rs`).
+  - **Client-Local TTS PCM & Lip-Sync Pipelines (`50797a3be`, `1bc257851`, `8a5356e80`)**: Wired on-device `PiperTtsEngine` (local `piper` CLI ➔ WAVE) and `SherpaTtsEngine` (Flutter loader seam) with `AmplitudeTap` / `PcmLipSyncDriver` / `LocalSpeechPipeline` computing 50 ms non-overlapping RMS windows (`min(1.0, sqrt(mean(x²)))`), plus Flutter provider CRUD/validation UI and emotion-tag cues.
+  - **Hosted Sync & Server Surface Retirement (`04ce3b206`, `5dd68c1cd`, `267b32a05`, `e4707d6e7`)**: Removed `syncSessionToRemote()` from `packages/stage-ui/src/stores/chat/session-store.ts`, stripped `/api/gdrive/*` (plus `drive.appdata` OAuth scope), `/api/characters/:id/like|bookmark`, and `GET /api/providers/:id` from `apps/server`, wired `stage-ui` card flags to daemon WebSocket RPCs (`daemon-card-metadata.ts`, followed by 3 rapid timeout-TDZ fixes `63fd56597`, `bf76862e5`, `233376f30`), and documented device-pairing trust (`docs/decision-remote-client-trust.md`, `docs/plan-byos-chat-sync.md`, `docs/plan-ts-remote-sync-retirement.md`).
+  - **Supervisor, MMD & Docs Maintenance (`edb2bb962`, `8f6519e4a`, `7d8fc2f8b`, `a8885db9a`, `9179d7eb9`)**: Minor formatting updates in `anima-supervisor` and `crates/anima-mmd/tests/live_model.rs` plus doc deduplication.
+
+• **Discussion Velocity**:
+  - **0 PR / Issue Changes**: 0 new PRs/issues opened, 0 status transitions, and 0 new comments across all tracked items (`Issue #1` remains `OPEN` at 34 comments; `PR #6`, `PR #7`, and `PR #8` remain `MERGED`; `Issue #4` remains `CLOSED`).
+
+• **Cherry-Pick Candidates**:
+  - **`packages/stage-pages/src/pages/v2/index.vue` Offline `authStore.userId` Fix (`267b32a05`)**: Changing `authStore.user?.id` to `authStore.userId` for `liked` / `bookmarked` checks aligns with `dasilva333/airi`'s `characters.ts` (which persists `auth.userId`, defaulting to `'local'` when unauthenticated). Cherry-pick only those two lines without `daemon-card-metadata.ts`.
+  - **50 ms Client-Local RMS Lip-Sync & Piper CLI Design Pattern (`1bc257851`, `50797a3be`, `8a5356e80`, `docs/decision-client-local-tts-pcm.md`)**: Useful reference specification (50 ms non-overlapping RMS tap with partial-tail flush and terminal `Done` frame; local Piper WAVE fallback), though implemented in Dart/C# (`apps/flutter`, `godot`) rather than TypeScript.
+  - *(Caution)*: STRICT BAN ON BLIND VIBE-CODE ADOPTION applies (note 3 consecutive TDZ hotfixes `63fd56597` ➔ `bf76862e5` ➔ `233376f30` in 44s on `daemon-card-metadata.ts`). Empirically verify any ported logic end-to-end before adoption.
+
+• **Collision Warnings**:
+  - **`packages/stage-ui/src/stores/chat/session-store.ts` (`04ce3b206`)**: Deletes `syncSessionToRemote()`, `scheduleSync()`, `buildSyncMessages()`, and `enqueueSync()` (-101 lines). Conflicts with `dasilva333/airi`'s customized `session-store.ts` (opt-in `remoteSyncEnabled` sync, Strategy E HMR `BroadcastChannel` teardown, `sync-tombstones`, and BYOS `sync-engine.ts`).
+  - **`packages/stage-ui/src/stores/characters.ts` & `daemon-card-metadata.ts` (`267b32a05`)**: Replaces `useLocalFirstRequest` remote paths with `anima-daemon` WebSocket RPCs (`cards.metadata` / `cards.metadata.set`), which do not exist in `dasilva333/airi`.
+  - **`apps/server/*` Endpoint Pruning (`5dd68c1cd`)**: Deletes `/api/gdrive` routes/service, `drive.appdata` OAuth scope, character `like`/`bookmark` routes, and `GET /api/providers/:id`. Conflicts if `dasilva333/airi` retains server API or Google Drive support.
+  - **Rust Daemon / Flutter / Godot Stack (`crates/anima-*`, `apps/flutter/*`, `godot/*`)**: 75+ files target 7n1m4's divergent Anima multi-client stack (`anima-daemon`, Flutter, Godot 4 C#), incompatible with `dasilva333/airi`'s Electron + Vue 3 architecture.
+
+### 📋 7n1m4 Fork Commits
+- `9179d7eb9` docs: dedup  _(ヴィオレット, 2026-11-25)_
+- `a8885db9a` docs: upd  _(7n1m4, 2026-11-25)_
+- `8a5356e80` feat(clients): local TTS PCM, Godot speech wiring, Flutter provider CRUD and cues  _(7n1m4, 2026-11-25)_
+- `233376f30` fix(stage-ui): declare RPC timeout before cleanup closure  _(7n1m4, 2026-11-24)_
+- `bf76862e5` fix(stage-ui): use defined timeout handle in RPC helper  _(7n1m4, 2026-11-24)_
+- `63fd56597` fix(stage-ui): define RPC timeout before use  _(7n1m4, 2026-11-24)_
+- `e4707d6e7` docs: record daemon identity, trust and remote-sync retirement decisions  _(7n1m4, 2026-11-24)_
+- `1bc257851` feat(flutter): local TTS/PCM seam, chat camelCase and daemon UI tests  _(7n1m4, 2026-11-24)_
+- `50797a3be` feat(godot): local PCM lip-sync and chat history/import RPCs  _(7n1m4, 2026-11-24)_
+- `5dd68c1cd` fix(server): harden temporary HTTP mirror and remove unused endpoints  _(7n1m4, 2026-11-24)_
+- `04ce3b206` fix(stage-ui): remove hosted chat sync from session store  _(7n1m4, 2026-11-24)_
+- `267b32a05` feat(stage-ui): daemon-backed card like/bookmark state  _(7n1m4, 2026-11-24)_
+- `8f6519e4a` test(mmd): env-gated live model and VMD coverage  _(7n1m4, 2026-11-24)_
+- `edb2bb962` fix(supervisor): emit structured JSON logs and delegate audit retention  _(7n1m4, 2026-11-24)_
+- `7b017d466` feat(daemon): single-writer core, gated verbs and chat/session RPCs  _(7n1m4, 2026-11-24)_
+- `683b1fda2` feat(core): card metadata schema, retrieval, providers and session import  _(7n1m4, 2026-11-24)_
+- `ef8b6ad8b` feat(channel): daemon wire DTOs, config gating and golden fixtures  _(7n1m4, 2026-11-24)_
+- `7d8fc2f8b` docs: upd  _(ヴィオレット, 2026-11-25)_
+
+### 🔬 Subsystem Breakdown
+#### Documentation & Scaffolding (`⚪ ignore`) — 18 file(s) (+1019/-120)
+- `AGENTS.md` *(+4/-3)*
+- `README.md` *(+4/-4)*
+- `docs/README.md` *(+29/-49)*
+- `docs/data-catalog.md` *(+22/-0)*
+- `docs/decision-byos-identity.md` *(+46/-0)*
+- `docs/decision-client-bindings.md` *(+3/-3)*
+- `docs/decision-client-local-tts-pcm.md` *(+65/-0)*
+- `docs/decision-remote-client-trust.md` *(+355/-0)*
+- `docs/decision-server-endpoints.md` *(+74/-0)*
+- `docs/design-daemon-client.md` *(+6/-5)*
+- `docs/design-daemon-core-rpc.md` *(+1/-1)*
+- `docs/design-daemon-gateway.md` *(+1/-1)*
+- `docs/design-flutter-godot-pivot.md` *(+49/-33)*
+- `docs/feature-parity-checklist.md` *(+61/-18)*
+- `docs/guide-client-local-tts-runtime.md` *(+85/-0)*
+- `docs/plan-byos-chat-sync.md` *(+105/-0)*
+- `docs/plan-ts-remote-sync-retirement.md` *(+101/-0)*
+- `docs/rosetta-stone.md` *(+8/-3)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 77 file(s) (+7993/-519)
+- `apps/flutter/lib/features/chat/chat_screen.dart` *(+119/-1)*
+- `apps/flutter/lib/features/providers/providers_screen.dart` *(+298/-27)*
+- `apps/flutter/lib/speech/amplitude_frame.dart` *(+30/-0)*
+- `apps/flutter/lib/speech/amplitude_tap.dart` *(+77/-0)*
+- `apps/flutter/lib/speech/lip_sync_generator.dart` *(+52/-0)*
+- `apps/flutter/lib/speech/lip_sync_rms_data.dart` *(+50/-0)*
+- `apps/flutter/lib/speech/pcm_source.dart` *(+53/-0)*
+- `apps/flutter/lib/speech/piper_tts_engine.dart` *(+228/-0)*
+- `apps/flutter/lib/speech/sherpa_tts_engine.dart` *(+214/-0)*
+- `apps/flutter/lib/speech/speech.dart` *(+13/-0)*
+- `apps/flutter/lib/speech/wav_pcm_source.dart` *(+144/-0)*
+- `apps/flutter/test/cards_metadata_test.dart` *(+210/-0)*
+- `apps/flutter/test/chat_screen_smoke_test.dart` *(+8/-0)*
+- `apps/flutter/test/emotion_tag_test.dart` *(+99/-0)*
+- `apps/flutter/test/providers_screen_test.dart` *(+284/-0)*
+- `apps/flutter/test/sessions_import_test.dart` *(+111/-0)*
+- `apps/flutter/test/speech_test.dart` *(+224/-0)*
+- `apps/flutter/test/speech_tts_runtime_test.dart` *(+394/-0)*
+- `apps/server/src/app.ts` *(+2/-17)*
+- `apps/server/src/libs/auth.ts` *(+1/-1)*
+- `apps/server/src/routes/__test__/characters.test.ts` *(+0/-21)*
+- `apps/server/src/routes/__test__/json-body.test.ts` *(+0/-3)*
+- `apps/server/src/routes/__test__/providers.test.ts` *(+0/-19)*
+- `apps/server/src/routes/characters.ts` *(+0/-14)*
+- `apps/server/src/routes/providers.ts` *(+0/-10)*
+- `apps/server/src/services/__test__/providers.test.ts` *(+0/-8)*
+- `apps/server/src/services/providers.ts` *(+0/-27)*
+- `crates/anima-channel/examples/export-golden-fixtures.rs` *(+88/-28)*
+- `crates/anima-channel/fixtures/golden/cards.metadata.reply.json` *(+5/-0)*
+- `crates/anima-channel/fixtures/golden/cards.metadata.set.request.json` *(+5/-0)*
+- `crates/anima-channel/fixtures/golden/chat.send.request.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/sessions.import.reply.json` *(+4/-0)*
+- `crates/anima-channel/src/client.rs` *(+3/-1)*
+- `crates/anima-channel/src/config.rs` *(+80/-1)*
+- `crates/anima-channel/src/lib.rs` *(+7/-6)*
+- `crates/anima-channel/src/wire.rs` *(+77/-1)*
+- `crates/anima-channel/tests/channel_server.rs` *(+4/-0)*
+- `crates/anima-channel/tests/client_gateway.rs` *(+5/-0)*
+- `crates/anima-channel/tests/golden_fixtures.rs` *(+41/-6)*
+- `crates/anima-core/src/memory/retrieval.rs` *(+5/-1)*
+- `crates/anima-core/src/providers.rs` *(+173/-7)*
+- `crates/anima-core/src/sessions.rs` *(+709/-5)*
+- `crates/anima-daemon/src/audit.rs` *(+3/-3)*
+- `crates/anima-daemon/src/core.rs` *(+390/-56)*
+- `crates/anima-daemon/src/gateway.rs` *(+732/-131)*
+- `crates/anima-daemon/src/state.rs` *(+1/-1)*
+- `crates/anima-daemon/tests/golden_chat.rs` *(+1/-1)*
+- `crates/anima-daemon/tests/ownership.rs` *(+33/-2)*
+- `crates/anima-llm/src/registry.rs` *(+2/-2)*
+- `crates/anima-mmd/tests/live_model.rs` *(+13/-2)*
+- `crates/anima-store/src/lib.rs` *(+406/-7)*
+- `crates/anima-supervisor/src/logging.rs` *(+1/-1)*
+- `crates/anima-supervisor/src/main.rs` *(+8/-2)*
+- `godot/scripts/Audio/AmplitudeTap.cs` *(+143/-0)*
+- `godot/scripts/Audio/IPcmSource.cs` *(+53/-0)*
+- `godot/scripts/Audio/LocalSpeechPipeline.cs` *(+95/-0)*
+- `godot/scripts/Audio/PcmLipSyncDriver.cs` *(+73/-0)*
+- `godot/scripts/Audio/PiperTtsEngine.cs` *(+130/-0)*
+- `godot/scripts/Audio/WavPcmReader.cs` *(+119/-0)*
+- `godot/scripts/Main.cs` *(+160/-13)*
+- `godot/scripts/Net/DaemonClient.cs` *(+8/-0)*
+- `godot/scripts/Net/DaemonRpc.cs` *(+20/-1)*
+- `godot/scripts/Speech/SpeechSampleRate.cs` *(+25/-0)*
+- `godot/scripts/Speech/SpeechTurnAccumulator.cs` *(+67/-0)*
+- `godot/tests/AmplitudeTapTests.cs` *(+86/-0)*
+- `godot/tests/AnimaPet.Tests.csproj` *(+15/-1)*
+- `godot/tests/ChatHistoryImportRpcTests.cs` *(+271/-0)*
+- `godot/tests/LocalSpeechPipelineTests.cs` *(+401/-0)*
+- `godot/tests/RpcAndHeartbeatTests.cs` *(+2/-1)*
+- `godot/tests/SpeechSampleRateTests.cs` *(+56/-0)*
+- `godot/tests/SpeechTurnAccumulatorTests.cs` *(+64/-0)*
+- `godot/tests/WavFixture.cs` *(+66/-0)*
+- `godot/tests/WavPcmReaderTests.cs` *(+97/-0)*
+- `packages/server-shared/src/types/generated/anima-channel.ts` *(+57/-0)*
+- `packages/stage-ui/src/composables/daemon-card-metadata.ts` *(+140/-0)*
+- `packages/stage-ui/src/stores/characters.test.ts` *(+254/-36)*
+- `packages/stage-ui/src/stores/characters.ts` *(+180/-55)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 1 file(s) (+4/-2)
+- `packages/stage-pages/src/pages/v2/index.vue` *(+4/-2)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 1 file(s) (+1/-101)
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+1/-101)*
+
+### 👁️ Watched 7n1m4 Fork Monitor
+- [PR] [#7](https://github.com/7n1m4/airi/pull/7) `feat(agentic): presence single source + nap & companion nap-chat` [MERGED] — *(1 comments)*
+  - *Focus*: Presence-derived idle state triggering autonomous peer-to-peer companion nap-chat over libp2p with memory write-back & recap
+- [PR] [#6](https://github.com/7n1m4/airi/pull/6) `feat(libp2p): complete pairing over the wire and paired-device management` [MERGED] — *(0 comments)*
+  - *Focus*: Wire pairing negotiation, multiaddr identity storage, and eventa message transport
+- [PR] [#8](https://github.com/7n1m4/airi/pull/8) `fix: migrate zod imports to default for Node 26 Vite SSR interop` [MERGED] — *(0 comments)*
+  - *Focus*: Vite SSR interop for Node 26 runtime
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` [OPEN] — *(34 comments)*
+  - *Focus*: Violet's master roadmap and architectural milestone tracker
+- [Issue] [#4](https://github.com/7n1m4/airi/issues/4) `Phase 3: Agentic OS Integration` [CLOSED] — *(0 comments)*
+  - *Focus*: Autonomous mode toggle, memory-driven proactive intentions, Jev decision loop
+
+---
+## [2026-11-22] 7n1m4 Fork Delta: `fe06078e..fd7e3996` (2899 commits, 2052 files)
+
+### 🎯 Executive Highlights
+Sister Fork Intelligence Briefing — Anima Pivot: Rust Daemon, Godot 4 Pet & Flutter Shell:
+
+• **Executive Highlights**:
+  - **Project Rebrand (AIRI ➔ Anima, `42dd07e01`)**: Renamed project identity and namespace across the repository from AIRI to Anima.
+  - **Architectural Pivot to Decoupled Thin Clients & Rust Daemon**: 7n1m4 completely purged Electron (`df21d8025`, `5cc364e28`, `18bcf9185`) and pivoted to a 3-tier architecture:
+    1. **Rust Daemon (`anima-daemon` / `anima-channel`)**: Centralized background engine owning core state, chat persistence, session isolation, provider resolution (`2f62a1c24`, `e181035ea`), memory RPCs (STMM + journal + retrieval, `0d6c2abed`), and MCP/ACP tool bridges (`424fb63ac`). Emits server-initiated pub/sub events (`lip_sync.rms`, `emotion.tag`, `token.delta`, `presence.changed`, `status.changed`) over a WebSocket gateway (`a7de0edd5`, `ec8b10896`, `f2f415f86`).
+    2. **Godot 4 C# Pet Renderer (`apps/anima-pet`)**: Standalone thin desktop pet client built in Godot 4 (C#) using D5 thin codec, with Live2D (GDCubism) and 3D (VRM/MMD) backends selected per card, driven purely by high-level daemon events (`e82f624cd`, `32c5f0e64`, `217d0f49e`, `42e8f3179`).
+    3. **Flutter Control & Chat Client (`apps/anima-flutter`)**: Cross-platform thin Flutter client for settings, chat streaming, and session/card control (`ef65ce853`, `42e8f3179`, `a867d8147`).
+  - **Tamagotchi & Electrobun Strategy (`b911a4393`)**: Ported remaining `stage-tamagotchi` windows to Electrobun with view-bound RPCs (`5e22a4040`, `17d155349`, `fba2ed077`), but established an explicit policy keeping Electrobun alive only as a fallback until feature parity is achieved in the Flutter + Godot stack.
+  - **VitePress Docs Stripped (`ec9887cde`, `fd7e3996b`)**: Deleted VitePress documentation infrastructure in favor of raw markdown files.
+
+• **Discussion Velocity**:
+  - **0 PR / Issue Changes**: 0 new PRs/issues opened, 0 status transitions, and 0 new comments across tracked roadmap issues (`Issue #1` remains `OPEN` at 34 comments; `PR #6`, `PR #7`, `PR #8` remain `MERGED`; `Issue #4` remains `CLOSED`). All previous `@dasilva333` maintainer mentions remain acknowledged.
+
+• **Cherry-Pick Candidates**:
+  - **WebSocket Event-Bus Protocol & DTOs (`anima-channel/wire.rs`, `a7de0edd5`, `42e8f3179`)**: Clean topic-based pub/sub schemas (`lip_sync.rms`, `emotion.tag`, `token.delta`, `presence.changed`, `status.changed`) for decoupling animation and speech pipelines from state logic.
+  - **Godot Headless Packaging CI (`.github/workflows/ci-godot-packaging.yml`, `f43a3653d`, `0d52e8300`)**: Reusable GitHub Actions workflow for headless Godot export and C# solution builds.
+  - **STMM & Journal RPC Signatures (`0d6c2abed`)**: Contract specifications for short-term memory pruning and journal retrieval.
+  - *(Caution)*: STRICT BAN ON BLIND VIBE-CODE ADOPTION applies. All candidate logic must be empirically verified before porting to `dasilva333/airi`.
+
+• **Collision Warnings**:
+  - **Radical Platform Divergence (Flutter + Godot vs Electron + Vue)**: 7n1m4 completely dropped Electron and Vue desktop UI in favor of Flutter, Godot 4 C#, and temporary Electrobun shims. `dasilva333/airi` relies on the desktop Electron shell and Vue 3 renderer; all tamagotchi, Flutter, and Godot changes are completely incompatible.
+  - **Identity Rebrand (`AIRI` ➔ `Anima`, `42dd07e01`)**: Renaming repository namespaces and symbols breaks compatibility with upstream and `dasilva333/airi`.
+  - **Centralized Daemon vs Offline-First Client Architecture**: Moving STMM, chat storage, and session persistence into an external Rust daemon process (with bare-metal Postgres) conflicts with `dasilva333/airi`'s sovereign in-process, offline-first client architecture.
+  - **VitePress Removal (`ec9887cde`, `fd7e3996b`)**: Deleting documentation site tooling conflicts with documentation maintenance.
+
+### 📋 7n1m4 Fork Commits
+- `fd7e3996b` chore: remove vitepress docs site references from config and CI  _(7n1m4, 2026-11-22)_
+- `ec9887cde` chore: remove vitepress docs site, keep MD content  _(7n1m4, 2026-11-22)_
+- `424fb63ac` fix: address port-completion audit findings (Rust backend readiness)  _(7n1m4, 2026-11-22)_
+- `e181035ea` fix: address audit findings across daemon, thin clients and TS server  _(7n1m4, 2026-11-21)_
+- `9f1f8a342` fix: apply code-review findings across daemon + thin clients  _(7n1m4, 2026-11-21)_
+- `42e8f3179` feat: WS protocol DTOs + Flutter chat client + Godot pet (wxp.2/.3/.4)  _(7n1m4, 2026-11-21)_
+- `0d6c2abed` feat: add RPC handlers for STMM, journal, retrieval, cards, sessions (wes.2-.6)  _(7n1m4, 2026-11-21)_
+- `2f62a1c24` feat: daemon chat.send honest persistence, real provider resolution, stop propagation, env setup  _(7n1m4, 2026-11-21)_
+- `0d52e8300` fix: ci-godot-packaging.yml build wrong csproj (AnimaPet not AnimaPet.Tests)  _(7n1m4, 2026-11-21)_
+- `f43a3653d` feat: close wxp-6.4, wxp-4.5, pxg.6 — parity checklist, Godot packaging CI, audit retention  _(7n1m4, 2026-11-21)_
+- `a867d8147` feat: close wxp.1.8, u71.8, wxp.3.2-3.5, wxp.3.7, wxp.4.2, wxp.4.6, wxp.5.1/5.3/5.4, pxg.3/5, u71.6/u71.7  _(7n1m4, 2026-11-21)_
+- `c69e6e91d` docs: add bridge-scope decision (airi-wxp.1.8)  _(7n1m4, 2026-11-21)_
+- `495bd0093` feat: close wxp.1.3, wxp.1.4, wxp.1.7, wxp.2.4, wxp.2.5, wxp.3.1, wxp.4.1, wxp.5.2, u71.6, u71.7  _(7n1m4, 2026-11-21)_
+- `db2cf788c` feat: close wxp.1.5, wxp.2.3, wxp.2.6 — daemon chat service, WS streaming/cancel, client helpers  _(7n1m4, 2026-11-21)_
+- `6c17c95f9` feat: close four beads — ownership tests, golden fixtures, process lifecycle  _(7n1m4, 2026-11-21)_
+- `f2f415f86` docs: record event-lane decision (topic-based pub/sub over WS gateway)  _(7n1m4, 2026-11-21)_
+- `217d0f49e` feat(godot): commit remaining source files + test fixtures  _(7n1m4, 2026-11-21)_
+- `32c5f0e64` feat(godot): pet window + C# WS client (D5 thin codec)  _(7n1m4, 2026-11-21)_
+- `e6b3e201c` feat(daemon): add provider-config/settings/vault RPC surface  _(7n1m4, 2026-11-21)_
+- `1852c3126` docs: ratify client bindings and record 3D-first shipping posture  _(7n1m4, 2026-11-21)_
+- `db6154646` chore(flutter): add pubspec.lock and ignore generated build caches  _(7n1m4, 2026-11-21)_
+- `5347596ba` fix(godot): correct C# scaffold defects found by headless import  _(7n1m4, 2026-11-21)_
+- `ec8b10896` feat(daemon): publish status and presence events over the gateway bus  _(7n1m4, 2026-11-21)_
+- `b911a4393` docs(pivot): keep Electrobun app alive until parity  _(7n1m4, 2026-11-21)_
+- `6e43cbfa1` docs: record pivot research and client-binding decisions  _(7n1m4, 2026-11-21)_
+- `e82f624cd` feat(godot): scaffold on-demand Godot pet renderer  _(7n1m4, 2026-11-21)_
+- `ef65ce853` feat(flutter): scaffold Flutter control and chat client  _(7n1m4, 2026-11-21)_
+- `a7de0edd5` feat(channel): add additive server-initiated event lane  _(7n1m4, 2026-11-21)_
+- `42dd07e01` refactor: rename project identity from AIRI to Anima  _(7n1m4, 2026-11-21)_
+- `ee1fb2faf` fix(settings): derive ConnectionSettings ws:// placeholder from gateway keys  _(7n1m4, 2026-11-21)_
+- `6b86f0c4b` docs: reconcile port docs and record Flutter/Godot pivot decisions  _(7n1m4, 2026-11-21)_
+- `18bcf9185` chore(deps): collapse Electron-driven peer duplicates and reconcile lockfile  _(7n1m4, 2026-11-21)_
+- `5cc364e28` chore(release): remove stale electron-builder packaging and wire hutch  _(7n1m4, 2026-11-21)_
+- `df21d8025` refactor(tamagotchi): retire the Electron shims and in-app Electron bridge  _(7n1m4, 2026-11-21)_
+- `17d155349` refactor(stage-ui): route renderer eventa calls through the Electrobun view context  _(7n1m4, 2026-11-21)_
+- `5e22a4040` feat(tamagotchi): port remaining windows to Electrobun with view-bound RPC  _(7n1m4, 2026-11-21)_
+- `fba2ed077` fix(tamagotchi): port main-process services off the Electron shim  _(7n1m4, 2026-11-21)_
+- `e311f2c9a` fix(deps): align three and drop dead axios override  _(7n1m4, 2026-11-20)_
+- `370c9d0e5` fix(deps): dedupe yaml to restore a single Vite type identity  _(7n1m4, 2026-11-20)_
+- `de1ccdd8c` fix(ci): clear lint backlog and make tests reliable signals  _(7n1m4, 2026-11-20)_
+- `9ca6d36b2` feat(airi-daemon): own core state, expose read-only core.status over the gateway  _(7n1m4, 2026-11-13)_
+- `c474fe0d4` feat(airi-channel): add synchronous gateway client  _(7n1m4, 2026-11-13)_
+- `bd4dfa0e3` bd init: initialize beads issue tracking  _(7n1m4, 2026-11-13)_
+- `cf40ee474` chore(airi-daemon): drop unused AUDIT_FILE_NAME re-export  _(7n1m4, 2026-11-13)_
+- `354085e96` refactor(airi-slint): single load_section/save_section in bridges::mod  _(7n1m4, 2026-11-13)_
+- `c02179ffb` refactor(rust): share the audit-log contract via airi-channel  _(7n1m4, 2026-11-13)_
+- `17b2153f4` refactor(rust): hoist shared slint bridge helpers into airi-core  _(7n1m4, 2026-11-13)_
+- `fd94dbbf4` docs: de-age pivot docs; keep facts topology-focused, not dated  _(7n1m4, 2026-11-13)_
+- `85e9ebae5` fix(server): CSRF origin check; system provider configs never leak secrets  _(7n1m4, 2026-11-13)_
+- `4edd71b06` feat(stage-ui): cross-window reconcile/outbox lease; drop stale etags  _(7n1m4, 2026-11-13)_
+- `b8d3052b8` fix(airi-slint): clear_audit archives the audit log instead of truncating  _(7n1m4, 2026-11-13)_
+- `84fdc9a6d` fix(tamagotchi): collapse boot-time double ApplyGatewayConfig  _(7n1m4, 2026-11-13)_
+- `c36efd88a` fix(tamagotchi): restart on rotation; honest binds; apply errors surface  _(7n1m4, 2026-11-13)_
+- `22508b7e7` fix(stage-ui): no cleartext tokens on LAN; redact authenticate payload  _(7n1m4, 2026-11-13)_
+- `f767e3f9f` feat(stage-ui): replay writes made during the sync import window; bridge-key secrets  _(7n1m4, 2026-11-13)_
+- `3e9c234e7` fix(airi-daemon,airi-channel): dead peers, lockdown races, apply honesty, redactor  _(7n1m4, 2026-11-13)_
+- `be2cef1ac` fix(server): harden PATCH, sync, auth boot and container defaults  _(7n1m4, 2026-11-13)_
+- `eb7a2db60` fix(stage-ui): close sync credential/tombstone/loss gaps  _(7n1m4, 2026-11-13)_
+- `4432921f1` feat(stage-ui): tombstone-aware sync merge — deletions survive cloud sync  _(7n1m4, 2026-11-13)_
+- `acd36b90c` feat(airi-channel): dead-peer TTL reaps silent gateway connections  _(7n1m4, 2026-11-13)_
+- `b33e9cf11` fix(stage-pages): i18n the WebSocket URL description and connection keys  _(7n1m4, 2026-11-13)_
+- `1f7fd57fb` docs: pivot state of affairs; daemon-era gateway manual; catalog keys  _(7n1m4, 2026-11-13)_
+- `774640192` ci: run cargo test --workspace --locked as a gate  _(7n1m4, 2026-11-13)_
+- `dd9504f0c` fix(server): production CORS origin, session cookieCache, fail-fast secret, opt-in PGlite  _(7n1m4, 2026-11-13)_
+- `bbda9175c` docs: under-construction banner; pivot status; Electrobun/runtime fixes  _(7n1m4, 2026-11-13)_
+- `d9895d3ea` feat(stage-ui): derive ws/wss from the daemon TLS flag; close secret-sync leaks  _(7n1m4, 2026-11-13)_
+- `71a1d22e6` feat(stage-tamagotchi): daemon-backed gateway bridge with in-app fallback  _(7n1m4, 2026-11-13)_
+- `65c9ac571` feat(gateway): Rust-canonical control-plane DTOs exported to TS  _(7n1m4, 2026-11-13)_
+- `51ccd7727` chore: untrack dev database cluster and local agent notes (#43) [#43](https://github.com/7n1m4/airi/pull/43) _(ヴィオレット, 2026-11-13)_
+- `c93fe03ca` fix: repo audit hardening pass  _(7n1m4, 2026-11-13)_
+- `90aab36c3` feat(airi-daemon): host the gateway (ws/wss) with a locally minted CA  _(7n1m4, 2026-11-13)_
+- `0adea1c7d` feat(airi-channel): make wire types Rust-canonical and export them to TS  _(7n1m4, 2026-11-13)_
+- `d296550e2` chore: purge stage-pocket (Capacitor) in favor of a unified Rust native app  _(7n1m4, 2026-11-13)_
+- `b246c0456` refactor: excise Capacitor and cap-vite from the workspace  _(7n1m4, 2026-11-13)_
+- `411e968f5` fix(stage-tamagotchi): repair JSDoc mangled by the pre-commit hook  _(7n1m4, 2026-11-13)_
+- `048551d80` feat(stage-tamagotchi): wire the renderer bridge; make main↔view RPC work  _(7n1m4, 2026-11-13)_
+- `d4ed47c24` docs: pivot architecture README and archive stale proposals  _(7n1m4, 2026-11-13)_
+- `7e64d8be4` feat(airi-slint): open the shell windows on the Slint event loop  _(7n1m4, 2026-11-13)_
+- `78cc86955` chore: archive the Qt port docs and delete committed build logs  _(7n1m4, 2026-11-13)_
+- `69ad965d8` fix(stage-tamagotchi): force h3/srxv onto the Bun adapters so WebSocket upgrades work  _(7n1m4, 2026-11-13)_
+- `9d448f3e5` feat(stage-tamagotchi): port the desktop app from Electron to Electrobun 2  _(7n1m4, 2026-11-13)_
+- `466ee4e0d` chore: purge Qt references from the sibling crates' docs  _(7n1m4, 2026-11-13)_
+- `ca7d9bfd5` chore: purge the last Qt artifacts from the tree  _(7n1m4, 2026-11-13)_
+- `1f794f3e3` fix(airi-slint): repair the last bridge defects found by the test suite  _(7n1m4, 2026-11-13)_
+- `78e1be12e` feat(airi-slint): complete the bridge port — all 27 Qt bridges on Slint  _(7n1m4, 2026-11-13)_
+- `3c3384b7b` feat(airi-slint): port the desktop, discord gateway and MCP bridges  _(7n1m4, 2026-11-13)_
+- `1e8a59241` feat(airi-slint): port the remaining bridges and wire them into the module tree  _(7n1m4, 2026-11-13)_
+- `15e975f37` test(airi-slint): fix the settings bridge tests  _(7n1m4, 2026-11-13)_
+- `1031b4b56` feat(airi-slint): port 20 of the Qt bridges to Slint  _(7n1m4, 2026-11-13)_
+- `2adb099bc` chore(airi-slint): drop the Qt QML sources  _(7n1m4, 2026-11-13)_
+- `8f8c09bf0` chore(airi-slint): retarget the Qt port to Slint (rename + spine render seam)  _(7n1m4, 2026-11-13)_
+- `6c28f1a45` chore: move Qt app out of apps/ to the repo root (#41) [#41](https://github.com/7n1m4/airi/pull/41) _(ヴィオレット, 2026-11-13)_
+- `7414774a8` chore: remove Stage-Mate and stage-qt native apps (#40) [#40](https://github.com/7n1m4/airi/pull/40) _(ヴィオレット, 2026-11-12)_
+- `90108072b` fix: post-audit hardening sweep (27 findings) (#39) [#39](https://github.com/7n1m4/airi/pull/39) _(ヴィオレット, 2026-11-12)_
+- `eaab2cdda` wip: some patches  _(7n1m4, 2026-11-12)_
+- `6cb464635` WIP: wave P4a — system-bus unit-failure watch + wake briefing (opt-in)  _(7n1m4, 2026-11-12)_
+- `35efe9d1c` WIP: wave P3 (slice 1) — portal screenshot path  _(7n1m4, 2026-11-12)_
+- `e087df4eb` WIP: wave P2 — AT-SPI screen awareness (opt-in, local-only)  _(7n1m4, 2026-11-12)_
+- `6f4e84a6c` WIP: wave P1 — user-session awareness daemon + Qt surface  _(7n1m4, 2026-11-12)_
+- `3db8b2577` WIP: wave ⑬ — memory wired into chat end-to-end (opt-in)  _(7n1m4, 2026-11-12)_
+- `e906f5b07` WIP: wave ⑪ — module services (memory/speech/hearing/modules/card export)  _(7n1m4, 2026-11-12)_
+- `58fe0f535` WIP: wave ⑩c — settings cuts (onboarding v2, Gemini notice)  _(7n1m4, 2026-11-12)_
+- `eaaab1c78` WIP: wave ⑨ batch — MMD M1, Discord receive, cutover groundwork, default-profile fix  _(7n1m4, 2026-11-11)_
+- `f815caa43` WIP: wave ⑧ batch — wiring wave (backends -> Qt UI), user decisions applied  _(7n1m4, 2026-11-11)_
+- `8a583a785` WIP: wave ⑥ batch — ACP HITL bridge + Agents page, gateway --gateway flag, screen capture (vision slice)  _(7n1m4, 2026-11-10)_
+- `684977f80` WIP: wave ⑤ batch — ACP agents, channel server, Cloud Sync/Plugin Host pages, MCP bridge wired  _(7n1m4, 2026-11-10)_
+- `b12336e42` WIP: wave ④ delegation batch — MCP client, MMD M0, Discord/MCP pages, manifest audit  _(7n1m4, 2026-11-10)_
+- `6e5b8d93e` WIP: AIRI Qt (Rust + Qt Quick) rewrite — P0 through P9 wave ④  _(7n1m4, 2026-11-10)_
+- `631befc03` i18n: fix onboarding untranslated strings by adding missing keys to all locales  _(7n1m4, 2026-11-10)_
+- `41a1e48d8` Merge branch 'feat/stage-qt-native-renderer'  _(7n1m4, 2026-11-10)_
+- `ee8d30aae` feat(stage-qt): native Qt Quick 3D VRM companion renderer (Rust + cxx-qt)  _(7n1m4, 2026-11-09)_
+- `18542d8a9` test(coverage): measure-first pass — root wiring, mock contract, distill + seeding + 3 suites, catalog reconciled (#38) [#38](https://github.com/7n1m4/airi/pull/38) _(ヴィオレット, 2026-11-09)_
+- `c5b1a007e` Merge remote-tracking branch 'origin/main'  _(7n1m4, 2026-11-08)_
+- `266197c27` fix(tests): repair 4 failing test files — libp2p TCP transport, cloud-provider registry in tests, universe isolation, winnow compaction  _(7n1m4, 2026-11-08)_
+- `bd844704d` reconcile: sync fork with upstream/main (wave-based, 16 commits, sovereignty preserved) (#37) [#37](https://github.com/7n1m4/airi/pull/37) _(ヴィオレット, 2026-11-08)_
+- `6a8e381bd` reconcile(wave9): fix stage-tamagotchi renderer build — port upstream components/workers, adopt upstream exports map + zlib node-shim  _(7n1m4, 2026-11-08)_
+- `adb6c94b1` reconcile(wave8): upstream flowmdm (needed by text-to-motion), fork vrmaExporter.test; stage-ui typecheck 0  _(7n1m4, 2026-11-08)_
+- `1317e3f34` reconcile(wave7): fix wave-induced test regressions, port missing assets/providers  _(7n1m4, 2026-11-08)_
+- `f00d10ec6` fix: integrations tsconfig exclude incompatible with root prune (pre-existing TS18003)  _(7n1m4, 2026-11-08)_
+- `6e260b906` reconcile(wave6): stage-pages green — electron-eventa/ui/i18n ports, QRCode+fallback exports, LifetimeProvisioningModal, sovereignty re-applied  _(7n1m4, 2026-11-08)_
+- `afa5004c6` reconcile(wave5c): revert wave-clobbered fork files, port i18n fallback + spine hacker + plugin-protocol assistant:state  _(7n1m4, 2026-11-08)_
+- `fea5f29d7` reconcile(wave5): dep closure + 3-way merges to green stage-ui typecheck  _(7n1m4, 2026-11-08)_
+- `fce4ed7be` reconcile(wave5a): take upstream memory-lifetime.ts (fork delta was console.log->info only)  _(7n1m4, 2026-11-08)_
+- `ace5a37ef` reconcile(wave4): hand-merge 4 both-changed modules (mcp-tool-bridge, query-analyzer, live-session, display-models)  _(7n1m4, 2026-11-08)_
+- `e61067420` reconcile(wave3c): transitive dep closure — 17 more upstream-only modules  _(7n1m4, 2026-11-08)_
+- `fe8dd3709` reconcile(wave3b): port 19 upstream-only dependency modules  _(7n1m4, 2026-11-08)_
+- `9e8345855` reconcile: take upstream providers/types.ts (superset — retains fork's requiresCredentials union)  _(7n1m4, 2026-11-08)_
+- `ceaef0b01` reconcile: port @proj-airi/ui Alert component from upstream (fork-untouched)  _(7n1m4, 2026-11-08)_
+- `d3bd70e4a` reconcile(wave2): auto-port 31 files with trivial fork deltas from upstream  _(7n1m4, 2026-11-08)_
+- `7069d6e0b` reconcile(wave1b): port SettingsThemeHeaderWidget.vue from upstream  _(7n1m4, 2026-11-08)_
+- `547ac1dfc` reconcile(wave1): port 174 fork-untouched files wholesale from upstream/main  _(7n1m4, 2026-11-08)_
+- `242354c39` chore(reconcile): base commit — upstream read-only rule override + Workstream A fixes  _(7n1m4, 2026-11-08)_
+- `9598e61e5` chore: purge .omp/plans directory  _(7n1m4, 2026-11-08)_
+- `93d7ea41d` fix: resolve 4 pre-existing typecheck errors (#36) [#36](https://github.com/7n1m4/airi/pull/36) _(ヴィオレット, 2026-11-08)_
+- `9f7066728` fix(providers): sync keyless lane with 2026-11-08 CI smoke (#35) [#35](https://github.com/7n1m4/airi/pull/35) _(anlmabot[bot], 2026-11-08)_
+- `ec125cde3` feat(cloudflare): wire cloud adapter registration into transport setup (#32) [#32](https://github.com/7n1m4/airi/pull/32) _(ヴィオレット, 2026-11-08)_
+- `6d75266c6` feat(upstream): cherry-picks batch 1 (#33) [#33](https://github.com/7n1m4/airi/pull/33) _(ヴィオレット, 2026-11-08)_
+- `e6411000a` feat(integrations): oh-my-pi AIRI bridge + server-runtime routing fix (#34) [#34](https://github.com/7n1m4/airi/pull/34) _(ヴィオレット, 2026-11-08)_
+- `66a1b0b79` feat(nap-chat): consolidate recap handling in coordinator and store (#31) [#31](https://github.com/7n1m4/airi/pull/31) _(ヴィオレット, 2026-11-02)_
+- `54c66eb28` test(transport): harden sovereignty gate TDD cases (phase 5) (#30) [#30](https://github.com/7n1m4/airi/pull/30) _(ヴィオレット, 2026-11-02)_
+- `1245bcbda` feat(cloudflare): restore minimal pluggable cloud shims behind TransportAdapter seam (phase 6) (#29) [#29](https://github.com/7n1m4/airi/pull/29) _(ヴィオレット, 2026-11-02)_
+- `40449955a` fix(transport): preserve sender/timestamp in libp2p adapter (upstream alignment) (#28) [#28](https://github.com/7n1m4/airi/pull/28) _(ヴィオレット, 2026-11-02)_
+- `38d62b810` feat(sandbox): implement sandbox subsystem (issue #26) (#27) [#26](https://github.com/7n1m4/airi/pull/26) _(ヴィオレット, 2026-11-02)_
+- `b4ece773c` feat: upstream contract alignment — peers, cadence, cloudflare, stickers, sandbox, perf/tracer, compaction (#25) [#25](https://github.com/7n1m4/airi/pull/25) _(ヴィオレット, 2026-10-28)_
+- `aaa97fd7e` feat(transport): align seam with upstream + port embassy-inbox/MessagingFriends (#23) [#23](https://github.com/7n1m4/airi/pull/23) _(ヴィオレット, 2026-10-28)_
+- `edd6c8ba2` feat(stage-ui): unify nap-chat substrate onto upstream design (#22) [#22](https://github.com/7n1m4/airi/pull/22) _(ヴィオレット, 2026-10-28)_
+- `0ccf2977c` Merge remote-tracking branch 'origin/main'  _(vi, 2026-10-27)_
+- `982fc5168` feat(stage-ui): adopt peers repo + store (Phase 6 PR 2) (#21) [#21](https://github.com/7n1m4/airi/pull/21) _(ヴィオレット, 2026-10-27)_
+- `3d3d5e0bd` feat(acp): add ACP agent support (main + rpc + builtin tool)  _(vi, 2026-10-27)_
+- `5cb002fd1` ci: run monorepo verification on a daily schedule instead of every commit/PR  _(7n1m4, 2026-10-24)_
+- `4364be802` feat(cross-wan): stand up a three-runner libp2p mesh across the WAN (#20) [#20](https://github.com/7n1m4/airi/pull/20) _(anlmabot[bot], 2026-10-24)_
+- `d0c369a78` ci: temporarily disable monorepo verification (runs locally)  _(7n1m4, 2026-10-21)_
+- `190d13c98` Merge pull request #15 from anlmalabs/feat/webrtc-stun-ci [#15](https://github.com/7n1m4/airi/pull/15) _(ヴィオレット, 2026-10-21)_
+- `3c6e9b043` feat(libp2p): add public STUN to WebRTC transport + build addon in CI  _(7n1m4, 2026-10-21)_
+- `db1761354` ci: add cross-WAN P2P harness workflow (Phase 5, hosted runners only)  _(7n1m4, 2026-10-21)_
+- `0e6dba7b9` Merge pull request #13 from anlmalabs/feat/companion-publish-via-transport-adapter [#13](https://github.com/7n1m4/airi/pull/13) _(ヴィオレット, 2026-10-21)_
+- `15e829065` refactor(agentic): route companion share publishing through TransportAdapter (Phase 4 PR 3a)  _(7n1m4, 2026-10-21)_
+- `5b3d72360` Merge pull request #12 from anlmalabs/feat/transport-adapter-registry-impl [#12](https://github.com/7n1m4/airi/pull/12) _(ヴィオレット, 2026-10-21)_
+- `15b857798` feat(stage-tamagotchi): add TransportAdapter registry impl + libp2p adapter factory (Phase 4 PR 2)  _(7n1m4, 2026-10-21)_
+- `c0496d747` Merge pull request #11 from anlmalabs/feat/transport-adapter-seam-contract [#11](https://github.com/7n1m4/airi/pull/11) _(ヴィオレット, 2026-10-21)_
+- `2bd4540f3` feat(stage-shared): add TransportAdapter seam contract + registry interface (Phase 4)  _(7n1m4, 2026-10-21)_
+- `3efe6a4b8` chore: stop tracking tsbuildinfo build artifact  _(vi, 2026-10-20)_
+- `5902b29b9` test: tolerate cross-engine float drift; scope browser test and audit parsing  _(vi, 2026-10-20)_
+- `f4a39b52c` fix: green repo typecheck — vue ambient shims and tsconfig input resolution  _(vi, 2026-10-20)_
+- `b82018c85` fix: stop libp2p websockets teardown from hanging on Bun  _(vi, 2026-10-20)_
+- `669056c8b` fix: clear stale nextEligibleAtMs on pacing close, and fix 5 pre-existing test failures  _(vi, 2026-10-20)_
+- `a834326c5` fix: resolve 77 stage-ui typecheck errors without casts  _(vi, 2026-10-20)_
+- `4c1b7da0b` fix: remove duplicated test block in agentic-intentions.test.ts (syntax error)  _(vi, 2026-10-20)_
+- `cb5c40561` chore: improve coverage batch 9 (audio, consciousness, presence, airi-card, modules/index, providers/helpers, use-model-preload)  _(vi, 2026-10-20)_
+- `05056fef3` chore: improve coverage batch 8 (turn-pacing-coordinator, audio, consciousness, settings-catalog, memory-sentinel, color-from-element, entity-ledger, faculty-defaults, presence)  _(vi, 2026-10-20)_
+- `f351fabbc` chore: improve coverage batch 7 (turn-pacing-coordinator, audio, consciousness, memory-sentinel, color-from-element, entity-ledger, settings-catalog, free-ai-catalog, presence, faculty-defaults, airi-card)  _(vi, 2026-10-18)_
+- `2c71ecaa1` chore: improve coverage batch 6 (turn-pacing-coordinator, audio, consciousness, settings-catalog, memory-sentinel, color-from-element, entity-ledger)  _(vi, 2026-10-18)_
+- `8efda29a8` chore: improve coverage batch 5 (turn-pacing-coordinator, audio, consciousness, free-ai-catalog, presence, memory-sentinel, color-from-element, vrmaBuilder, entity-ledger, settings-catalog)  _(vi, 2026-10-18)_
+- `7e7106661` chore: improve coverage batch 4 (turn-pacing-coordinator, audio, consciousness, free-ai-catalog, presence)  _(vi, 2026-10-18)_
+- `5cc4281ce` chore: improve coverage batch 3 (settings-catalog, free-ai-catalog, presence, faculty-defaults, memory-sentinel, color-from-element, vrmaBuilder, entity-ledger, text-journal)  _(vi, 2026-10-18)_
+- `12deeec58` chore: improve coverage batch 2 (echo-chips, turn-pacing-coordinator, audio, selectors/config, consciousness, memory-sentinel, color-from-element, vrmaBuilder, entity-ledger, use-inference-status)  _(vi, 2026-10-18)_
+- `d631f9c8f` chore: improve coverage batch (settings-catalog, transcription, echo-chips, text-journal, turn-pacing-coordinator, tool-schema, audio, auth, local-engines, consciousness)  _(vi, 2026-10-18)_
+- `b325ddeec` chore: phase 2 tests batch 7 (7 files: use-inference-status, constants/index, consciousness, selectors/config, normalize-plan-actions, and others)  _(vi, 2026-10-18)_
+- `7d2b10f05` chore: phase 2 tests batch 6 (10 files: faculty-defaults, echo-chips, presence, live2d, text-journal, notebook, pacing/index, providers/types, and others)  _(vi, 2026-10-18)_
+- `005b877bf` chore: phase 2 tests batch 5 (12 files: backup, configurator, airi-card, text-journal, event-handler-spark-notify, local-engines, speech registry, audio, characters, auth, and others)  _(vi, 2026-10-18)_
+- `56189936c` chore: phase 2 tests batch 4 (15 files: ios-audio-unmute, atmosphere, control-customizer, auth, playback-events, color-from-element, character-media-resolver, turn-pacing-coordinator, tool-schema, validators/run, inject, theme, voices, free-ai-catalog, gaming-module-factory)  _(vi, 2026-10-18)_
+- `11b2498e5` chore: phase 2 tests batch 3 (plugin-host-capabilities, artistry, metadata, emotions, api, memory-sentinel, aliyun/utils, zod/index, arcade/profiles)  _(vi, 2026-10-18)_
+- `9860854f7` chore: phase 2 tests batch 2 (proactivity-telemetry, gaming-factorio, chat-local, settings-search-index, use-build-info, vrmaBuilder, entity-ledger)  _(vi, 2026-10-18)_
+- `01ba5c148` chore: phase 2 tests batch (flowmdm/constants, marketplaces, use-card-synthesis, elevenlabs list-models, settings-catalog, transcription, and others) + typecheck fixes  _(vi, 2026-10-18)_
+- `68f5381b1` fix: revert accidental kilo arrow-paren change; remove stray cov.txt artifact  _(vi, 2026-10-18)_
+- `5ec28d9ef` fix: migrate zod imports to default for Node 26 Vite SSR interop  _(vi, 2026-10-18)_
+- `98eaccfb4` chore: phase 2 tests (diff-utils, vrmaExporter) + fixes  _(vi, 2026-10-18)_
+- `df0d6e7de` chore: phase 2 test additions (stream, tts, vrmaSchema, use-number-string, llm-json-interceptor, download) + fixes  _(vi, 2026-10-18)_
+- `c45e5f7a7` chore: wire coverage ratchet + phase 1/2 test additions  _(vi, 2026-10-18)_
+- `4217d8566` fix: regenerate pnpm-lock.yaml for reka-ui catalog  _(vi, 2026-10-18)_
+- `426b3f59c` fix: typecheck keyless providers smoke script  _(vi, 2026-10-18)_
+- `ef7727133` Merge remote-tracking branch 'origin/main'  _(vi, 2026-10-18)_
+- `eb7328749` wip: local changes + ci smoke test  _(vi, 2026-10-18)_
+- `de5972f04` Merge pull request #7 from 7n1m4/feat/agentic-os-companion-nap-chat [#7](https://github.com/7n1m4/airi/pull/7) _(ヴィオレット, 2026-10-17)_
+- `03b254a45` chore: take the repo to zero lint errors, and say why in one place  _(vi, 2026-10-17)_
+- `f81a5fa22` fix(scripts): restore sweep-damaged regexes and drop dotenv from a POC  _(vi, 2026-10-17)_
+- `cb4bc18c1` feat(agentic): nap-chat hardens accept idempotency, and heals type errors  _(vi, 2026-10-17)_
+- `bff46b024` feat(companion): nap-chat memory write-back + one recap on return  _(vi, 2026-10-14)_
+- `76d3d82b3` feat(companion): directed two-party session with fail-closed model gate  _(vi, 2026-10-14)_
+- `58fb194ed` feat(libp2p): nap-chat negotiation contract + pairing consent  _(vi, 2026-10-14)_
+- `f7bd4f2da` feat(agentic): nap state derived from canonical presence  _(vi, 2026-10-14)_
+- `ba7a17f7a` refactor(presence): sole owner of the idle signal + pluggable providers  _(vi, 2026-10-14)_
+- `5295e9643` Merge pull request #6 from 7n1m4/feat/libp2p-local-mesh-foundation [#6](https://github.com/7n1m4/airi/pull/6) _(ヴィオレット, 2026-10-13)_
+- `38f45ac6f` feat(agentic-os): autonomous companion behaviour on the libp2p mesh  _(vi, 2026-10-13)_
+- `4f5436aa8` chore(ci): drop the autofix.ci workflow that has never once succeeded  _(vi, 2026-10-13)_
+- `cc0d55f7d` fix(libp2p): unbreak ten dead store actions and lock the mesh behaviour in tests  _(vi, 2026-10-13)_
+- `34c337b0f` fix(libp2p): stop a static webrtc import from killing the app at boot  _(vi, 2026-10-13)_
+- `9a7746ffd` chore: ignore tsbuildinfo files with a config-name infix  _(vi, 2026-10-12)_
+- `e8918d348` fix(libp2p): make the mesh settings page compile and read one config  _(vi, 2026-10-12)_
+- `5850d08e1` fix(libp2p): stop the settings page restarting the node in a loop  _(vi, 2026-10-12)_
+- `e6988a6c4` fix(libp2p): harden identity storage, pairing and node lifecycle  _(vi, 2026-10-12)_
+- `670f33fa9` fix(libp2p): close the shared config contract and drop the dead event channel  _(vi, 2026-10-12)_
+- `ba3f31ff1` chore(libp2p): declare @multiformats/multiaddr and pin the era-2 graph  _(vi, 2026-10-12)_
+- `2a1f1ad36` fix(libp2p): type mesh transports correctly and drop mDNS from the set  _(vi, 2026-10-12)_
+- `1f9cbd4c9` fix(libp2p): deliver mesh events through eventa instead of dead transports  _(vi, 2026-10-12)_
+- `dc42db066` feat(libp2p): complete pairing over the wire and paired-device management  _(vi, 2026-10-12)_
+- `e71c15ac5` fix(libp2p): pin era-2 dependency graph and repair node API usage  _(vi, 2026-10-12)_
+- `4f4ff53d3` feat(libp2p): add local mesh networking, identity, and pairing  _(vi, 2026-10-11)_
+- `cacc0cbc6` Phase 1: Purge all Cloudflare infrastructure  _(ヴィオレット, 2026-10-09)_
+- `2c549bfb1` fix(ci): resolve typecheck and test failures after Cloudflare purge  _(vi, 2026-10-09)_
+- `a219cfa97` chore(i18n): remove Cloudflare keys from all locale files and clean up settings  _(vi, 2026-10-09)_
+- `fb7b8b000` refactor(discord): remove Cloudflare edge relay, OAuth, and vault handlers  _(vi, 2026-10-09)_
+- `de45bc2ee` chore(cloudflare): delete Cloudflare provider, stores, settings, and dialogs  _(vi, 2026-10-09)_
+- `5d870d207` test: add LanLan Free and Kilo provider tests  _(vi, 2026-10-09)_
+- `49eb36c8e` chore: update pnpm-lock.yaml from post-merge install  _(vi, 2026-10-09)_
+- `555e3b605` lint(entity-ledger): fix regex escaping from nano-staged  _(vi, 2026-10-09)_
+- `e72d8280f` fix(onboarding-v3): add missing apiKey computed for connection test  _(vi, 2026-10-09)_
+- `e065e2bc4` Merge dasilva333/airi:main into 7n1m4/airi (preserving local LanLan Free & Kilo zero-setup chat providers)  _(vi, 2026-10-09)_
+- `a93f0b887` chore: sync pnpm-lock.yaml after dependency prune  _(Richard Pinedo, 2026-10-08)_
+- `0d30f3d65` chore(release): sequence macOS packaging targets and update release notes  _(Richard Pinedo, 2026-10-08)_
+- `47f053ede` chore(release): bump version to 0.9.37-stable.20261008 (Build 40)  _(Richard Pinedo, 2026-10-08)_
+- `2ba63e467` fix(stage-shared): make useLocalStorageManualReset reset to initial value (#2872) [#2872](https://github.com/7n1m4/airi/pull/2872) _(Richard Pinedo, 2026-10-08)_
+- `c271e48dd` feat(stickers): support custom sticker upload and add Lupin reaction stickers  _(Richard Pinedo, 2026-10-08)_
+- `2d57e81a2` feat(chat): render inline reaction stickers and scope directives to phase 1  _(Richard Pinedo, 2026-10-08)_
+- `a337e3c39` feat(stage-pages): cache and reuse primed recurrent state in persona foundry taste-test  _(Richard Pinedo, 2026-10-07)_
+- `f85fa158c` feat(foundry): add companion distillation picker, 4-tier depth matrix, and dynamic theming  _(Richard Pinedo, 2026-10-07)_
+- `83a975bcd` docs(radar): record squatted PRs #2846 and #2842 in upstream radar [#2846](https://github.com/7n1m4/airi/pull/2846) _(Richard Pinedo, 2026-10-07)_
+- `1e6a17c7c` feat(providers,i18n): add Opper provider (#2842) and quote YAML booleans (#2846) [#2842](https://github.com/7n1m4/airi/pull/2842) _(Richard Pinedo, 2026-10-07)_
+- `127bfcde2` feat(search): migrate local embedder to EmbeddingGemma 2 q4 with title-aware prefixes  _(Richard Pinedo, 2026-10-07)_
+- `c4219e81d` docs(rwkv): specify state cartridge export & package spec v2 zip bundle integration  _(Richard Pinedo, 2026-10-07)_
+- `3faae7cbf` feat(inference): wire rwkv state cartridge and zero-prompt runtime pipeline  _(Richard Pinedo, 2026-10-07)_
+- `f9c9d7efe` feat(foundry): add Sylvia preset and dynamic in-situ recurrent conditioning timeout  _(Richard Pinedo, 2026-10-06)_
+- `3433db2c4` feat(card): implement prefix-cache aligned character sticker directives and UI  _(Richard Pinedo, 2026-10-06)_
+- `358048021` feat(foundry): integrate Phase 3 runtime state cartridge engine and in-situ distillation  _(Richard Pinedo, 2026-10-06)_
+- `16d3d4b5b` docs(stickers): refresh sticker system specification with prefix-cache alignment  _(Richard Pinedo, 2026-10-06)_
+- `600eaf80a` feat(foundry): introduce 4-step RWKV Persona Foundry wizard and state cartridge schema  _(Richard Pinedo, 2026-10-06)_
+- `005db6e43` docs(rwkv): design Persona Foundry & Character State Cartridges with cleanroom benchmarks  _(Richard Pinedo, 2026-10-06)_
+- `789eaccf1` style(stage-pages): tighten sub-nav padding and spacing in Acting and Cognition tabs  _(Richard Pinedo, 2026-10-06)_
+- `12e60fef0` feat(stage-ui): add session media scrubbing and invariant test suites (#2788, #2797) [#2788](https://github.com/7n1m4/airi/pull/2788) _(Richard Pinedo, 2026-10-06)_
+- `1c8b5618b` docs(radar): record accepted upstream PR 2821 remote MCP over streamable HTTP  _(Richard Pinedo, 2026-10-06)_
+- `720f6dbd0` feat(stage-tamagotchi): support remote MCP servers over streamable HTTP (#2821) [#2821](https://github.com/7n1m4/airi/pull/2821) _(Richard Pinedo, 2026-10-06)_
+- `6ad14d864` refactor(stage-pages): decompose Acting tab and add dedicated Idling segment  _(Richard Pinedo, 2026-10-06)_
+- `ae0637fcf` docs(radar): record accepted upstream PRs 2797, 2788, 2826, and 2824  _(Richard Pinedo, 2026-10-06)_
+- `7c0c4ba6e` docs(roadmap): audit pending catalog against shipped features and fix(tamagotchi): move once() wrapper to module level (#2824) [#2824](https://github.com/7n1m4/airi/pull/2824) _(Richard Pinedo, 2026-10-06)_
+- `bd15dd4c1` fix(tamagotchi): set isFileClosed in finally block so flag is always set on close (#2826) [#2826](https://github.com/7n1m4/airi/pull/2826) _(Richard Pinedo, 2026-10-06)_
+- `1d304ef0c` fix(stage-tamagotchi): keep image data out of journal tool results (#2788) [#2788](https://github.com/7n1m4/airi/pull/2788) _(Richard Pinedo, 2026-10-06)_
+- `0ea5e3ffb` fix(stage-ui): highlight tilde code fences (#2797) [#2797](https://github.com/7n1m4/airi/pull/2797) _(Richard Pinedo, 2026-10-06)_
+- `154c51367` fix(settings): eliminate router transition deadlock and optimize card editor load time  _(Richard Pinedo, 2026-10-06)_
+- `246ec630b` feat(plugins): clean up dormant stubs, relocate claude-code integration, and propose plugin ecosystem architecture  _(Richard Pinedo, 2026-10-05)_
+- `97e616dec` fix(ci): resolve stage-web frontend build OOM, pacing cache race, and Wayland smoke assertion  _(Richard Pinedo, 2026-10-05)_
+- `55127d876` chore(radar): add PRs #2541, #2290, and #2120 to upstream tracker watchlist [#2541](https://github.com/7n1m4/airi/pull/2541) _(Richard Pinedo, 2026-10-05)_
+- `9213412fd` feat(stickers): integrate emotion stickers library and dual in-chat/stage viewport slappers  _(Richard Pinedo, 2026-10-05)_
+- `01c44aae0` feat(web-rwkv): restore quantization via offline prefab pipeline and Hugging Face prefabs  _(Richard Pinedo, 2026-10-05)_
+- `db7a940ed` feat(web-rwkv): expand RWKV-7 G1 multi-model support, layer quantization, and benchmark playground  _(Richard Pinedo, 2026-10-05)_
+- `40653e94d` feat(stage-ui): add dynamic emotional intensity and prompt token reverse-extractor to autonomous cues  _(Richard Pinedo, 2026-10-04)_
+- `3ca54999c` fix(stage-ui): synchronize autonomous cues with spoken audio and guard vrm motion cues  _(Richard Pinedo, 2026-10-04)_
+- `5557373eb` docs(radar): log upstream sync briefing and mark cherry-picked PRs (#2609, #2286, #2369) [#2609](https://github.com/7n1m4/airi/pull/2609) _(Richard Pinedo, 2026-10-04)_
+- `4a41696a2` fix(stage-ui): restore VRM and MMD lighting orbit, update warm defaults, and streamline FPS setting  _(Richard Pinedo, 2026-10-04)_
+- `75299afd3` fix(pipelines-audio): preserve grapheme clusters in TTS chunks (#2369) [#2369](https://github.com/7n1m4/airi/pull/2369) _(Richard Pinedo, 2026-10-04)_
+- `e9bee78ad` feat(stage-ui-three): add a VRM frame rate limit (#2609) [#2609](https://github.com/7n1m4/airi/pull/2609) _(Richard Pinedo, 2026-10-04)_
+- `fe4689404` fix(stage-ui): cancel animation frames and remove drag listeners on unmount (#2286) [#2286](https://github.com/7n1m4/airi/pull/2286) _(Richard Pinedo, 2026-10-04)_
+- `027635b67` feat(system-one,stage-tamagotchi): track inference tokens by provider and revamp usage stats card  _(Richard Pinedo, 2026-10-04)_
+- `08c33790a` feat(acting): add auto-cues pitch to emotion studio, filter stride noise, and remove stage gate  _(Richard Pinedo, 2026-10-04)_
+- `b9ae67f54` fix(stage-ui,stage-tamagotchi): persist markSetupSkipped on onboarding dismissal  _(Richard Pinedo, 2026-10-03)_
+- `691e2845e` feat(stage-tamagotchi): replace rehearsal auto-cues checkbox with Checkbox toggle bound to card state  _(Richard Pinedo, 2026-10-03)_
+- `68665fe83` feat(stage-ui,stage-tamagotchi): decompose autonomous cues composable and wire live chat streaming pipeline  _(Richard Pinedo, 2026-10-03)_
+- `cde1f160e` feat(stage-ui,stage-pages): integrate character cue allowlist, autonomous cues, and refresh acting tabs  _(Richard Pinedo, 2026-10-03)_
+- `98f6c77c3` feat(character): unify avatar capabilities into expressionCapabilities and motionCapabilities  _(Richard Pinedo, 2026-10-03)_
+- `1a614c03e` perf(stage-tamagotchi): optimize desktop package bundling and exclude unused dependencies (#2613) [#2613](https://github.com/7n1m4/airi/pull/2613) _(Richard Pinedo, 2026-10-03)_
+- `daf39ceb5` perf(stage-ui-three,stage-ui-mmd): eliminate layout thrashing in getHeadPose and gaze (#2608) [#2608](https://github.com/7n1m4/airi/pull/2608) _(Richard Pinedo, 2026-10-03)_
+- `ad9738883` feat(tier2): hold-release cues on slice audio, lipsync wiring, curated filter  _(Richard Pinedo, 2026-10-03)_
+- `07e79d8e4` feat(tier2): rehearsal phases A-C, whitelist bake, finish handoff  _(Richard Pinedo, 2026-10-02)_
+- `679d2653a` feat(stage-tamagotchi): add tray-only app icon setting (#2700) [#2700](https://github.com/7n1m4/airi/pull/2700) _(Richard Pinedo, 2026-10-02)_
+- `8e9715c4f` fix(inference): extend attention guard load timeout to 1h and verify moondream weight shards in cache  _(Richard Pinedo, 2026-10-02)_
+- `64307783f` fix(stage-ui): clarify animation toggle states (#2740) [#2740](https://github.com/7n1m4/airi/pull/2740) _(Richard Pinedo, 2026-10-02)_
+- `ed83d77a0` feat(rehearsal): Phase B System1 toggle with provider badge  _(Richard Pinedo, 2026-10-02)_
+- `f8ee93174` feat(rehearsal): inline stage column, curation redirects  _(Richard Pinedo, 2026-10-02)_
+- `e2048d78b` feat(emotions): retire legacy curation entries, route to studio  _(Richard Pinedo, 2026-10-01)_
+- `b30b4878b` feat(emotions): reactive template union, persona fix, Enhance formula  _(Richard Pinedo, 2026-10-01)_
+- `393e94784` feat(emotions): Verify table, Keep toggles, AVIF art, footer fixes  _(Richard Pinedo, 2026-10-01)_
+- `c663d77e8` feat(emotions): guided Name/Verify steps, motions inventory, picker override  _(Richard Pinedo, 2026-10-01)_
+- `262b3c76d` feat(emotions): guided Meet step, face framing, diagnostics, guide art  _(Richard Pinedo, 2026-10-01)_
+- `8f3ac1947` feat(emotions): extract EmotionCalibrationStudio, add standalone emotions route  _(Richard Pinedo, 2026-10-01)_
+- `8687ce696` docs(release): unify Linux CI dispatch and release verification across Mac and Windows  _(Richard Pinedo, 2026-10-01)_
+- `430e5fbe6` fix(ci): default ozone-platform-hint to auto and refine X11 smoke check  _(Richard Pinedo, 2026-10-01)_
+- `4a55ed174` ci(scripts): add ci:status helper to monitor workflow runs and release assets  _(Richard Pinedo, 2026-10-01)_
+- `5ee930af6` fix(ci): increase build-test memory limit and skip redundant electron-vite build during smoke test  _(Richard Pinedo, 2026-10-01)_
+- `3edbace56` fix(ci): declare stage-edge bundle-code in turbo outputs and provision electron binary in ci.yml  _(Richard Pinedo, 2026-10-01)_
+- `1acc5c2db` ci(workflows): normalize action taxonomy, expand linux release builds, and retire docker  _(Richard Pinedo, 2026-10-01)_
+- `7e4ef6e1f` fix(turbo): declare i18n dist-lite as build output for cache restore  _(Richard Pinedo, 2026-10-01)_
+- `1e6866492` ci(electron): provision binary via verified curl download instead of rebuild  _(Richard Pinedo, 2026-10-01)_
+- `757e59bd2` ci(release): ship linux x64 only, drop arm64 target  _(Richard Pinedo, 2026-10-01)_
+- `2dedd0dd9` fix(docker): raise node heap for stage-web bundle build  _(Richard Pinedo, 2026-10-01)_
+- `a57396a1d` docs(release): archive v0.9.36-stable.20261001 release notes  _(Richard Pinedo, 2026-10-01)_
+- `014b78d61` chore(release): bump version to 0.9.36-stable.20261001 (Build 39)  _(Richard Pinedo, 2026-10-01)_
+- `c210d63dd` chore(upstream-radar): track upstream delta b40e3e87..2444e92c  _(Richard Pinedo, 2026-10-01)_
+- `a07a393f1` fix(onboarding-v3): polish presence and memory capability popover copy  _(Richard Pinedo, 2026-10-01)_
+- `ae5759cbb` fix(inference): move Laya System-1 off main thread into worker  _(Richard Pinedo, 2026-10-01)_
+- `6c70b74c1` feat(onboarding-v3): rebrand minimalist archetype, prune physical vessel step, and display total steps  _(Richard Pinedo, 2026-10-01)_
+- `6a378d25d` fix(card,onboarding): normalize card version on save and refine onboarding capability popovers  _(Richard Pinedo, 2026-10-01)_
+- `bee8706f7` refactor(settings-providers): rename transcription category label to hearing  _(Richard Pinedo, 2026-10-01)_
+- `6f3c7f5b9` ci(electron): add repair forensics to ensure-electron guard  _(Richard Pinedo, 2026-10-01)_
+- `402a1fd5f` feat(onboarding-v3): redesign step-experience cards with capability chips and hover popovers  _(Richard Pinedo, 2026-10-01)_
+- `02b19167d` feat(onboarding): complete locale parity and refresh v3 docs and release notes  _(Richard Pinedo, 2026-10-01)_
+- `f3e6c0e92` ci(smoke): fail-fast electron verify, pre-build diagnostics, accurate step names  _(Richard Pinedo, 2026-10-01)_
+- `50760f82c` ci(release): trim tamagotchi release to linux-only targets  _(Richard Pinedo, 2026-10-01)_
+- `6cd4653c9` fix(tests): sync chat mocks with standalone buildSystemPrompt and pin salience force-disable contract  _(Richard Pinedo, 2026-10-01)_
+- `2f89d89da` feat(stage-tamagotchi): implement 3D levitating flipping card loader in splash screen  _(Richard Pinedo, 2026-09-30)_
+- `f1f7b9145` feat(stage-pages): add character wizard 3-way modal and dedicated card import hub  _(Richard Pinedo, 2026-09-30)_
+- `cb08b1836` fix(artistry): harden image_journal tool parameter resolution and inject prompt instructions  _(Richard Pinedo, 2026-09-30)_
+- `339488281` feat(stage-pages): add Free AI 3-way modal to settings quick access  _(Richard Pinedo, 2026-09-30)_
+- `23e290efb` refactor(stage-ui): unify proactivity and screen watching onboarding steps  _(Richard Pinedo, 2026-09-30)_
+- `2dafbea62` fix(stage-ui): fine-tune avatar expression calibration and gate internal morphs  _(Richard Pinedo, 2026-09-30)_
+- `ba6eb42f9` feat(providers): support Cloudflare Workers AI vision models across onboarding and settings  _(Richard Pinedo, 2026-09-30)_
+- `174e4119d` fix(desktop): explicitly enforce document.title in onboarding-v3 page  _(Richard Pinedo, 2026-09-30)_
+- `371482e2c` fix(ci): scope electron rebuild to declaring importer  _(Richard Pinedo, 2026-09-30)_
+- `abe55ed86` fix(ci): unblock typecheck, chat queue tests, and histoire story build  _(Richard Pinedo, 2026-09-30)_
+- `d59dd819b` fix(ci): split NODE_OPTIONS stack flag and defer lifecycle scripts in workflows  _(Richard Pinedo, 2026-09-30)_
+- `a5225737c` docs(captions): synthesize upstream PR 2657 presence bubble with tethered captions & update upstream radar  _(Richard Pinedo, 2026-09-30)_
+- `300ace0c5` fix(desktop): set window title to AIRI - Companion Wizard for onboarding routes  _(Richard Pinedo, 2026-09-30)_
+- `4ccd32987` fix(onboarding-v3): resilient cloudflare oauth auto-refresh and consciousness dialogue simulator  _(Richard Pinedo, 2026-09-30)_
+- `d9f9c0b9f` docs: rename attention ecology proposal to design spec and enrich vision skill  _(Richard Pinedo, 2026-09-30)_
+- `c91c11ff0` feat(settings): add local voice engine quick picker and improve onboarding HF token validation  _(Richard Pinedo, 2026-09-30)_
+- `7d2e3122e` fix(system1): resolve laya fp16 selection and graph fusion crash, add webgpu toggle  _(Richard Pinedo, 2026-09-30)_
+- `3b1eb9a4b` fix(memory): peel leading grammatical words from sentence-start proper noun extractions  _(Richard Pinedo, 2026-09-30)_
+- `2bb42e71a` feat(mindmap): add overview view and decompose knowledge graph dashboard into shared component  _(Richard Pinedo, 2026-09-30)_
+- `0be9e59fe` feat(arcade): upgrade cleanroom replay visualizer with accumulated board and half-block renderer  _(Richard Pinedo, 2026-09-30)_
+- `35fa3d256` feat(arcade): implement diffUtils perceptual primitives, 2-tier architecture, and cleanroom replay harness  _(Richard Pinedo, 2026-09-30)_
+- `23db28574` fix(stage): honor persisted hidden intent across splash dismiss and reload  _(Richard Pinedo, 2026-09-29)_
+- `7df5756f8` perf(diagnostics): disable periodic memory sentinel probe and sensor benchmark logs  _(Richard Pinedo, 2026-09-29)_
+- `c357f0c5d` feat(arcade): add 80x40 grid diff collector and generic state extractor synthesis  _(Richard Pinedo, 2026-09-29)_
+- `d0fb27668` feat(arcade): preserve game instance across calibration review and add strategy synthesizer  _(Richard Pinedo, 2026-09-29)_
+- `74f2b3c1b` fix(arcade): expand calibration viewport to full 4:3 CRT frame and preserve bundle launch commands  _(Richard Pinedo, 2026-09-29)_
+- `9c8a36179` feat(arcade): add pre-flight provisioning sheet, 15s calibration view, and telemetry collector  _(Richard Pinedo, 2026-09-29)_
+- `a1c351edf` feat(stage-tamagotchi): enable zero-click auto-close on ready and disable startup DevTools  _(Richard Pinedo, 2026-09-29)_
+- `aebcce4c5` feat(stage-tamagotchi): synchronize actor stage model mounting with startup splash  _(Richard Pinedo, 2026-09-29)_
+- `604be3066` feat(stage-tamagotchi): implement standalone MPA splash entry point and debug tooling  _(Richard Pinedo, 2026-09-29)_
+- `31daefd11` fix(stage-tamagotchi): optimize startup splash initialization and state relay  _(Richard Pinedo, 2026-09-29)_
+- `493a2f9cf` chore(deps): purge duckdb and orphaned workspace dependencies  _(Richard Pinedo, 2026-09-29)_
+- `ab1e295ec` fix(scripts): ignore onnxruntime-node build and add install_airi.sh  _(Richard Pinedo, 2026-09-29)_
+- `572df75ca` feat(stage): add splash screen renderer, boot step lifecycle & text-only model guard  _(Richard Pinedo, 2026-09-29)_
+- `987d59778` feat(stage): add splash window manager, lazy actor stage & milestone IPC  _(Richard Pinedo, 2026-09-29)_
+- `e3f5aa638` feat(stage): add startup resources store, test suite & coordinated splash design spec  _(Richard Pinedo, 2026-09-29)_
+- `2223361c3` feat(arcade): add full-screen arcade hub with 6-facet filtering and classified catalog  _(Richard Pinedo, 2026-09-29)_
+- `5bae041cd` feat(arcade): introduce studio types, acquired knowledge store, and decoupled engines  _(Richard Pinedo, 2026-09-29)_
+- `fad8fdd0a` feat(arcade): document 5-stage guided studio architecture and add catalog triage cleanroom  _(Richard Pinedo, 2026-09-29)_
+- `bfe5ba30e` test(stage): add invariant test suites for ACT queues and Live2D blend math  _(Richard Pinedo, 2026-09-29)_
+- `09917b455` feat(stage): add Live2D blend modes, soft optional asset loader & ACT duration cues  _(Richard Pinedo, 2026-09-29)_
+- `650af9a8f` docs(arcade): establish two-tier semantic architecture, catalog triage, and self-synthesizing mini-programs  _(Richard Pinedo, 2026-09-29)_
+- `c34980442` docs(jev): establish canonical design-jev-integrations.md and cross-reference subsystem docs  _(Richard Pinedo, 2026-09-29)_
+- `d5567eb2f` feat(speech): bundle starter voice catalog, integrate zero-shot TTS voices, and add voice design tools  _(Richard Pinedo, 2026-09-29)_
+- `8a9dbefc2` chore(desktop,pocket): bump pocket ios build version, sanitize web-llm worker in tamagotchi, and update release notes  _(Richard Pinedo, 2026-09-29)_
+- `3f6f22fff` feat(model-selector): support auto-tagging and auto-linking for cloud models  _(Richard Pinedo, 2026-09-29)_
+- `2808838f6` feat(stage-ui): add cloud source adapter selector dropdown to model selector  _(Richard Pinedo, 2026-09-28)_
+- `e4e048039` fix(stage-ui): make model selector carousel layout responsive on mobile viewports  _(Richard Pinedo, 2026-09-28)_
+- `485205c68` chore(release): bump version to 0.9.35-stable.20260928 (Build 36)  _(Richard Pinedo, 2026-09-28)_
+- `a2cd47f58` feat(airi-card): wire visual scene gallery picker to staging tab and concept studio  _(Richard Pinedo, 2026-09-28)_
+- `b2de3ce28` refactor(airi-card): move consciousness LLM picker to generation tab and clarify sampling overrides  _(Richard Pinedo, 2026-09-28)_
+- `75924adae` feat(airi-card): add single-card ZIP import for moeru v1 and extended v2 packages  _(Richard Pinedo, 2026-09-28)_
+- `c1c9bdf38` feat(airi-card): wire single-card ZIP export with v1/v2 manifests and per-character memory bundle  _(Richard Pinedo, 2026-09-28)_
+- `6e26b308e` fix(cognition): dynamically resolve owner identity and eliminate hardcoded kyo defaults  _(Richard Pinedo, 2026-09-28)_
+- `3189d9aff` fix(airi-card): support text-only companions and resolve export initial badge monogram  _(Richard Pinedo, 2026-09-28)_
+- `bac18748c` fix(proactivity): decouple active-user heartbeats from idle gates and eliminate AFK deadlock  _(Richard Pinedo, 2026-09-28)_
+- `1e25bd3d5` fix(chat,stream): eliminate per-token context cloning and cap reasoning buffer  _(Richard Pinedo, 2026-09-28)_
+- `63d5053c1` feat(airi-card): wire functional json/png card export and 3-column cover art source selector  _(Richard Pinedo, 2026-09-28)_
+- `a48d2e458` feat(inference,lifecycle): implement active VRAM eviction, 15m inactivity TTL, and deep standby  _(Richard Pinedo, 2026-09-28)_
+- `b3ae6cf51` feat(airi-card): add character card export modal with dynamic queries, CCv3 spec alignment, and interactive preview  _(Richard Pinedo, 2026-09-28)_
+- `356ddc1fe` docs: add VRAM eviction and standby hibernation spec and enrich lifecycle skills  _(Richard Pinedo, 2026-09-28)_
+- `7cf02405a` docs(skills): enrich core skills and add code hygiene and infra references  _(Richard Pinedo, 2026-09-28)_
+- `5a1e49a3c` docs(skills): add airi-ui-design-conventions skill and update upstream radar  _(Richard Pinedo, 2026-09-28)_
+- `d94afc8e4` fix(media-resolver): throttle zip extractions, viewport gate avatars, and serialize metadata sync  _(Richard Pinedo, 2026-09-28)_
+- `bad191d01` refactor(hmr): split hearing stores and add hmr boundaries for compaction, salience, and maintenance  _(Richard Pinedo, 2026-09-28)_
+- `fab815b17` fix(hmr): wire pure store accepts, chat context/stream disposers, and native memory hard invalidations  _(Richard Pinedo, 2026-09-28)_
+- `d1aa7db7f` fix(hmr): implement async epoch guards and single teardown ledgers for screen watcher, proactivity, speech, and chat  _(Richard Pinedo, 2026-09-28)_
+- `583e43151` feat(airi-card): add multi-format card export dialog and wired export triggers  _(Richard Pinedo, 2026-09-28)_
+- `25009a435` fix(nan0,ocr): throttle kernel state saves and add degraded low-res ocr under memory pressure  _(Richard Pinedo, 2026-09-27)_
+- `c7dc9d03f` fix(memory): budget grounding tokens, optimize search vectors, coalesce nan0 broadcasts, and eliminate vision native memory churn  _(Richard Pinedo, 2026-09-27)_
+- `f4f640702` fix(memory): eliminate memory leaks and swap pressure across vision, search, and nan0  _(Richard Pinedo, 2026-09-27)_
+- `11328cb31` fix(vision): gate stage 3 vlm execution on promotion and patch center_crop canvas leak  _(Richard Pinedo, 2026-09-27)_
+- `240db39cf` fix(vision): eliminate native blink canvas memory leak and broadcastchannel leak  _(Richard Pinedo, 2026-09-27)_
+- `42620c325` refactor(stage-pages): prioritize director tab in card artistry editor  _(Richard Pinedo, 2026-09-27)_
+- `b768ab5b7` fix(nan0): sanitize broadcast state payload and guard transport errors  _(Richard Pinedo, 2026-09-27)_
+- `3451d85dc` fix(vision): stabilize screen watcher lifecycle and prevent concurrent capture leaks  _(Richard Pinedo, 2026-09-27)_
+- `de9e4db66` feat(nan0): wire live desktop cognition panel and enforce single-leader window invariant  _(Richard Pinedo, 2026-09-27)_
+- `0fcecabbb` feat(nan0): tune immediate return duration and suppress idle boredom during acknowledged departures  _(Richard Pinedo, 2026-09-27)_
+- `6178781a4` feat(nan0-runtime): add flexible thought extraction variants and standardize canonical Jev questions  _(Richard Pinedo, 2026-09-27)_
+- `8bcfc8418` feat(nan0): bundle temporal return scope, enforce pure safe abstention on grievances, and normalize search scores  _(Richard Pinedo, 2026-09-27)_
+- `ed9f9f320` feat(nan0): anchor target utterance at prompt head and wire dynamic grievance attribution  _(Richard Pinedo, 2026-09-27)_
+- `8414d388f` docs(jev): specify dual-duty ninja-swap interceptor for speech tags and ACT cues  _(Richard Pinedo, 2026-09-27)_
+- `fba1c32b3` chore: repository hygiene, legacy subsystem pruning, and comparison audit recalibration  _(Richard Pinedo, 2026-09-27)_
+- `53e17129f` feat(nan0): bridge semantic search into system 1 and resolve peer review findings F1-F8  _(Richard Pinedo, 2026-09-27)_
+- `e49d9dc48` feat(nan0): upgrade continuity and relationship subsystems to System 1 and eliminate lexical fallbacks  _(Richard Pinedo, 2026-09-27)_
+- `a6f496cde` fix(stage-pages): guard card editor model watchers during rehydration and favorite selection  _(Richard Pinedo, 2026-09-27)_
+- `0a4ddb080` feat(stage-pages): rename Modules to Presence, elevate avatar anchor, and add LLM test probe  _(Richard Pinedo, 2026-09-27)_
+- `426b99504` chore(upstream-radar): advance baseline to 07ed52e3 and update watchlist to PR 2672  _(Richard Pinedo, 2026-09-27)_
+- `b454a1a50` feat(nan0): enforce System 1 mandatory turn processing and upgrade regex subsystems  _(Richard Pinedo, 2026-09-27)_
+- `ab76c20f3` feat(nan0): implement headless CLI harness and resolve Jev reflex priority  _(Richard Pinedo, 2026-09-27)_
+- `765532d56` fix(stage-tamagotchi): calibrate token limit ranges and restore lightweight splash loader  _(Richard Pinedo, 2026-09-27)_
+- `0766bc387` feat(nan0-runtime): wire inline system 1 jev decisions and generalize owner identity  _(Richard Pinedo, 2026-09-27)_
+- `feb7a46e6` feat(stage-pages): redesign card view modal with 5 canonical tabs, concepts summary, and full spec sheets  _(Richard Pinedo, 2026-09-26)_
+- `7c4309c99` feat(cards): integrate staging tab into editor, add review action, and vessel avatar picker  _(Richard Pinedo, 2026-09-26)_
+- `8efaddfd0` feat(chat): bind embedded Stage viewport to global positioning store  _(Richard Pinedo, 2026-09-26)_
+- `73b36f636` feat(chat): embed expandable Stage avatar viewport in right context panel  _(Richard Pinedo, 2026-09-26)_
+- `0e4709a06` perf(vision): cap max capture bounds to 1920x1080 and evict native image textures  _(Richard Pinedo, 2026-09-26)_
+- `69e29567c` feat(onboarding): add Indonesian to step-appearance and fix onboarding i18n bundle registration  _(Richard Pinedo, 2026-09-26)_
+- `cb5aeb155` fix(stage-ui): move isCapturing lock after attention guard readiness check  _(Richard Pinedo, 2026-09-26)_
+- `43f9605bb` feat: adopt Indonesian locale, update upstream radar, and add chatbox avatar viewport design doc  _(Richard Pinedo, 2026-09-26)_
+- `d79647617` fix(stage-ui): ensure isCapturing reset and defer AttentionGuard loading during sleep  _(Richard Pinedo, 2026-09-26)_
+- `250c0c5b2` feat(diagnostics): add in-app memory sentinel and subsystem telemetry probes  _(Richard Pinedo, 2026-09-26)_
+- `d55127340` fix(ci): fix pnpm action setup, vite worker stack overflow, and windows build stack  _(Richard Pinedo, 2026-09-26)_
+- `82cd3ec09` fix(stage-ui): resolve text_journal retry cascade and reasoning leakage on tool turns  _(Richard Pinedo, 2026-09-26)_
+- `641920070` fix(attention-guard): eliminate PartitionAlloc churn via zero-allocation buffer reuse  _(Richard Pinedo, 2026-09-26)_
+- `3266ae1d7` build(stage-edge): decouple generated bundle-code from git with d.ts declaration  _(Richard Pinedo, 2026-09-25)_
+- `73391f866` fix(stage-tamagotchi): replace static loader with 3D levitating flipping card  _(Richard Pinedo, 2026-09-25)_
+- `101e58228` fix(llm): remove tools runtime auto-degradation and discovery probes  _(Richard Pinedo, 2026-09-25)_
+- `1d675cd68` fix(airi-card): improve greetings field layout and remove button sizing  _(Richard Pinedo, 2026-09-25)_
+- `38a538888` fix(stage-ui): eliminate 3d transform text blur and upscale card list icons  _(Richard Pinedo, 2026-09-25)_
+- `78fb78da8` fix(onboarding-v3): fix toggle knob rendering and remove mock quickstart status  _(Richard Pinedo, 2026-09-25)_
+- `5788bc5c6` fix(vision): plug canvas and buffer memory leaks in screen watcher and attention guard ocr  _(Richard Pinedo, 2026-09-25)_
+- `a6079a5f9` feat(knowledge-graph): add canonical entity resolution, stutter/honorific folding, stopword filtering, and mindmap LOD  _(Richard Pinedo, 2026-09-25)_
+- `f23db236d` merge: sync origin/main d3-selection dependency update  _(Richard Pinedo, 2026-09-25)_
+- `3207a1c8f` fix(vision): safeguard frame decoding and auto-heal attention guard on error  _(Richard Pinedo, 2026-09-25)_
+- `06558dcf3` feat(vision): ground moondream vlm prompts, fuse ocr snippets, and inject active window context  _(Richard Pinedo, 2026-09-25)_
+- `302360558` feat(vision): implement system-1 cognitive screen sentinel and semantic evidence gate (domain c)  _(Richard Pinedo, 2026-09-25)_
+- `7b134c62d` feat(animadex): ship Domain E System-1 fast voice matching with LLM fallback  _(Richard Pinedo, 2026-09-25)_
+- `204b052c4` feat(upstream): forward-port PR #2658 screen box sizing & PR #2519 Linux CI smoke [#2658](https://github.com/7n1m4/airi/pull/2658) _(Richard Pinedo, 2026-09-25)_
+- `8fa84f4a6` fix(server-sdk, chat): guard websocket heartbeat against undefined socket and wire cognition search to universe rag  _(Richard Pinedo, 2026-09-25)_
+- `0d45792fa` fix(deps): add d3-selection to workspace catalog and stage-pages  _(Richard Pinedo, 2026-09-24)_
+- `d7a0110a6` docs(release): update release notes for v0.9.34-stable.20260924  _(Richard Pinedo, 2026-09-24)_
+- `042c555b3` chore(release): bump version to 0.9.34-stable.20260924 (Build 35)  _(Richard Pinedo, 2026-09-24)_
+- `b65c3ab17` chore(release): update stage-edge bundle and release notes  _(Richard Pinedo, 2026-09-24)_
+- `56bf8076f` fix(stability): force-disable RWKV salience gate, hide toggle, and add indexing concurrency lock  _(Richard Pinedo, 2026-09-24)_
+- `e4be000f2` perf(tamagotchi): implement lazy window creation and instance disposal on close  _(Richard Pinedo, 2026-09-24)_
+- `d4f4655f2` feat(nan0): update subconscious shadow engine, cognition state persistence and Laya engine  _(Richard Pinedo, 2026-09-24)_
+- `1bd611fc4` feat(stage-pages): add inline loading spinner and hide save/cancel actions during tab loading in card editor  _(Richard Pinedo, 2026-09-24)_
+- `a1b857bf4` feat(stage-pages): add thinking mode preset chips to card generation settings  _(Richard Pinedo, 2026-09-24)_
+- `6be2a59eb` fix(stage-ui): fix Free Hub Ollama routing, Live2D/MMD animation cycles & heartbeat failure logs  _(Richard Pinedo, 2026-09-24)_
+- `dbf3b00a7` fix(stage-ui-live2d): draw resized frame before compositor presentation (port #2646) [#2646](https://github.com/7n1m4/airi/pull/2646) _(Richard Pinedo, 2026-09-24)_
+- `3722ad307` feat(pacing): implement Tier 2 cognitive gating & conversational pacing lab  _(Richard Pinedo, 2026-09-24)_
+- `fe408ea62` feat(chat): refine Mind Map with deterministic packing, closest zoom default, and peer-reviewed LOD  _(Richard Pinedo, 2026-09-23)_
+- `92deff63c` feat(chat): introduce Mind Map 4D cognitive graph and dual-view memory explorer  _(Richard Pinedo, 2026-09-23)_
+- `1a7c1146a` fix(mcp): set MODE=stdio for open-websearch to prevent EADDRINUSE on port 3000  _(Richard Pinedo, 2026-09-23)_
+- `c5b2cd0cc` feat: add LanLan Free and Kilo zero-setup chat providers  _(vi, 2026-09-24)_
+- `45c54db33` feat(nan0): wire host orchestrator, chat turn lifecycle, and stage synchrony (domain 5)  _(Richard Pinedo, 2026-09-23)_
+- `3016af1b9` feat(nan0): implement epistemic memory grounding for 1st-hop thought engine (domain 4)  _(Richard Pinedo, 2026-09-23)_
+- `55f9375e7` feat(nan0): implement PCL grievance ledger and Jev semantic salience (domain 3)  _(Richard Pinedo, 2026-09-23)_
+- `6de4f37e1` feat(nan0): integrate System 1 Jev 80-choice schema into subconscious shadow engine (domain 2)  _(Richard Pinedo, 2026-09-23)_
+- `f451080d4` feat(nan0): implement configurable owner anchor in ActorIdentity (domain 1)  _(Richard Pinedo, 2026-09-23)_
+- `1704893ec` feat(memory): implement consumer 4 dreaming semantic anchors, double-duty synthesis, and pcl contradiction resolution  _(Richard Pinedo, 2026-09-23)_
+- `4bf132ee1` feat(memory): implement Consumer 3 agent tool with Level 1 evidence contract and chat UI rendering  _(Richard Pinedo, 2026-09-23)_
+- `481d24a29` feat(memory): integrate Pass 11 conjunction triage and decomposition bypass  _(Richard Pinedo, 2026-09-23)_
+- `63d75a6b8` feat(memory): implement consumer 2 multi-query proof bundles and grounding format  _(Richard Pinedo, 2026-09-23)_
+- `72a3c7118` fix(audio): serialize voice input binding and restore recovery across mic changes (port #2645) [#2645](https://github.com/7n1m4/airi/pull/2645) _(Richard Pinedo, 2026-09-23)_
+- `1607c968f` feat(memory): wire Pass 11 Dual-Searcher and Knowledge Graph substrate into Search Archive Box  _(Richard Pinedo, 2026-09-22)_
+- `277aaa8ed` feat(memory): add EntityDetailModal inspector and System 1 cognitive audit substrate  _(Richard Pinedo, 2026-09-22)_
+- `5c3b0fe62` feat(memory): integrate System 1 zero-shot entity classification and taxonomy into Knowledge Graph  _(Richard Pinedo, 2026-09-22)_
+- `c9ab9610c` feat(cognition,card-editor): wire character card cognition schema, sub-tab models, and persistent search engine state  _(Richard Pinedo, 2026-09-22)_
+- `4e3d90519` feat(system1,inference): add on-device Local Laya ONNX coprocessor runtime, cache management, and diagnostic playground  _(Richard Pinedo, 2026-09-22)_
+- `9af2e60a1` fix(providers,system-one): add CORS bypass, runtime state sync, and alert slot fixes for TypeSafe AI  _(Richard Pinedo, 2026-09-22)_
+- `8da7fc9d8` feat(stage-ui,stage-pages): System 1 Coprocessor provider plumbing, module store, and interactive playground  _(Richard Pinedo, 2026-09-22)_
+- `d036890e0` feat(stage-ui): implement deterministic query analysis and temporal retrieval quota (phase 1)  _(Richard Pinedo, 2026-09-22)_
+- `782083ce0` fix(hearing): persist VAD sensitivity threshold and restore manual push-to-talk recording  _(Richard Pinedo, 2026-09-22)_
+- `f5088cd55` docs(pacing): add performance advisory for Tier 2 Semantic Extractor  _(Richard Pinedo, 2026-09-22)_
+- `1db8e4619` feat(radar): update upstream radar for 2026-09-22 and add high-interest PR watchlist  _(Richard Pinedo, 2026-09-22)_
+- `d2cb85c04` feat(vision): route external global vlm captions in attention guard  _(Richard Pinedo, 2026-09-22)_
+- `4770e6ac5` feat(screen-watcher): add external VLM tier, comparison cards, and hourly quota tracking  _(Richard Pinedo, 2026-09-22)_
+- `7756df315` feat(card-editor): modularize cognition tab, add universe rag++ memory segment, and upgrade pill toggles  _(Richard Pinedo, 2026-09-21)_
+- `60eee8021` test(locomo): harden retrieval, temporal/graph verification, and response validation (pass 11)  _(Richard Pinedo, 2026-09-21)_
+- `cb6243451` feat(memory-lab): pass 10 turn-1 windowed anaphora resolution, monolithic system-2, and 74.23% upstream F1  _(Richard Pinedo, 2026-09-21)_
+- `6b1334cef` feat(memory-lab): pass 9 benchmark with polar guard, date hooks, strict distillation & subconscious provider architecture  _(Richard Pinedo, 2026-09-21)_
+- `fab255162` feat(memory-lab): pass 8 jev in-session distillation, clean dual-process architecture, and 70.20% upstream F1  _(Richard Pinedo, 2026-09-21)_
+- `6842d1502` feat(memory-lab): pass 7 unified evidence, 6k uncapped system-2, and 53.70% upstream F1  _(Richard Pinedo, 2026-09-21)_
+- `1ae523b85` docs(memory-lab): add Pass 6 peer review handoff brief  _(Richard Pinedo, 2026-09-21)_
+- `401073132` feat(memory-lab): implement Pass 6 cognitive triage, turn-window hydration, and prompt precision (49.13% F1)  _(Richard Pinedo, 2026-09-21)_
+- `4c88c4dfe` feat(memory-lab): implement Pass 5 autonomous dual-process architecture, verbatim hydration, and scorer parity  _(Richard Pinedo, 2026-09-21)_
+- `b224c7da3` feat(memory-lab): implement LoCoMo Pass 4 cognitive dual-process architecture and peer review brief  _(Richard Pinedo, 2026-09-21)_
+- `7e157df34` feat(memory-lab): implement LoCoMo Pass 3.1 Jev span reader, temporal joins, and repaired ledger  _(Richard Pinedo, 2026-09-21)_
+- `5dbfb5bbb` docs(memory-lab): document pass 3 full typesafe jev architecture and update benchmark history  _(Richard Pinedo, 2026-09-21)_
+- `7b7725d3c` feat(memory-lab): implement pass 3 full typesafe jev architecture with batched reranking and place tree  _(Richard Pinedo, 2026-09-21)_
+- `4dfc1f36f` feat(memory-lab): implement pass 2 entity ledger with needle wasm, laya, and typesafe jev benchmark  _(Richard Pinedo, 2026-09-21)_
+- `4728cd15f` docs(radar): log upstream delta 62ef8676..6670dc9d and update release notes  _(Richard Pinedo, 2026-09-20)_
+- `57be3de55` merge: sync origin/main into local main  _(Richard Pinedo, 2026-09-20)_
+- `d326238a8` feat(memory-lab,nan0): implement locomo system-1 coprocessor benchmark and nan0 drawer panel  _(Richard Pinedo, 2026-09-20)_
+- `73f27154e` docs(proposal): add voice design and sfx endpoints to generative audio engine roadmap  _(Richard Pinedo, 2026-09-20)_
+- `b2845e4f8` fix(build): remove obsolete volar plugins and unused onboarding v2 imports  _(Richard Pinedo, 2026-09-20)_
+- `3bb1233ed` fix(i18n): fix onboarding triage local companion keys and complete settings parity  _(Richard Pinedo, 2026-09-20)_
+- `c6b75b7df` fix(chat): preserve accumulated reasoning and categorization metadata across content streaming and tool calls  _(Richard Pinedo, 2026-09-19)_
+- `bd1b9fd95` chore(scripts): add release download chart utilities  _(Richard Pinedo, 2026-09-19)_
+- `9e4bab37f` style(chat): implement side-by-side gallery layout and tighten spacing  _(Richard Pinedo, 2026-09-19)_
+- `eaef177c6` feat(onboarding-v3): register newly committed companion cards into selective cloud sync  _(Richard Pinedo, 2026-09-19)_
+- `702dbed73` fix(cards): normalize character search and support nickname lookup  _(Richard Pinedo, 2026-09-19)_
+- `d68c49657` chore(release): streamline macOS packaging for dmg and zip artifacts  _(Richard Pinedo, 2026-09-19)_
+- `cb9374df5` chore(release): bump version to 0.9.33-stable.20260919 and update release guide format  _(Richard Pinedo, 2026-09-19)_
+- `e7ee1e0ac` feat(onboarding-v3): redesign consciousness step with 3-tier brain selection and responsive header  _(Richard Pinedo, 2026-09-19)_
+- `f11717a16` feat(providers): add Configured-only filter, STT activation, provider settings link, and catalog refresh automation  _(Richard Pinedo, 2026-09-19)_
+- `619c878dc` feat(providers): add Save Provider and Use as Active Model integration to Free AI Hub  _(Richard Pinedo, 2026-09-19)_
+- `eace5a097` fix(stage-tamagotchi): enable cross-window settings navigation from desktop chat  _(Richard Pinedo, 2026-09-19)_
+- `2675bcbcf` perf(stage-tamagotchi): optimize desktop package bundling and update upstream radar  _(Richard Pinedo, 2026-09-19)_
+- `fe8349a45` test(stage-ui): add prompt hierarchy and message ordering invariants suite  _(Richard Pinedo, 2026-09-19)_
+- `7e2dc8a75` fix(stage-ui): guarantee persona system prompt placement and eliminate boilerplate context  _(Richard Pinedo, 2026-09-19)_
+- `636919726` feat(stage-ui): enhance arcade agent multi-turn VLM history and SimCity calibrations  _(Richard Pinedo, 2026-09-19)_
+- `935d421e5` fix(stage-ui): resolve multi-instance key duplication and brain picker manual input  _(Richard Pinedo, 2026-09-19)_
+- `e3811a74c` fix(onboarding-v3): audio studio voice profile synthesis and non-blocking launch close  _(Richard Pinedo, 2026-09-18)_
+- `669dd2bf3` feat(nan0): integrate and verify reviewer 80-choice v2 rich jev schema  _(Richard Pinedo, 2026-09-18)_
+- `829ab69d8` docs(nan0): record 12-group rich jev shootout results and peer review brief  _(Richard Pinedo, 2026-09-18)_
+- `709682105` fix(stage-ui): resolve composite provider keys, display order, and onboarding grounding persistence  _(Richard Pinedo, 2026-09-18)_
+- `62b1f8284` feat(onboarding-v3): synthesize persona tags into artistry visual style prompt  _(Richard Pinedo, 2026-09-18)_
+- `1e00e023e` fix(onboarding-v3): robust reasoning model detection via reasoningText and usage tokens  _(Richard Pinedo, 2026-09-18)_
+- `4f03f643d` feat(onboarding-v3): brain hardware telemetry, reasoning hard-lock, and cadence simulator  _(Richard Pinedo, 2026-09-18)_
+- `ef2a2c9ed` feat(onboarding-v3): align user profile identity, restore draft isolation, and add character creator section 1 reset  _(Richard Pinedo, 2026-09-18)_
+- `7911f5460` feat(stage-pages): implement playground-first layout and guided personality questionnaire in cognition tab  _(Richard Pinedo, 2026-09-18)_
+- `e73a2f440` fix(arcade): resolve human mouse cursor focus loss and optimize AI drag density  _(Richard Pinedo, 2026-09-18)_
+- `d876b1079` feat(arcade): calibrate SimCity tool coordinates and resolve DOS mouse click dispatch  _(Richard Pinedo, 2026-09-18)_
+- `7217e7941` docs(nan0): document two-tier subconscious reflex architecture and add TypeSafe Jev 1.13 cleanroom benchmarks  _(Richard Pinedo, 2026-09-18)_
+- `bfdb94325` docs(proposals): add TypeSafe Jev System 1 decision engine integration proposal  _(Richard Pinedo, 2026-09-18)_
+- `75c6c94e3` fix(ci): resolve motion-driver-magic typecheck, settings-topology test, and stage-pocket swiftlint violations  _(Richard Pinedo, 2026-09-18)_
+- `fa4171239` feat(stage-web, stage-pocket): update web metadata description and OpenGraph tags  _(Richard Pinedo, 2026-09-18)_
+- `eb91131b9` docs: update upstream radar and expand ambient lighting spec for MMD & Live2D  _(Richard Pinedo, 2026-09-18)_
+- `8c0adbaaa` feat(nan0): implement subconscious shadow reflex engine and complete host hardening  _(Richard Pinedo, 2026-09-18)_
+- `100b9c5f2` feat(arcade): enhance coordinate grid visibility, add surface toggle, and calibrate SimCity guidance  _(Richard Pinedo, 2026-09-18)_
+- `3b12a1cab` feat(nan0): harden pragmatic benchmark runner and resolve 10 counterexamples (43 cases)  _(Richard Pinedo, 2026-09-17)_
+- `022aa1ed5` feat(nan0): implement pragmatic slot-filler benchmark runner and 33-case contrastive shootout  _(Richard Pinedo, 2026-09-17)_
+- `09f679cc1` feat(chat): introduce Sound Studio workspace with generative music playground and co-creation panel  _(Richard Pinedo, 2026-09-17)_
+- `092189852` docs: add LoRA cartridge management and training lifecycle specification  _(Richard Pinedo, 2026-09-17)_
+- `df11cd5cb` docs: expand generative music DJ engine proposal with YuE 2 benchmarks, ABC studio, and LoRAs  _(Richard Pinedo, 2026-09-17)_
+- `45831a977` feat(arcade): add per-game prompt tuning modal and fix DOS pointer lock drift  _(Richard Pinedo, 2026-09-17)_
+- `96b981a0c` feat(settings): add lightweight desktop update checker and release notes banner  _(Richard Pinedo, 2026-09-17)_
+- `2e9813904` docs: add design specification for desktop update checker and sync stage-edge bundle  _(Richard Pinedo, 2026-09-17)_
+- `bed5fcedc` docs(memory): document universes, timeline migration, asset boundaries, and fork persistence  _(Richard Pinedo, 2026-09-17)_
+- `6179f54fb` feat(arcade): split companion deck, ground SimCity layout, add turn memory and fix DOSBox quickload  _(Richard Pinedo, 2026-09-17)_
+- `fb08067d7` feat(data): modernize unlinked memories manager and bridge zero-custody cloud sync  _(Richard Pinedo, 2026-09-16)_
+- `d8f04089c` feat(data): implement Phase 2 ZIP data vault archive, universal smart import, and LevelDB migration fix  _(Richard Pinedo, 2026-09-16)_
+- `0bbac18cb` docs(nan0): anchor hybrid pragmatics brief to commit 8581b48061  _(Richard Pinedo, 2026-09-16)_
+- `8581b4806` feat(nan0): implement phase 5 host hardening, shadow boundary, and hybrid slot-filler brief  _(Richard Pinedo, 2026-09-16)_
+- `2094713b8` docs(music): align DJ engine proposal with airi-audio-server audio.cpp backend  _(Richard Pinedo, 2026-09-16)_
+- `0a34db70a` feat(nan0): implement decoupled probe benchmark runner and record v1 baseline shootout  _(Richard Pinedo, 2026-09-16)_
+- `17a3894a7` fix(nan0): harden probe tree synthesis, prevent fail-open mutations, and import benchmark v1  _(Richard Pinedo, 2026-09-16)_
+- `956a19540` feat(nan0): implement adaptive probe tree harness and record cleanroom benchmark  _(Richard Pinedo, 2026-09-16)_
+- `925666299` docs(nan0): record famous-sentence cleanroom matrix and add peer review brief for subconscious probe tree  _(Richard Pinedo, 2026-09-16)_
+- `bcb9b1ba1` fix(providers): remove chat task from moondream-local vision provider  _(Richard Pinedo, 2026-09-16)_
+- `470c39672` feat(onboarding): enhance tools prewarm, kinetic finale motion demo & VRM motion listener  _(Richard Pinedo, 2026-09-16)_
+- `07233d60d` feat(nan0): integrate nan0-runtime package, test parity, and 3-segment living cognition UI mockup  _(Richard Pinedo, 2026-09-16)_
+- `5a5e7f13a` feat: eliminate DuckDB stage memory leak and purge Minecraft integrations  _(Richard Pinedo, 2026-09-16)_
+- `8f42203b2` docs(nan0): add canonical architecture, Living Cognition UI specs, and integration audit suite  _(Richard Pinedo, 2026-09-16)_
+- `a48c2fcec` feat(settings): scale sidebar typography, widen layout, and refine search contrast  _(Richard Pinedo, 2026-09-16)_
+- `7ac24ac2c` docs(radar): update upstream radar for 3da3cf81..1b019c32  _(Richard Pinedo, 2026-09-16)_
+- `b1510a968` feat(providers): integrate Cloudflare Workers AI in Free Hub with automatic OAuth session and AI scopes  _(Richard Pinedo, 2026-09-16)_
+- `0882dba0e` feat(providers): add live endpoint validator, platform extraction harness, and bundled platforms artifact  _(Richard Pinedo, 2026-09-16)_
+- `48ceda03a` feat(inference): add FP32 WebLLM models and hardware capability detection  _(Richard Pinedo, 2026-09-16)_
+- `6a06cdeb3` docs(comparisons): reconcile runtime facts and calibrate contender comparisons  _(Richard Pinedo, 2026-09-15)_
+- `92783513c` docs(comparisons): refine contender strengths and head-to-head architectural comparisons  _(Richard Pinedo, 2026-09-15)_
+- `fbf9e00a4` docs: relocate community discussion draft to internal dossier and expand model depth takeaway  _(Richard Pinedo, 2026-09-15)_
+- `42c106690` fix(speech): apply voice profile UST transforms during chat playback, sanitize MOSS input text, and add legacy 404 upgrade advice for audio server  _(Richard Pinedo, 2026-09-15)_
+- `ce91bfd0e` fix(audio): detect audio MIME type and prevent .txt extension on download  _(Richard Pinedo, 2026-09-15)_
+- `51d02caa2` feat(settings): add provider recommendation split layout and model cache quick card  _(Richard Pinedo, 2026-09-15)_
+- `b57bc6918` fix(stage-pocket): add frosted glass backdrop to onboarding-v3 and fix iOS web build sync  _(Richard Pinedo, 2026-09-15)_
+- `1aa2211f9` fix(build, release): add stack-size to typecheck:web and clean NODE_OPTIONS in publish-win  _(Richard Pinedo, 2026-09-15)_
+- `e3184421a` fix(build): increase electron-vite stack-size to 16384 to prevent regex stack overflow on worker transforms  _(Richard Pinedo, 2026-09-15)_
+- `12ae7868c` chore(release): bump version to 0.9.32-stable.20260915 & update release documentation  _(Richard Pinedo, 2026-09-15)_
+- `eba9119bb` docs: add public-facing COMPARISONS.md guide and link from README  _(Richard Pinedo, 2026-09-15)_
+- `c6c009b11` fix(mcp, docs): harden registry installer gating, synchronize voice conditioning, and normalize competitor speech inventories  _(Richard Pinedo, 2026-09-15)_
+- `88f36731c` feat(mcp,memory,docs): harden registry install flow, wire reactive memory hub, and reconcile companion comparison audit  _(Richard Pinedo, 2026-09-15)_
+- `5fcaef459` fix(mcp): migrate discovery to official MCP registry and add health probe  _(Richard Pinedo, 2026-09-15)_
+- `62431f031` docs: calibrate companion dossier against primary codebases & wire live memory hub telemetry  _(Richard Pinedo, 2026-09-15)_
+- `a9f460b73` feat(arcade,vision): dynamic vision resolution, automated safety failover, and SimCity operational verification  _(Richard Pinedo, 2026-09-15)_
+- `8f8ab6f3a` docs(comparisons): add dedicated domain deep-dive tables and calibrate voice/memory rubrics  _(Richard Pinedo, 2026-09-14)_
+- `080a2f8f2` docs: standardize matrix grading, add competitor feature rows, and author evidence appendix  _(Richard Pinedo, 2026-09-14)_
+- `ed8a48721` docs: reframe MateEngine as an external rendering dependency outside companion comparison  _(Richard Pinedo, 2026-09-14)_
+- `928c2af45` docs: reconcile companion dossier with objective peer review findings  _(Richard Pinedo, 2026-09-14)_
+- `7342234df` docs: add canonical companion capability dossier and multi-column comparison matrix  _(Richard Pinedo, 2026-09-14)_
+- `785507070` feat(arcade): implement production-grade arcade copilot with useArcadeAgent and ghost cursor  _(Richard Pinedo, 2026-09-14)_
+- `3db494384` fix(packaging): prevent uninstaller data loss, resolve release 404 links, fix CI bundle-code, and align Onboarding V3 canonical documentation  _(Richard Pinedo, 2026-09-14)_
+- `f0b580fdc` feat(arcade,providers): add turn-based autonomous game copilot and expand multimodal vision provider catalog  _(Richard Pinedo, 2026-09-14)_
+- `c4b93b655` feat(speech): add audio output device selection for TTS playback  _(Richard Pinedo, 2026-09-14)_
+- `481945460` feat(providers): introduce Free AI Hub discovery surface and catalog baseline  _(Richard Pinedo, 2026-09-14)_
+- `d1900c3ce` feat(ui,stage-layouts): avoid Safari Form Assistant on web and pocket stages (#2461) [#2461](https://github.com/7n1m4/airi/pull/2461) _(Richard Pinedo, 2026-09-14)_
+- `ac664451e` docs(providers): design specification for free ai catalog discovery and resilient fallback  _(Richard Pinedo, 2026-09-14)_
+- `716e78f5d` docs(showcase): overhaul feature showcase hub, add onboarding and settings hub, enrich pages with visual suites  _(Richard Pinedo, 2026-09-13)_
+- `64ced1f46` fix(stage-ui): parse actor tags and sanitize dialogue markers in onboarding v3  _(Richard Pinedo, 2026-09-13)_
+- `39910fe25` i18n: complete onboarding v3 localization parity across 9 languages and add template auditor  _(Richard Pinedo, 2026-09-13)_
+- `dcc84b81e` docs(readme): add capability comparison and upstream differentiation table  _(Richard Pinedo, 2026-09-13)_
+- `1fa627e32` Merge remote-tracking branch 'origin/main' into main  _(Richard Pinedo, 2026-09-13)_
+- `e8222e5e6` docs(upstream): codify fork architectural divergence and selective review filters  _(Richard Pinedo, 2026-09-13)_
+- `c149d566d` i18n: achieve 100% localization parity for settings domain across all 9 languages  _(Richard Pinedo, 2026-09-13)_
+- `3c8850927` docs(gaming): cross-cite runtime and show harness proposals, integrate Attention Ecology pHash settle gate  _(Richard Pinedo, 2026-09-13)_
+- `38777bf89` i18n: complete 100% localization parity for tamagotchi settings domain  _(Richard Pinedo, 2026-09-13)_
+- `63c534aad` i18n: complete 100% localization parity for stage and tamagotchi stage/tray domains  _(Richard Pinedo, 2026-09-13)_
+- `31ff0a405` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-09-13)_
+- `00c72356e` feat(onboarding): localize Onboarding V3 across all 9 languages and add i18n audit tooling  _(Richard Pinedo, 2026-09-13)_
+- `fd1265dd3` Merge remote-tracking branch 'origin/main' into main  _(Richard Pinedo, 2026-09-13)_
+- `7967f6dc2` feat(tamagotchi): pause stage on screen lock or sleep and add lifecycle throttling skill  _(Richard Pinedo, 2026-09-13)_
+- `887ce47b1` fix(stage-ui): make model selector header responsive on mobile viewports  _(Richard Pinedo, 2026-09-13)_
+- `dacfa684c` fix(providers): resolve apple-core-ai phantom cache and enforce weight requirement  _(Richard Pinedo, 2026-09-13)_
+- `f1d5c0c13` docs(roadmap): update roadmap with edge0, minicpm5, show harness, yue2, fire3d, and unimate  _(Richard Pinedo, 2026-09-13)_
+- `9615edf12` feat(providers): add process lifecycle card, comfyui process management, and artistry playground cta  _(Richard Pinedo, 2026-09-13)_
+- `53c047836` feat(vision,arcade): enhance moondream vlm progress and filter choice.exe in arcade  _(Richard Pinedo, 2026-09-13)_
+- `e6b7f12c3` fix(settings): add settings layout to moondream-local and type guards to arcade  _(Richard Pinedo, 2026-09-13)_
+- `ec7662adb` fix(arcade): resolve black screenshot thumbnail by converting ImageData buffer to dataUrl  _(Richard Pinedo, 2026-09-12)_
+- `dabd5e646` feat(speech): add server lifecycle & process spawner for airi-audio-server  _(Richard Pinedo, 2026-09-12)_
+- `74541ef49` feat(chat): add game screen capture and quick ask to arcade room  _(Richard Pinedo, 2026-09-12)_
+- `9f1b1c330` feat(arcade): add js-dos webassembly runtime, archive.org 8,900+ catalog modal, and cors whitelist  _(Richard Pinedo, 2026-09-12)_
+- `03d7ecd41` feat(speech): elevate airi-audio-server with voice curation studio, transcript alignment, and onboarding v3 integration  _(Richard Pinedo, 2026-09-12)_
+- `c258c8486` feat(stage-ui): add inline zero-shot voice cloning and reactive draft sync to onboarding v3 speech  _(Richard Pinedo, 2026-09-12)_
+- `2c8507385` fix(stage-ui): restore v2 speech parity to v3 onboarding and fix kokoro wasm timeouts  _(Richard Pinedo, 2026-09-12)_
+- `3e1ed2164` feat(stage-tamagotchi): add Arcade Room workspace and reorganize navigation  _(Richard Pinedo, 2026-09-12)_
+- `a244327dd` feat(card-editor): add custom developer mcp capability pack  _(Richard Pinedo, 2026-09-12)_
+- `d4e2e083c` fix(shortcuts): use in-process lock key state polling and cache mouse telemetry bounds  _(Richard Pinedo, 2026-09-12)_
+- `9e029370c` docs: add architectural guide and extension manual for plugins  _(Richard Pinedo, 2026-09-12)_
+- `accbbe2bd` fix(speech): populate static Kokoro voice metadata and fix MOSS TTS selector  _(Richard Pinedo, 2026-09-12)_
+- `5fb393e1f` fix(channel-server): resolve token sync loop and prevent wiping valid auth token  _(Richard Pinedo, 2026-09-12)_
+- `0df0ec48e` fix(stage-tamagotchi): remove rogue electronOpenSettings invoke handler hijacking renderer windows  _(Richard Pinedo, 2026-09-12)_
+- `3dab96553` feat(stage-ui): add Voice & Reactions soundboard and language controls to ModelCustomizer  _(Richard Pinedo, 2026-09-12)_
+- `1c6711b47` feat(stage-ui): integrate Live2D DSL runtime bridge and feature-gated gimmicks menu into ModelCustomizer  _(Richard Pinedo, 2026-09-12)_
+- `7d2cc6dac` feat(live2d): introduce Live2D Gimmick Deck and hybrid translation architecture  _(Richard Pinedo, 2026-09-12)_
+- `1b6a1fa82` fix: remove obsolete mouse tracking IPC (#2530) and prioritize live2d speech phonemes [#2530](https://github.com/7n1m4/airi/pull/2530) _(Richard Pinedo, 2026-09-12)_
+- `23af56a60` feat(providers): forward-port round 2 audio providers, CORS bypass, and test parity  _(Richard Pinedo, 2026-09-12)_
+- `1da016614` feat(providers): forward-port tier 1 & 2 providers and update test catalog  _(Richard Pinedo, 2026-09-12)_
+- `5e736d137` feat(providers): export amazon-bedrock, abstract tool-schema sanitization, and add runtime-matrix test  _(Richard Pinedo, 2026-09-12)_
+- `45821d41d` feat(animadex-wizard): revamp stepper, responsive 2-column story layout, and add image fallbacks  _(Richard Pinedo, 2026-09-12)_
+- `afdf319de` feat(onboarding-v3): inline audio filler pre-warm controls and add Option A validation modal  _(Richard Pinedo, 2026-09-12)_
+- `f2d644704` feat(release): standardize desktop release artifact naming to airi-dasilva333  _(Richard Pinedo, 2026-09-12)_
+- `6ba6532a2` build(pocket): alias magic driver packages and add needle reasoning eval harness  _(Richard Pinedo, 2026-09-07)_
+- `2fb2cd52b` chore(release): bump version to 0.9.31-stable.20260911 & add privacy policy  _(Richard Pinedo, 2026-09-11)_
+- `2469908c6` chore: update README release artifacts to v0.9.31-stable.20260911  _(github-actions[bot], 2026-09-12)_
+- `83ba31ef8` feat(onboarding-v3): add shared card synthesis engine, desktop companion archetypes, and finale specification inspector  _(Richard Pinedo, 2026-09-11)_
+- `3a3a9d789` feat(onboarding-v3): add AI character creator tab and reorder topology  _(Richard Pinedo, 2026-09-11)_
+- `c18e31eb5` feat(onboarding-v3): split sensory into vision, screen watching, and daily routine steps with 3x2 archetypes grid  _(Richard Pinedo, 2026-09-11)_
+- `bc9602d9e` feat(vision): responsive two-column layout, model auto-adoption, and faux-chat simulator for 1-hop vs 2-hop vision  _(Richard Pinedo, 2026-09-11)_
+- `1972c9b0c` feat(vision): add Moondream2 on-device VLM provider with WebGPU inference and responsive layout  _(Richard Pinedo, 2026-09-11)_
+- `760075025` perf(stage): instant model settings navigation with universal shimmer and eliminate duplicate T-pose VRM  _(Richard Pinedo, 2026-09-11)_
+- `899d6b3f0` fix(settings): rename BLIP to Waifu Diffusion Tagger (WD) and fix autocomplete navigation  _(Richard Pinedo, 2026-09-11)_
+- `15359c412` fix(stage-mate): normalize gunslinger aiming threshold and project window bullet holes  _(Richard Pinedo, 2026-09-11)_
+- `d1e6abc72` fix(stage): decouple VRM instance from DOM remounts, enable multi-monitor radial menu, and silence dev warnings  _(Richard Pinedo, 2026-09-10)_
+- `4dd5ce778` feat(stage): support fine-grained submesh primitive toggling in wardrobe & Stage-Mate  _(Richard Pinedo, 2026-09-10)_
+- `48d065127` feat(tamagotchi): add 'Break the Ice' callout popover for wave greeting icon  _(Richard Pinedo, 2026-09-10)_
+- `202707727` feat(stage-ui): calibrate onboarding v3 card synthesis and enable emotions viewport dragging  _(Richard Pinedo, 2026-09-10)_
+- `41c4b4322` feat(stage-ui): unify tray companion wizard, resolve stage finale model format, and enable manual stage dragging  _(Richard Pinedo, 2026-09-10)_
+- `72fcab29a` fix(inference): single-owner WebLLM coordinator, WebGPU f16 support, and OOM circuit breaker  _(Richard Pinedo, 2026-09-10)_
+- `50b9da020` fix(sync): resolve selective sync upload gating, model pruning, and thumbnail sync  _(Richard Pinedo, 2026-09-10)_
+- `0d299c7aa` docs: update upstream radar and add capability packs architecture spec  _(Richard Pinedo, 2026-09-10)_
+- `2382e6787` feat(chat): transactional intrusion leasing lifecycle and contract tests  _(Richard Pinedo, 2026-09-10)_
+- `a56d09427` fix(live2d): resolve report modal z-index and add mojibake self-healing for zip imports  _(Richard Pinedo, 2026-09-10)_
+- `f31464b9e` feat(onboarding): extract starter card commit composable, resolve prompt directives, and fix header wrap  _(Richard Pinedo, 2026-09-10)_
+- `badb50ae2` docs(speech): add Audio8-TTS browser ONNX viability and architecture analysis  _(Richard Pinedo, 2026-09-10)_
+- `7510d51f6` fix(stage-tamagotchi): exclude transparent overlay routes from solid window pre-bootstrap background  _(Richard Pinedo, 2026-09-10)_
+- `9823637bb` fix(cloudflare): resolve OAuth token serialization bug, add account ID resolution, and isolate sync  _(Richard Pinedo, 2026-09-09)_
+- `0252c71cb` feat(onboarding-v3): implement routes 4 & 5 with account sign-in step swap and selective cloud restore  _(Richard Pinedo, 2026-09-09)_
+- `ba36a7d94` fix(stage-ui): eliminate redundant reads and request flooding in byos cloud sync  _(Richard Pinedo, 2026-09-09)_
+- `12b9fd25a` feat(onboarding-v3): implement step 16 stage finale, honesty matrix, and victory launch  _(Richard Pinedo, 2026-09-09)_
+- `be25bafcc` feat(onboarding): implement Step 11 Emotions cockpit with live model stage, soundboard, and 2-pass ACT calibration  _(Richard Pinedo, 2026-09-09)_
+- `e3c8bc72d` feat(onboarding): set Kokoro 82M default, pair triad voices, and add deferred pre-flight setup modal  _(Richard Pinedo, 2026-09-09)_
+- `7e4157a1f` feat(onboarding): implement Quick Start cockpit with official AIRI triad and live benchmark  _(Richard Pinedo, 2026-09-09)_
+- `d9e98783d` docs(onboarding): update V3 architecture spec with 17-step topology and per-page field breakdowns  _(Richard Pinedo, 2026-09-09)_
+- `119ad5687` docs(chat): document contextual bubble reply and update upstream radar  _(Richard Pinedo, 2026-09-09)_
+- `86be6d362` feat(onboarding): split Memory & Tools steps with dynamic stepper pruning  _(Richard Pinedo, 2026-09-09)_
+- `975655ca3` feat(onboarding): implement Step 13 Sensory & Proactivity with full telemetry dump  _(Richard Pinedo, 2026-09-09)_
+- `9ab38cfa0` fix(onboarding): wire widgets service into onboarding window and fix IPC window routing  _(Richard Pinedo, 2026-09-09)_
+- `9ae726e29` feat(onboarding-v3): implement step 12 artistry, polish step 10 thinking, and draft emotions design  _(Richard Pinedo, 2026-09-08)_
+- `1b3ee58f6` feat(onboarding): implement Steps 8-10 (Consciousness, Speech, Thinking) in Onboarding V3  _(Richard Pinedo, 2026-09-08)_
+- `be692eb9a` feat(onboarding): implement Step 7 Hearing & Mic Playground in Onboarding V3  _(Richard Pinedo, 2026-09-08)_
+- `cbd253199` feat(stage-ui): implement onboarding v3 soul & persona step with anime tropes and community hub  _(Richard Pinedo, 2026-09-08)_
+- `3461b37cb` feat(stage-ui): redesign onboarding v3 vessel step with pure avatar coverflow and metadata card  _(Richard Pinedo, 2026-09-08)_
+- `76bf1b93f` feat(stage-ui): implement onboarding v3 foundation with appearance, triage, experience, and user profile steps  _(Richard Pinedo, 2026-09-08)_
+- `a4e0914ff` test(stage-ui): add chat input bridge runtime relay suite and strengthen coordinator cleanup  _(Richard Pinedo, 2026-09-08)_
+- `d051f31a3` test(stage-ui): add chat input bridge seams and unit tests  _(Richard Pinedo, 2026-09-08)_
+- `c47f93e06` docs(onboarding): add V3 architecture specification, progress journal, and interactive prototype  _(Richard Pinedo, 2026-09-08)_
+- `1c9f510a7` test(stage-ui): extract Gemini Live bidi seams and add unit tests  _(Richard Pinedo, 2026-09-08)_
+- `15a97bb91` docs(onboarding): resolve V3 contracts, cold-device quick start, and restore completion semantics  _(Richard Pinedo, 2026-09-08)_
+- `114d77fde` docs(skills): sync authoritative design and architecture documents across subsystem skills  _(Richard Pinedo, 2026-09-08)_
+- `02966be24` docs(onboarding): consolidate Onboarding V3 master spec and archive post-v2 overhaul proposal  _(Richard Pinedo, 2026-09-08)_
+- `63e940825` test(cloudflare): add unit test suites for one-click sign-in and stage-edge worker  _(Richard Pinedo, 2026-09-08)_
+- `fb20f05dd` docs(onboarding): update specs for Onboarding V3 intent bundles, persona-first flow, and coverflow vessel carousel  _(Richard Pinedo, 2026-09-08)_
+- `dba494b65` feat(stores): extract pure seams & establish regression test suites for artistry, proactivity, and mcp  _(Richard Pinedo, 2026-09-08)_
+- `62e239206` feat(discord): extract pure outbound formatting seams & establish regression test suite  _(Richard Pinedo, 2026-09-08)_
+- `1ea52df02` docs(skills): update provider skills and current architecture guide to reflect post-Phase 5 state  _(Richard Pinedo, 2026-09-08)_
+- `89b029520` refactor(providers): decouple ProviderDefinition contracts from vue-i18n via ProviderTranslationFn  _(Richard Pinedo, 2026-09-08)_
+- `820f2b866` docs: update provider catalog with 4-layer architecture and on-device model cache oversight  _(Richard Pinedo, 2026-09-08)_
+- `255550149` test(chat): assert unconsumed malformed marker & enforce required nowMs in intrusions  _(Richard Pinedo, 2026-09-08)_
+- `16acfed6b` fix(chat): rectify peer-review parity edge cases, harden assertions & sync skills  _(Richard Pinedo, 2026-09-08)_
+- `b62100ef4` docs(chat): complete integrated verification and monorepo documentation (phase 5)  _(Richard Pinedo, 2026-09-08)_
+- `79087a163` feat(chat): decompose grounding context formatting and assembly (phase 4)  _(Richard Pinedo, 2026-09-08)_
+- `594cc5257` feat(chat): decompose intrusion prompt formatting and climax calculation (phase 3)  _(Richard Pinedo, 2026-09-08)_
+- `75a4df299` feat(chat): decompose tool marker recognition and argument parsing (phase 2)  _(Richard Pinedo, 2026-09-08)_
+- `8fcd842a0` feat(chat): decompose error presentation and establish characterization test baseline (phases 0-1)  _(Richard Pinedo, 2026-09-08)_
+- `18f84265d` docs(arch): adopt peer-reviewed chat orchestrator decomposition specification  _(Richard Pinedo, 2026-09-08)_
+- `50f293596` docs(core-agent): specify chat orchestrator surgical decomposition and update radar  _(Richard Pinedo, 2026-09-08)_
+- `9cbfb0b59` test(sync-engine): add byos outbox ledger tests and establish test catalog  _(Richard Pinedo, 2026-09-08)_
+- `f4078f218` feat(chat): fix post-LLM speech cancellation and session switch race conditions  _(Richard Pinedo, 2026-09-08)_
+- `c875a70e6` test(ci): resolve vitest harness failures and activate automated unit tests in CI  _(Richard Pinedo, 2026-09-08)_
+- `0d47f9812` docs(skills): add domain guides and clarify runtime contracts (#16) [#16](https://github.com/7n1m4/airi/pull/16) _(Richard Pinedo, 2026-09-08)_
+- `fa27496c3` feat(chat): polish timeline switcher popover and add chronological session naming  _(Richard Pinedo, 2026-09-08)_
+- `5819b3e8c` feat(selective-sync): decouple search results row and add top sync action  _(Richard Pinedo, 2026-09-08)_
+- `65333a3fd` docs(skills): compress descriptions and clarify routing scopes (#15) [#15](https://github.com/7n1m4/airi/pull/15) _(Richard Pinedo, 2026-09-08)_
+- `d269d288b` feat(cloudflare): auto-restore edge vault credentials and add healing controls  _(Richard Pinedo, 2026-09-08)_
+- `9c04c5ea8` feat(stage-ui): polish characters popover contrast and streamline favorites layout  _(Richard Pinedo, 2026-09-07)_
+- `7ec4e6dbf` fix(settings): ensure companion avatar model mounts reliably on cold start  _(Richard Pinedo, 2026-09-07)_
+- `a67369fab` feat(settings): streamline card editor toolbar with responsive badge and breadcrumbs  _(Richard Pinedo, 2026-09-07)_
+- `fc79d4ea7` feat(settings): decouple character editor into standalone route and optimize cold start  _(Richard Pinedo, 2026-09-07)_
+- `979a92b31` chore(release): bump version to 0.9.30-stable.20260907 & release notes  _(Richard Pinedo, 2026-09-07)_
+- `8a0530b14` chore: update README release artifacts to v0.9.30-stable.20260907  _(github-actions[bot], 2026-09-07)_
+- `3b63fbb7a` feat(settings): add 3D spotlight carousel, Steam Workshop extraction and curated avatar archives  _(Richard Pinedo, 2026-09-07)_
+- `03f2eef64` feat(pacing): add one-click pacing profiles (snappy, balanced, deep cot explorer)  _(Richard Pinedo, 2026-09-07)_
+- `02e5d5164` feat(settings): decouple explore into standalone discover avatars page & add tip banner  _(Richard Pinedo, 2026-09-07)_
+- `cc8b324b3` fix(providers): inject x-opencode-session header for OpenCode Go routing affinity  _(Richard Pinedo, 2026-09-07)_
+- `65b41419c` feat(pacing): integrate Needle 2 on-device extractor and turn pacing budgets  _(Richard Pinedo, 2026-09-06)_
+- `62046c32b` feat(chatbox): implement reading-speed ambient crawl and salience snap thoughts viewer  _(Richard Pinedo, 2026-09-06)_
+- `8afcce1fc` feat(settings): introduce global fallbacks & faculty defaults matrix with speech 3-tuple  _(Richard Pinedo, 2026-09-06)_
+- `5e7f1241a` feat(pacing): rescale max filler duration slider and add reset thresholds to defaults in card editor  _(Richard Pinedo, 2026-09-06)_
+- `93675c1e2` fix(pacing): restore retry recovery and cancel filler preparation safely (#14) [#14](https://github.com/7n1m4/airi/pull/14) _(Richard Pinedo, 2026-09-06)_
+- `979c95abc` fix(pacing): resolve voice profiles directly, unify fingerprint builder, separate synthesis budget, and surface failure diagnostics  _(Richard Pinedo, 2026-09-06)_
+- `5d7a25e6e` feat(pacing): preserve in-bubble reasoning drawer, enforce idempotency, and update design doc  _(Richard Pinedo, 2026-09-06)_
+- `076ee83e4` docs: add design specification for global fallbacks and default faculties system  _(Richard Pinedo, 2026-09-06)_
+- `75a06e77b` feat(chatbox): implement lifecycle-driven coordinator handoff, smooth progress tweening, and transparent overlay  _(Richard Pinedo, 2026-09-06)_
+- `ac7ed2e9b` feat(stage-ui): add one-time onboarding popover for character lineup carousel view  _(Richard Pinedo, 2026-09-06)_
+- `8708fc02e` feat(stage-ui): enhance avatar preview caching, Spine framing, format badges, and gallery reprocessor  _(Richard Pinedo, 2026-09-06)_
+- `016520123` feat(stage-ui): enhance conversational pacing coordination and thinking fillers  _(Richard Pinedo, 2026-09-06)_
+- `a8a227cfd` feat(stage-ui): replace legacy grid with fluid character lineup carousel  _(Richard Pinedo, 2026-09-06)_
+- `f943b9cde` Merge pull request #13 from dasilva333/fix/reasoning-drawer-tail-layout [#13](https://github.com/7n1m4/airi/pull/13) _(Richard Pinedo, 2026-09-06)_
+- `440bd380a` fix(chat): stabilize reasoning drawer width and follow the stream tail  _(Richard Pinedo, 2026-09-06)_
+- `330a33e74` feat(chat): snapshot tail-chasing measurement on reasoning drawer  _(Richard Pinedo, 2026-09-06)_
+- `87efa0542` feat(chat): implement in-bubble CoT streaming drawer and cross-window bridge  _(Richard Pinedo, 2026-09-06)_
+- `56cc9f1b1` docs(pacing): integrate Needle Semantic Extractor, 3-tier cascade, and in-bubble CoT drawer into pacing contract 2  _(Richard Pinedo, 2026-09-06)_
+- `1b6eccaea` fix(pacing): resolve cache-miss and category deadlocks, add dynamic asides prompt sync and warning  _(Richard Pinedo, 2026-09-05)_
+- `cb22e9a69` feat(pacing): implement Phase 6 dynamic asides, synthesis bridge, and card editor acting consolidation  _(Richard Pinedo, 2026-09-05)_
+- `efa358b5d` docs(pacing): adopt consolidated implementation contract 2  _(Richard Pinedo, 2026-09-05)_
+- `bcc94a5f9` docs(pacing): reconcile proposal with intentional spoken asides and 4-state commitment lifecycle  _(Richard Pinedo, 2026-09-05)_
+- `c946e1c52` perf(chat): add zero-jank reverse-scroll history windowing  _(Richard Pinedo, 2026-09-05)_
+- `f877530b8` feat(pacing): wire zero-gap telemetry, multi-schema token extraction, and design 3-tier live CoT vocalization  _(Richard Pinedo, 2026-09-05)_
+- `40c7da8ff` feat(pacing): implement phase 5 extended CoT pacing and dynamic category flushes  _(Richard Pinedo, 2026-09-05)_
+- `468cc1b72` refactor(pacing): polish timing invariants, intent reconciliation, and pacing docs  _(Richard Pinedo, 2026-09-05)_
+- `01bc1cfc4` feat(scripts): integrate GitHub PR radar intelligence into upstream tracker  _(Richard Pinedo, 2026-09-05)_
+- `cd168faf7` perf(chat): add fast-boot pre-paint shell, async sub-surfaces, and workspace coordinator  _(Richard Pinedo, 2026-09-05)_
+- `cdf53926b` feat(stage-ui): implement phase 4 runtime wiring for turn pacing and thinking fillers  _(Richard Pinedo, 2026-09-05)_
+- `c646138aa` docs(pacing): align conversational pacing design doc with phases 0-4 architecture  _(Richard Pinedo, 2026-09-05)_
+- `066aaf991` fix(settings): resolve quick access character config navigation race and add loading toast  _(Richard Pinedo, 2026-09-05)_
+- `7329c5608` docs(tooling): add upstream radar tracker, design docs, and gitignore rule  _(Richard Pinedo, 2026-09-05)_
+- `44026667c` feat(pacing): implement phase 3 conversational pacing and thinking fillers ui  _(Richard Pinedo, 2026-09-05)_
+- `cf1e78494` fix(chat): route rehearsal room playback across windows via speechRuntimeStore intent  _(Richard Pinedo, 2026-09-05)_
+- `7886beffd` feat(pacing): implement phase 2 part a bounded category classifier and stream categorizer hooks  _(Richard Pinedo, 2026-09-05)_
+- `84152d6fb` feat(pacing): implement phase 0 contracts and phase 1 zero-lag audio cache with playback bridge  _(Richard Pinedo, 2026-09-05)_
+- `922e0cda6` feat(vfx): integrate procedural aura system into ThreeScene and ModelCustomizer with ACT tokens  _(Richard Pinedo, 2026-09-05)_
+- `911b721a2` feat(mcp): auto-provision open-websearch and filesystem servers on card save with duckduckgo default  _(Richard Pinedo, 2026-09-04)_
+- `ec2b968b0` docs: overhaul conversational pacing and dynamic thinking fillers specification  _(Richard Pinedo, 2026-09-04)_
+- `10c9d03ac` feat(vfx): add verdant boost elemental aura, sacred grove mandala, and spores  _(Richard Pinedo, 2026-09-04)_
+- `856be9502` feat(live2d): blend mouse cursor tracking additively with ambient motion and surface in head settings  _(Richard Pinedo, 2026-09-04)_
+- `a02c140a3` feat(live2d): integrate natural ambient motion into settings and main stage  _(Richard Pinedo, 2026-09-04)_
+- `cdb05b307` fix(live2d): prevent cursor focus fixation and guard ambient head pose  _(Richard Pinedo, 2026-09-04)_
+- `c33266054` feat(live2d): integrate autoregressive ambient motion into DSL playground (Phase 1)  _(Richard Pinedo, 2026-09-04)_
+- `11b0a05e1` feat(vfx): implement procedural GLSL shaders, universal avatar sockets, and cleanroom playground  _(Richard Pinedo, 2026-09-04)_
+- `657132fa6` docs: add proposals for procedural stage vfx and img2threejs 3d generation  _(Richard Pinedo, 2026-09-04)_
+- `dbba976c4` docs(motion): formalize autoregressive live2d porting strategy and stabilization fixes  _(Richard Pinedo, 2026-09-04)_
+- `9d12203c8` build(stage-edge): gitignore generated bundle-code artifact and add typecheck fallback stub  _(Richard Pinedo, 2026-09-04)_
+- `a7aef1f35` feat(scene,ui): add desktop chatbox theme layers, stage popover target switcher, and web in-dom stage widgets  _(Richard Pinedo, 2026-09-04)_
+- `7a72effcf` feat(sync): merge voice profiles by ID, auto-register card voices, and preserve display model authorIcon  _(Richard Pinedo, 2026-09-04)_
+- `3a2a45be7` feat(audio): restore 5-slot concurrent TTS synthesis in ttsStream and add sentence pause aligner  _(Richard Pinedo, 2026-09-04)_
+- `af5ef955b` feat(pipelines-audio): implement Tier 0 chunker policy for contextual prosody  _(Richard Pinedo, 2026-09-03)_
+- `5ad92c809` feat(speech): integrate AIRI Audio Server provider, replace browser-local, and add design docs  _(Richard Pinedo, 2026-09-03)_
+- `797f395ab` feat(scene,ui): add stage atmosphere presets, modular pattern components, and quick theme picker popover  _(Richard Pinedo, 2026-09-03)_
+- `3c8d374cd` feat(web,ui): add get native app modal on web stage and settings header touchpoint  _(Richard Pinedo, 2026-09-03)_
+- `00274e1d3` feat(main): add zero-copy user data migration CLI and preflight disk space safety  _(Richard Pinedo, 2026-09-03)_
+- `09ba80c5f` feat(scene,channel-server): add Artistry studio bridge on scene backgrounds and bypass local channel on mobile  _(Richard Pinedo, 2026-09-03)_
+- `942ef5a7d` Merge commit 'refs/pull/12/head' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-09-03)_
+- `8ef344ba3` chore(tests): freeze Python dependencies and cache URLs for rwkv-harness  _(Richard Pinedo, 2026-09-03)_
+- `384a40ae6` feat(native-ai,providers): auto-download Core AI Gemma-4 on selection and inference, exclude WebLLM on iOS  _(Richard Pinedo, 2026-09-03)_
+- `b668f47dc` feat(settings,cloudflare): add Cloudflare account indicator, connect wizard, account hub, and module page  _(Richard Pinedo, 2026-09-03)_
+- `2891c015d` feat(settings,scene): add dynamic background preview, fallback persistence, widescreen cards, and none option  _(Richard Pinedo, 2026-09-02)_
+- `9d47fa486` feat(stage,ui): respect active scene background image on mobile and web stage with persistent floating hearts  _(Richard Pinedo, 2026-09-02)_
+- `63edc29ab` fix(settings,ui): spotlight mobile search header overlay and teleported autocomplete dropdown  _(Richard Pinedo, 2026-09-02)_
+- `bde2dade0` fix(mobile,ui): resolve z-index stacking conflicts for Control Strip, model selector dialog, and Whisper models  _(Richard Pinedo, 2026-09-02)_
+- `468e2a733` fix(build): improve Windows build resilience and document Stage-Mate release discipline  _(Richard Pinedo, 2026-09-02)_
+- `959618b24` chore(release): bump version to 0.9.29-stable.20260902 & production build fixes  _(Richard Pinedo, 2026-09-02)_
+- `2a232a596` docs(roadmap): expand character card universal import/export specifications  _(Richard Pinedo, 2026-09-02)_
+- `7dc349b46` chore: update README release artifacts to v0.9.29-stable.20260902  _(github-actions[bot], 2026-09-02)_
+- `58903e609` feat(main): add automatic seamless migration of legacy user data and configurations on startup  _(Lee Yunjin, 2026-09-02)_
+- `042fae2c8` feat(linux): add isolated packaging (deb, rpm, flatpak), dedicated user data routing, and local installer scripts  _(Lee Yunjin, 2026-09-02)_
+- `fa8bf673f` fix(stage-web): enable GitHub Pages SPA deep linking via 404 redirect  _(Richard Pinedo, 2026-09-02)_
+- `eccaa3917` feat(card-editor): revamp Artistry tab into 3 segmented sub-tabs & shorten label  _(Richard Pinedo, 2026-09-02)_
+- `c792927a1` feat(artistry): add Pollinations AI free image provider & revamp Artistry Studio  _(Richard Pinedo, 2026-09-01)_
+- `fa5f4c587` fix(stage-ui): resolve chat history observer warning and support selective sync in airi-card hub  _(Richard Pinedo, 2026-09-01)_
+- `5fd2973d6` feat(settings): reorganize topology navigation, stage backgrounds & floating controls layout  _(Richard Pinedo, 2026-09-01)_
+- `18d179d18` docs(models): update supported model and animation formats in settings callout  _(Richard Pinedo, 2026-09-01)_
+- `28c120f17` feat(settings): master-detail layout, hash-aware breadcrumbs, and vision provider routing  _(Richard Pinedo, 2026-09-01)_
+- `79f965834` docs(speech): add design spec for contextual streaming tts and sentence-sync  _(Richard Pinedo, 2026-09-01)_
+- `918e1b758` feat(settings): bridge provider registry to settings topology with dynamic fallback synthesis  _(Richard Pinedo, 2026-08-31)_
+- `aa77d8354` fix(chat): prevent multi-instance spoken-highlight deletion race in MarkdownRenderer  _(Richard Pinedo, 2026-08-31)_
+- `2b6cf88fb` feat(speech): enhance voice resolution, fix modal layering, and add audio studio search filter  _(Richard Pinedo, 2026-08-31)_
+- `42b9248b4` feat(tray): modernize system tray menu with clean labels, animadex wizard entry, and control strip settings  _(Richard Pinedo, 2026-08-31)_
+- `e742bd14a` feat(settings): redesign companion avatars into responsive two-pane split with expandable stage viewport  _(Richard Pinedo, 2026-08-31)_
+- `0a0405745` feat(stage-pages): implement 5 progressive capability packs in character card tools tab  _(Richard Pinedo, 2026-08-31)_
+- `41b917a2a` feat(mcp): add 0-key open-websearch, filesystem workspace management, and card-aware ACL filtering  _(Richard Pinedo, 2026-08-31)_
+- `6a27b8b67` feat(settings): optimize card gallery with 4-tier in-memory avatar resolution, author-icon caching, and lazy modals  _(Richard Pinedo, 2026-08-31)_
+- `af413e518` feat(settings): normalize developer laboratory into clustered, data-driven devtools catalog  _(Richard Pinedo, 2026-08-31)_
+- `ba96ee100` feat(settings): overhaul modules hub with 4-cluster taxonomy and architecture explainer banner  _(Richard Pinedo, 2026-08-31)_
+- `458c61938` feat(settings): data-drive system preferences, revamp labels and hierarchy, and fix hierarchical back navigation  _(Richard Pinedo, 2026-08-31)_
+- `286fb8b74` docs(overview): modernize project overview across EN, JA, and ZH-Hans with Character Stack and updated fork links  _(Richard Pinedo, 2026-08-31)_
+- `4936cbfa8` feat(settings): data-drive root index from topology catalog, hide root back button, and add collapsible subpage search  _(Richard Pinedo, 2026-08-31)_
+- `1ed344f8b` feat(settings): add header theme/swatch widget, integrate omnibar search, and polish quick access  _(Richard Pinedo, 2026-08-31)_
+- `5b1444d04` feat(settings): refine navigation taxonomy, fix documentation icon, and make quick access platform-aware  _(Richard Pinedo, 2026-08-31)_
+- `1147f68f2` fix(about): update about page links to point to dasilva333 docs, web stage, and repo  _(Richard Pinedo, 2026-08-31)_
+- `ca674a320` feat(settings): redesign color scheme with 24-color spectrum grid and vibrancy slider  _(Richard Pinedo, 2026-08-31)_
+- `58da424e4` docs(feature-report): chronicle v0.9.26 & v0.9.27 shipped features and architecture evolution  _(Richard Pinedo, 2026-08-30)_
+- `44f7ad5fd` docs(roadmap): overhaul pending items catalog and synchronize active architecture specs  _(Richard Pinedo, 2026-08-30)_
+- `f552ce133` feat(stage-ui): implement deterministic expression noise gate & Sparkle AI 3-step curation wizard  _(Richard Pinedo, 2026-08-30)_
+- `85a42b9fd` feat(devtools): integrate 12-node invariant square escapement mechanism into settings header  _(Richard Pinedo, 2026-08-30)_
+- `16ff15c0a` feat(proactivity,screen-watcher): unify 4-layer gating, add AFK presence control & expose dream turns  _(Richard Pinedo, 2026-08-30)_
+- `a5134f82d` feat(devtools): add Astrolabe Canopy caliper geometry and 70/30 combined settings header  _(Richard Pinedo, 2026-08-30)_
+- `44078ec2c` feat(devtools): add 22.5 degree quantized escapement odometer navigation engine  _(Richard Pinedo, 2026-08-30)_
+- `1de294942` feat(devtools): add Transmission Wave study with outward kinetic propagation, stepped tick/crank cadence, and clean presentation  _(Richard Pinedo, 2026-08-29)_
+- `3afa0153c` feat(memory): fix STMM multi-window duplication and add user deletion for short-term and journal records  _(Richard Pinedo, 2026-08-29)_
+- `131a9ad40` docs: recenter README on AIRI's character vision (#11) [#11](https://github.com/7n1m4/airi/pull/11) _(Richard Pinedo, 2026-08-29)_
+- `fca92dafd` feat(devtools): add Static 4-Node 3-Square topology study with side-by-side comparison  _(Richard Pinedo, 2026-08-29)_
+- `c5f6ee6a4` feat(devtools): refine 3-beat momentum transfer with piecewise velocity crossovers, outward recoil wave, and clean presentation mode  _(Richard Pinedo, 2026-08-29)_
+- `9fcb101c5` feat(devtools): implement 3-beat RAF inward momentum transfer engine with impact quantization  _(Richard Pinedo, 2026-08-29)_
+- `1245f6617` feat(devtools): add Quantized Geometry Key 2x2 showcase and autonomous motion strip  _(Richard Pinedo, 2026-08-29)_
+- `be7325bde` feat(devtools): enhance orbital escapement lab workbench with anatomy toggles and kinetic controls  _(Richard Pinedo, 2026-08-29)_
+- `b91f77b25` feat(onboarding): restore 1-click Auto Sign-in for Electron and make OAuth success banner interactive  _(Richard Pinedo, 2026-08-29)_
+- `7e36bbd1b` docs(motion): add design specification for autoregressive live2d ambient motion synthesis  _(Richard Pinedo, 2026-08-29)_
+- `eefe2f91c` fix(chat): allow triggerOnly and attachment-only sends through cross-window input bridge  _(Richard Pinedo, 2026-08-29)_
+- `ef7d6d4b0` fix(audio): prevent unbounded memory leak and buffer accumulation in audio recorder and VAD pipelines  _(Richard Pinedo, 2026-08-29)_
+- `48a49e52f` feat(stage-ui): adapt onboarding consciousness step with Apple Core AI on iOS  _(Richard Pinedo, 2026-08-29)_
+- `a830ab2e2` feat(settings): add Combined 80/20 header mode as default with tightened typography and proportions  _(Richard Pinedo, 2026-08-29)_
+- `59ca6a0f9` fix(stage-pocket): enable batched prefill and delta caching for CoreML inference  _(Richard Pinedo, 2026-08-29)_
+- `72c7590dc` feat(stage-pocket): integrate CoreLLMKit runtime for on-device CoreML LLM inference  _(Richard Pinedo, 2026-08-28)_
+- `b271dd4ee` fix(audio,vrm): lazy-load Silero VAD on demand & harden VRM model loading recovery  _(Richard Pinedo, 2026-08-28)_
+- `ae87e067c` feat(settings): add non-interactive monochrome kinetic orbital mechanism with 4-phase escapement  _(Richard Pinedo, 2026-08-28)_
+- `5e490a399` feat(apple-core-ai): implement native CoreML autoregressive tensor pipeline and tokenizer  _(Richard Pinedo, 2026-08-28)_
+- `db029279d` feat(settings): compress header to 3 semantic layers and add invoked Recall overlay  _(Richard Pinedo, 2026-08-28)_
+- `595fd8999` feat(settings): add full-page programmatic settings engine with Eiki visual treatments  _(Richard Pinedo, 2026-08-28)_
+- `f6cd4830f` docs(deploy): document GitHub Pages Web Stage surface and add build shortcuts  _(Richard Pinedo, 2026-08-28)_
+- `38db049f9` feat(settings): add orbital navigation topology playground and extract search index  _(Richard Pinedo, 2026-08-28)_
+- `80becc84c` fix(deploy): update lockfile and use --no-frozen-lockfile in docs workflow  _(Richard Pinedo, 2026-08-28)_
+- `b3ecf9951` feat(deploy): publish web-stage under subpath to GitHub Pages and fix docs build  _(Richard Pinedo, 2026-08-28)_
+- `d694fc999` feat(ios): implement native Core AI Swift plugin, downloader & devtools lab  _(Richard Pinedo, 2026-08-28)_
+- `a9865ec0c` docs(discord): add Capability Packs architecture with progressive disclosure and update UI spec  _(Richard Pinedo, 2026-08-28)_
+- `94cb19208` docs(discord): document turnkey filesystem MCP preset and tri-platform tool gating matrix  _(Richard Pinedo, 2026-08-28)_
+- `469d3760b` feat(settings): segment model cache oversight by modality and catalog CoreML on-device models  _(Richard Pinedo, 2026-08-28)_
+- `f6e9eaa65` feat(pocket): add Phase 1 Core AI Native plugin skeleton & dev lab testbench  _(Richard Pinedo, 2026-08-28)_
+- `9f235160c` docs: add architectural design for iOS Core AI native inference  _(Richard Pinedo, 2026-08-28)_
+- `d20875e24` fix(vision): plug WebGPU tensor leaks, eliminate duplicate image decodes & clean up disclaimer banner  _(Richard Pinedo, 2026-08-27)_
+- `689b2a96a` chore: release v0.9.28-stable.20260827  _(Richard Pinedo, 2026-08-27)_
+- `222d10d58` feat(vision): screen observation buffer, moondream vlm mode & on-demand model provisioning  _(Richard Pinedo, 2026-08-26)_
+- `567a732ca` feat(stage-tamagotchi): add screen watching toggle to chat options menu  _(Richard Pinedo, 2026-08-26)_
+- `903a81b34` fix(fonts): scope CJK webfonts with unicode-range and refine Cyrillic fallbacks  _(Richard Pinedo, 2026-08-26)_
+- `c5eb6b13d` feat(stage-ui): flush whisper dock with stage edges and tighten button spacing  _(Richard Pinedo, 2026-08-26)_
+- `40c93f8bf` fix(stage-tamagotchi): fix caption window visibility synchronization and toggle deadlock  _(Richard Pinedo, 2026-08-26)_
+- `13e2149aa` feat(screen-watcher): chunk bubble commentary, enlarge speech bubble, and add speech-noop fallback  _(Richard Pinedo, 2026-08-26)_
+- `fdd4c64c9` docs(readme): add mobile download buttons and support fork release link automation  _(Richard Pinedo, 2026-08-26)_
+- `b0ff33f93` feat(control-strip): retire legacy expression emoji trigger and document revival plan  _(Richard Pinedo, 2026-08-26)_
+- `2d9945edb` fix(control-strip): enable SPA routing to character settings and resolve async card load race  _(Richard Pinedo, 2026-08-26)_
+- `b712dc90e` feat(live2d): support two-finger pinch-to-scale gesture in mobile POS mode  _(Richard Pinedo, 2026-08-26)_
+- `1abf51a6e` fix(transitions): prevent black screen lockup during rapid route navigation  _(Richard Pinedo, 2026-08-26)_
+- `5d8a26ccc` fix(onboarding): persist cloud STT credentials and fix mobile model file picker in V2 flow  _(Richard Pinedo, 2026-08-26)_
+- `11cd9b686` fix(build): resolve Windows ZIP corruption with root folder encapsulation and safe packaging  _(Richard Pinedo, 2026-08-26)_
+- `bd5b5a232` fix(stage-ui): harden token usage metering against string concatenation and per-chunk inflation  _(Richard Pinedo, 2026-08-26)_
+- `c217d952a` fix(stage-ui): harden tool schema sanitization for strict OpenAI/xAI validators  _(Richard Pinedo, 2026-08-26)_
+- `4a849110d` fix(vision): unify silent reaction dispatch and extend stage-mate bubble hold duration  _(Richard Pinedo, 2026-08-26)_
+- `eacd8cb2c` feat(vision): native screen capture, pre-ocr conditioning, and bounded-levenshtein interest matching  _(Richard Pinedo, 2026-08-26)_
+- `829e5fe8d` fix(vision): attention guard load recovery, proxy unwrapping, and robust ocr interest matching  _(Richard Pinedo, 2026-08-26)_
+- `f2b1fda12` fix(vision): delta bounding box calculation, user interest tag matching, and worker error boundary  _(Richard Pinedo, 2026-08-26)_
+- `c352e38df` feat(vision): ambient screen watcher daemon, real-time push reaction dispatcher, and OCR image decoding resilience  _(Richard Pinedo, 2026-08-26)_
+- `34dd8e4f6` docs(discord): add Nanori SSE streaming case study, 3-second rate-limit floor, and dual-delivery UI spec  _(Richard Pinedo, 2026-08-25)_
+- `d3389d4c2` docs(discord): incorporate live multi-target empirical validation and refined group dynamics UI spec  _(Richard Pinedo, 2026-08-25)_
+- `525b8c6a4` docs(discord): add design document for conversational group bot dynamics and ambient multi-user orchestration  _(Richard Pinedo, 2026-08-25)_
+- `9128fd4bf` feat(proactivity): add screen watching delivery mode and dynamic vision sources composable  _(Richard Pinedo, 2026-08-25)_
+- `6ac0a9910` fix(providers): generic default base url, reactive model browser, and composite instance key resolution  _(Richard Pinedo, 2026-08-25)_
+- `a86e42d03` feat(stage): replace corner position toggle with center-mascot action in stage config overlay  _(Richard Pinedo, 2026-08-25)_
+- `649400a88` feat(stage): refactor position mode to direct window drag & add radial menu mode selector  _(Richard Pinedo, 2026-08-25)_
+- `8c524cb45` test(rwkv): add landmark-anchored corpus v2, retrained S0 state tuner, and shootout benchmarks  _(Richard Pinedo, 2026-08-25)_
+- `c599a9ad5` feat(chat): user-facing stop/cancel for in-flight chat generations  _(Richard Pinedo, 2026-08-24)_
+- `1a89170e0` feat(rwkv-harness): implement Phase 11 Frontier LLM Shootout and probe harness  _(Richard Pinedo, 2026-08-24)_
+- `34b178c19` chore(rwkv-harness): gitignore credentials, keys, and local secrets  _(Richard Pinedo, 2026-08-24)_
+- `f9918f457` docs: document local model cache architecture and Code Painter registry integration  _(Richard Pinedo, 2026-08-24)_
+- `59e1f5f62` docs(artistry): specify Dual-Engine Code Painter architecture in proposal  _(Richard Pinedo, 2026-08-24)_
+- `3e40e9773` feat(rwkv-harness): implement syntax auto-balancer and Phase 10 Nature & Skies Sweep  _(Richard Pinedo, 2026-08-24)_
+- `52fb96091` chore: release v0.9.27-stable.20260824  _(Richard Pinedo, 2026-08-24)_
+- `fa45eabe4` feat(rwkv-harness): update 3,000-step S0 state metadata and gallery generator  _(Richard Pinedo, 2026-08-24)_
+- `975ea6132` feat(rwkv-harness): implement Phase 9 10-scene gallery generator with S0 state cartridge  _(Richard Pinedo, 2026-08-24)_
+- `3b902d068` feat(rwkv-harness): implement PyTorch State-Tuner and export 12.2MB S0 cartridge  _(Richard Pinedo, 2026-08-24)_
+- `c2c86ac8e` feat(rwkv-harness): build Phase 8 verified synthetic p5.brush dataset corpus  _(Richard Pinedo, 2026-08-24)_
+- `e4a13ef69` feat(rwkv-harness): add Phase 7b scaffold-prefill experiment runner  _(Richard Pinedo, 2026-08-24)_
+- `f279ad2b2` feat(rwkv-harness): document round-2 findings and add core ladder flag  _(Richard Pinedo, 2026-08-24)_
+- `6ea054880` feat(rwkv-harness): implement phase 7 creative code canvas and render harness snapshot  _(Richard Pinedo, 2026-08-24)_
+- `0e21956c0` docs(rwkv): add proposal for generative code painting and phase 7 cleanroom harness  _(Richard Pinedo, 2026-08-24)_
+- `449b2da33` feat(stage-ui): implement cross-model head-tethered stage radial menu  _(Richard Pinedo, 2026-08-23)_
+- `cbb8074f3` fix(stage-mate,stage-tamagotchi): stop oversized stage windows snapping to center and losing drag range  _(Richard Pinedo, 2026-08-23)_
+- `c50b1d4aa` fix(stage-ui): support binary audio and SSE error fallback in stage speech streaming  _(Richard Pinedo, 2026-08-23)_
+- `24a45a040` fix(ui,stage-pages): sync combobox on input/blur and preserve voice settings in voice modal  _(Richard Pinedo, 2026-08-23)_
+- `5214e85b9` fix(beat-sync): lazy background window initialization and live2d spring solver  _(Richard Pinedo, 2026-08-23)_
+- `0d0da25e1` feat(stage-mate): version-pinned release pipeline, verbose path diagnostics, and ambient lighting spec  _(Richard Pinedo, 2026-08-22)_
+- `4a5a00ce7` feat(chat): restructure options menu, wire STMM toggle in memory popover, and fix card dream state persistence  _(Richard Pinedo, 2026-08-22)_
+- `95612a7ec` feat(prefix-cache): decouple STMM & lifetime memory into trailing grounding blocks with validation tooling  _(Richard Pinedo, 2026-08-22)_
+- `60b923c1b` fix(chat,proactivity): add composer typing soft gate & dynamic workspace window titles  _(Richard Pinedo, 2026-08-22)_
+- `d8adf0179` fix(chat,proactivity): resolve sensor telemetry sync & chat message deduplication  _(Richard Pinedo, 2026-08-22)_
+- `541f0c98e` feat(spine): wire head-tethered caption bone projection in Spine and document kinetic anchor paradigms  _(Richard Pinedo, 2026-08-22)_
+- `015897132` feat(mmd): wire head-tethered caption bone projection in MMDScene  _(Richard Pinedo, 2026-08-22)_
+- `b96d945e1` feat(captions): decouple caption sentiment analyzer and implement VRM head-tethered captions via Canvas2D overlay  _(Richard Pinedo, 2026-08-22)_
+- `bc7ebe62a` docs: update head-tethered captions design specification  _(Richard Pinedo, 2026-08-21)_
+- `e161b9f8e` fix(stage-ui): preserve actor badges across tool calls  _(Richard Pinedo, 2026-08-21)_
+- `90d9b1964` feat(stage-mate): calibrate screen edge peeking dock offsets and suppress locomotion while hiding  _(Richard Pinedo, 2026-08-21)_
+- `11efd3983` feat(stage-mate): calibrate dock and window ledge snap thresholds for natural interaction  _(Richard Pinedo, 2026-08-21)_
+- `8289479e8` feat(stage-mate): add window hover border glow highlight and document in sidecar journal  _(Richard Pinedo, 2026-08-21)_
+- `37e882d3e` feat(stage-mate): stream global click telemetry for cross-platform gunslinger firing  _(Richard Pinedo, 2026-08-21)_
+- `c6c0ff5c8` feat(stage-mate): add cross-platform mouse telemetry and canonical coordinate contract for gunslinger  _(Richard Pinedo, 2026-08-21)_
+- `fcf8e1ffa` feat(onboarding): add API token auth and mobile OAuth fallback, enable Android release signing  _(Richard Pinedo, 2026-08-21)_
+- `f5f0a6326` feat(stage-mate): bridge live TTS speech captions to Unity dialogue bubbles  _(Richard Pinedo, 2026-08-21)_
+- `9e9d21eac` feat(stage-mate): integrate gunslinger mod with 4-way control strip stance cycler  _(Richard Pinedo, 2026-08-21)_
+- `71d93fd67` docs(gunslinger): add Cat Gun variant and Control Strip integration spec  _(Richard Pinedo, 2026-08-20)_
+- `4eda62cfa` docs(stage-mate): add project-gunslinger-sidecar-mod specification  _(Richard Pinedo, 2026-08-20)_
+- `461fb8a2f` feat(stage-pocket): add automated headless iOS IPA build and release scripts  _(Richard Pinedo, 2026-08-20)_
+- `68c024be1` chore: release v0.9.26-stable.20260820  _(Richard Pinedo, 2026-08-20)_
+- `5b3a4fc1c` feat(stage-mate): bridge expressions & lip-sync to Unity companion, fix DELAY token heuristic  _(Richard Pinedo, 2026-08-20)_
+- `ba526e7cf` docs: refine conversational pacing proposal with event-driven lifecycle and TTS buffer scheduling  _(Richard Pinedo, 2026-08-20)_
+- `bdb06723f` fix(onboarding): add granular error handling in step 7 and robust message example parsing  _(Richard Pinedo, 2026-08-20)_
+- `28f9172d4` fix(stage-mate): support fixed & transient expressions, fix macOS hit-test coords, unlock stage gates  _(Richard Pinedo, 2026-08-20)_
+- `173dab6f7` docs: add proposal for conversational pacing, dynamic thinking fillers & text velocity  _(Richard Pinedo, 2026-08-20)_
+- `f2e00851b` feat(stage-mate): consolidate runtime path to bin/ and support subtractive AIRI outfits  _(Richard Pinedo, 2026-08-20)_
+- `7b815f6c3` fix(install): update completion banner with launcher options and remove auto-start  _(Richard Pinedo, 2026-08-20)_
+- `60f809a5d` docs: normalize design/research/proposal prefixes and archive pr-summary  _(Richard Pinedo, 2026-08-20)_
+- `73ec4fa28` fix(startup): unset ELECTRON_RUN_AS_NODE in all Windows startup scripts to prevent boot crash in VS Code terminal  _(Richard Pinedo, 2026-08-20)_
+- `1b4939d40` build(stage-mate): skip compile gracefully if Unity not found & bypass redundant runtime fetch if built  _(Richard Pinedo, 2026-08-20)_
+- `856149266` docs: spring clean architecture docs to root, expand user manuals, wire obsidian concept graph  _(Richard Pinedo, 2026-08-20)_
+- `bd4dac291` build(stage-tamagotchi): restore isReleaseSigning in electron-builder.config.ts  _(Richard Pinedo, 2026-08-20)_
+- `ed0ace280` docs(stage-mate): add companion runtime distribution guide for Windows agent  _(Richard Pinedo, 2026-08-20)_
+- `6f9b271ff` docs(skills): add airi-comfyui-provider-bridge skill and update sitemap  _(Richard Pinedo, 2026-08-20)_
+- `37f070439` feat(stage-mate): add prebuilt runtime fetcher and startup script integration  _(Richard Pinedo, 2026-08-20)_
+- `545d93701` feat(wardrobe): hierarchical 3D mesh discovery, tri-state tree UI, and Unity ancestor matching  _(Richard Pinedo, 2026-08-20)_
+- `28b8b5521` docs(stage-mate): document macOS Dock snap architecture and lessons learned in navigation guide  _(Richard Pinedo, 2026-08-20)_
+- `ad8b5a6fb` docs(skills): sync skill catalog counts and fix broadcast-channels heading  _(Richard Pinedo, 2026-08-19)_
+- `29275363d` fix(stage-mate): support transparent pixel click-through and direct body drag  _(Richard Pinedo, 2026-08-19)_
+- `6cd2ae7d7` feat(stage-mate,stage-ui-three): standardize wardrobe mesh discovery and outfits on native glTF nodes  _(Richard Pinedo, 2026-08-19)_
+- `f29575c54` docs(skills): enrich broadcast-channels registry, vhack panel map, and text-to-motion pipeline  _(Richard Pinedo, 2026-08-19)_
+- `9e4c26a2b` docs(skills): add airi-acting-cue-act-tokens keystone skill; sync 8-pillar table and scene-hierarchy docs  _(Richard Pinedo, 2026-08-19)_
+- `f8ba3e535` fix(stage-mate): resolve sidecar outfit sync, dynamic reload, and mesh normalization  _(Richard Pinedo, 2026-08-19)_
+- `680312c0f` feat(memory): STMM-cadence incremental maintenance for lifetime artifacts  _(Richard Pinedo, 2026-08-19)_
+- `e9e599fb9` docs(skills): add Eight Pillars of Memory specialized skills and update registry  _(Richard Pinedo, 2026-08-19)_
+- `5025d93bd` docs(skills): update specialized agent skills and customize documentation  _(Richard Pinedo, 2026-08-19)_
+- `d5d7f4a07` feat(vrm): refactor outfits to 3rd tab in customizer & integrate hot-reloading sidecar with stage-mate  _(Richard Pinedo, 2026-08-19)_
+- `941be4aa6` feat(stage-pocket): configure android release signing and add release-packaging skill  _(Richard Pinedo, 2026-08-19)_
+- `35bc1aadd` docs(vrm): update modular outfits architectural design and feature chronicles  _(Richard Pinedo, 2026-08-19)_
+- `44fc2c450` feat(vrm): add real-time inverted mesh probing and live slot testing  _(Richard Pinedo, 2026-08-19)_
+- `4a0515529` feat(vrm): add inline 3D mesh wardrobe builder and slot persistence  _(Richard Pinedo, 2026-08-19)_
+- `b90d90599` feat(tamagotchi): implement --disable-webgl-stage flag and lazy window managers  _(Richard Pinedo, 2026-08-19)_
+- `975e07aa1` docs(skills): add airi-llm-dispatch-gateway and airi-tool-registry-builtin-tools skills  _(Richard Pinedo, 2026-08-19)_
+- `8582a2837` docs(skills): add airi-interaction-pipelines skill covering dialogue pipelines and stop/cancel audit  _(Richard Pinedo, 2026-08-19)_
+- `2138a68d7` build(stage-tamagotchi): add strict resource packaging filters for StageMate  _(Richard Pinedo, 2026-08-19)_
+- `f4b49b19a` fix(stage-ui): fix VRM texture load failures, premature blob revocation, and make vhack binary capture lazy  _(Richard Pinedo, 2026-08-19)_
+- `8c268c01b` fix(build): add Windows StageMate packaging, fix renderer build shims, and sync capacitor android  _(Richard Pinedo, 2026-08-19)_
+- `705530c31` docs(skills): add stage-mate unity skill and fix provider registry skill metadata  _(Richard Pinedo, 2026-08-19)_
+- `d0a483fa9` docs(skills): enrich chatbox/control-strip/caption skills and rename chatbox skill to desktop scope  _(Richard Pinedo, 2026-08-19)_
+- `c178517a8` chore: release v0.9.25-stable.20260818  _(Richard Pinedo, 2026-08-18)_
+- `027faf4e8` feat(windows): configure initial display positions for control strip and actor stage, enhance darwin stagemate process resolution  _(Richard Pinedo, 2026-08-18)_
+- `c407e91db` fix(control-strip): fix MATE and always-on-top actions, add StageMate PID lifecycle tracking  _(Richard Pinedo, 2026-08-18)_
+- `b61d30beb` feat(stage-tamagotchi): bundle StageMate companion in macOS packaging and configure inside-out codesigning  _(Richard Pinedo, 2026-08-18)_
+- `b3e1b475b` docs(stage-mate): pin canonical mate-engine upstream commit hash and add engine:clean script  _(Richard Pinedo, 2026-08-18)_
+- `9c194fdd5` feat(control-strip): add companion floaties and snack props popover with featured presets and custom recipe builder  _(Richard Pinedo, 2026-08-18)_
+- `9e3dc7d2b` fix(stage-ui): resolve model sync proxy clone error and eagerly load display-models metadata in control strip  _(Richard Pinedo, 2026-08-18)_
+- `d51163ff7` feat(stage-mate): support dynamic prop materials protocol and interactive flavor control in harness  _(Richard Pinedo, 2026-08-18)_
+- `2a142becb` docs(stage-mate): add comprehensive architecture & navigation guide for mate-engine  _(Richard Pinedo, 2026-08-18)_
+- `a32c46f7a` fix(stage-mate): dynamically activate root UI hierarchy on radial pie menu open  _(Richard Pinedo, 2026-08-18)_
+- `d8bf79db2` feat(stage-mate): wire always-on-top and size preset relays across AIRI and unity sidecar  _(Richard Pinedo, 2026-08-18)_
+- `16ced37d8` fix(stage-ui): propagate previewed modelId to VRMExpressions in settings  _(Richard Pinedo, 2026-08-18)_
+- `8e9224f38` merge(stage-mate): resolve interaction lockouts and enforce workspace purity on main  _(Richard Pinedo, 2026-08-18)_
+- `aae944ddd` fix(stage-mate): resolve interaction lockouts, radial scale checks, and enforce workspace purity  _(Richard Pinedo, 2026-08-18)_
+- `a6c175f41` docs(motion): add multi-tier motion hierarchy with kimodo and tmr-soma research  _(Richard Pinedo, 2026-08-18)_
+- `2c9704103` fix(stage-mate): prevent eager startup VRM swap, unlock tutorial gate, and document rig architecture  _(Richard Pinedo, 2026-08-17)_
+- `0ebcb7710` fix(onboarding): fix whisper download progress calculation and improve webllm model selection UX  _(Richard Pinedo, 2026-08-17)_
+- `6c09f5305` fix(stage-mate): resolve macOS window blur underflows and prune settings UI framing  _(Richard Pinedo, 2026-08-17)_
+- `9f0ec0be8` feat(stage-mate): filter standalone pie menu buttons and add architectural navigation guide  _(Richard Pinedo, 2026-08-17)_
+- `c747782a1` fix(stage-mate): guard Windows-specific NAudio and Win32 P/Invokes for clean macOS and cross-platform execution  _(Richard Pinedo, 2026-08-17)_
+- `a2722f55a` Merge remote-tracking branch 'origin/main'  _(Richard Pinedo, 2026-08-17)_
+- `0bb2cf188` fix(stage-ui): bundle web-llm statically in web worker to resolve runtime module specifier error  _(Richard Pinedo, 2026-08-17)_
+- `69d9c5ff3` feat(stage-mate): implement subtractive StageMateBridge on Mate Engine Main scene  _(Richard Pinedo, 2026-08-17)_
+- `a7fa85745` feat(stage-mate): modular sidecar core with dynamic VRM loading, sway dynamics, and IPC relay  _(Richard Pinedo, 2026-08-17)_
+- `73c91f5be` docs(skills): document memory limits, pre-flight grounding panel, and time awareness  _(Richard Pinedo, 2026-08-17)_
+- `a77cef5df` docs(onboarding): document Advanced Setup Lab evolution and align V2 onboarding specs  _(Richard Pinedo, 2026-08-17)_
+- `f9dc8c7c3` feat(stage-mate): establish decomposed companion architecture and standalone window initialization  _(Richard Pinedo, 2026-08-17)_
+- `df8df6eaf` fix(providers): unblock local whisper in electron settings and update catalog  _(Richard Pinedo, 2026-08-17)_
+- `a0533c4e9` docs(journal): inscribe LookAt post-mortem, unity-src architecture, cross-platform pipeline, monolith decomposition, and base feature tour  _(Richard Pinedo, 2026-08-17)_
+- `cac835638` Merge remote-tracking branch 'origin/main' into main (preserve tested two-tier positioning & post-handshake sync)  _(Richard Pinedo, 2026-08-17)_
+- `5888dd29e` feat(stage-mate): implement post-handshake state sync, two-tier positioning persistence, and customizer viewport modes  _(Richard Pinedo, 2026-08-17)_
+- `44b93fa3b` feat(stage-mate): decouple unity-src overlay from upstream and add cross-platform build scripts  _(Richard Pinedo, 2026-08-17)_
+- `3ced1f376` feat(stage-mate): implement Option A dynamic model cache gate and Control Strip customizer integration  _(Richard Pinedo, 2026-08-16)_
+- `7a34e713e` feat(stage-mate): add interactive TUI harness and document stage chrome parity  _(Richard Pinedo, 2026-08-16)_
+- `ac825bfc3` docs(stage-mate): document viewport interaction spec and add harness multi-model swap  _(Richard Pinedo, 2026-08-16)_
+- `392bfb5a3` feat(event-log): wire text/image journals, voice STT, and tool results into event ledger  _(Richard Pinedo, 2026-08-16)_
+- `31c6ddc8c` feat(proactivity): implement busy pipe mutex, prefix-cache tail framing, and event ledger logging  _(Richard Pinedo, 2026-08-16)_
+- `68c7352ba` docs(stage-mate): add required-reading cross-refs to sidecar journal  _(Richard Pinedo, 2026-08-16)_
+- `1ea4ee22f` docs(stage-mate): add required-reading cross-refs to sidecar journal  _(Richard Pinedo, 2026-08-16)_
+- `5fbfa4bd9` feat(stage-mate): idle animation cycle driven over WebSocket harness  _(Richard Pinedo, 2026-08-16)_
+- `5f295eff7` feat(stage-mate): add Mate-Engine sidecar prototype with mock harness and macOS build  _(Richard Pinedo, 2026-08-16)_
+- `dbb470d8f` feat(settings): enrich screen watching tab with developer preview & visual source picker  _(Richard Pinedo, 2026-08-16)_
+- `b871715ab` feat(mobile): seamless iOS Cloudflare PKCE OAuth interceptor and REST bridge  _(Richard Pinedo, 2026-08-16)_
+- `3f8021465` feat(settings): revamp proactivity tab with 5 sub-tabs & tail framing proposal  _(Richard Pinedo, 2026-08-15)_
+- `9a07edef3` feat(cors): shared CORS bypass list, Web reverse-proxy interceptor, and ComfyUI DJ engine proposal  _(Richard Pinedo, 2026-08-15)_
+- `c1da08f29` feat(stage-web): add OAuth dev bridge, account auto-resolution, and document Cloudflare gotchas  _(Richard Pinedo, 2026-08-15)_
+- `32e21b15c` feat(cloudflare): add Web CORS Reverse-Proxy Worker deployment and universal PKCE/KV edge client  _(Richard Pinedo, 2026-08-15)_
+- `7112021e9` fix(hearing): reclaim vram on whisper model switch, fix word truncation, and add force reload  _(Richard Pinedo, 2026-08-15)_
+- `068193e29` docs(hearing): add design document and skill reference for local whisper stt  _(Richard Pinedo, 2026-08-15)_
+- `2ec1ced3d` refactor(hearing): consolidate local whisper stt under whisper-local & enforce single-tenant cache  _(Richard Pinedo, 2026-08-15)_
+- `64ab9f3f3` feat(stage-edge): add auto-refresh to inspect-kv and gitignore kv-dump artifacts  _(Richard Pinedo, 2026-08-15)_
+- `94a8e030a` feat(edge-vault): implement Cloudflare KV airi-edge-vault credential sync and auto-restore on login  _(Richard Pinedo, 2026-08-15)_
+- `c8057cd86` feat(onboarding): add Cloud Infrastructure and Selective Restore steps for Cloudflare flow  _(Richard Pinedo, 2026-08-15)_
+- `b0f9904da` feat(cloudflare): extract useCloudflareStore and enable Sign In with Cloudflare in onboarding  _(Richard Pinedo, 2026-08-15)_
+- `e197489df` fix(sync-engine): stream binary blobs directly to S3 and ensure initial remote manifest creation  _(Richard Pinedo, 2026-08-15)_
+- `27ff3d599` docs: add major pending roadmap items including Sign in with Cloudflare and Live2D silhouette parity  _(Richard Pinedo, 2026-08-15)_
+- `5024c6c31` feat(stage-pocket,docs): support mobile landscape orientation and update mobile revamp architecture spec  _(Richard Pinedo, 2026-08-15)_
+- `56bcf3250` feat(stage-web,control-strip): coordinate opposite-edge docking and cursor icon for viewport cycler  _(Richard Pinedo, 2026-08-15)_
+- `802888d65` refactor(stage-web,chat): unify header across all breakpoints and streamline ChatArea action bar  _(Richard Pinedo, 2026-08-15)_
+- `cd072def9` feat(stage-mobile): unify mobile chat layout with dual presentation modes and cross-platform parity  _(Richard Pinedo, 2026-08-15)_
+- `00c2ea090` fix(stage-web,stt): enable web settings back navigation and enhance stt error alerts  _(Richard Pinedo, 2026-08-15)_
+- `0fa51b82b` fix(transitions): resolve undefined transitionName and add error boundaries in stage-pocket  _(Richard Pinedo, 2026-08-15)_
+- `e7b845b03` fix(speech): synchronize character voice profiles and elevate modal z-indices  _(Richard Pinedo, 2026-08-14)_
+- `03a697cc3` fix(onboarding): auto-launch setup wizard, add hearing hero cards, and fix web-speech-api iOS streaming  _(Richard Pinedo, 2026-08-14)_
+- `a1a7f6d9f` feat(mobile): add 4 distinct sheet postures with mouse drag and quick-action collapse/expand controls  _(Richard Pinedo, 2026-08-14)_
+- `066378f80` fix(onboarding, stage, chat): fix model activation, audio transcription, control strip versioning, and mobile chat layout  _(Richard Pinedo, 2026-08-14)_
+- `49706196a` feat(onboarding): add dual voice profiles, fix live greeting preview, modal stop-propagation, and settings card transitions  _(Richard Pinedo, 2026-08-14)_
+- `f0aa23c75` fix(mobile): fix onboarding v2 blank state & airi-card 504 crash; update producer defaults  _(Richard Pinedo, 2026-08-14)_
+- `8409ad49a` feat(mobile): wire ProducerGuidanceModal + ProducerChoiceBubble into WhisperComposerBar  _(Richard Pinedo, 2026-08-14)_
+- `c4053c6b4` feat(onboarding): show HuggingFace token required modal on 401 gated voice error in speech step  _(Richard Pinedo, 2026-08-14)_
+- `f5782f867` docs(mobile): add Lessons Learned section - Vue Transition scoped CSS lockup, KeepAlive name matching, invisible overlay bug  _(Richard Pinedo, 2026-08-14)_
+- `1bd2d5d86` fix(mobile): remove stuck Transition from WhisperComposerBar config modal - same scoped CSS opacity lockup  _(Richard Pinedo, 2026-08-14)_
+- `32fc409ff` fix(mobile): remove stuck Vue Transition wrappers from all three popovers causing opacity:0 lockup  _(Richard Pinedo, 2026-08-14)_
+- `0d1cbee26` feat(mobile): clean sans font, remove captions mode from mobile utility popover, and add click stop guards  _(Richard Pinedo, 2026-08-14)_
+- `b1aa20771` feat(mobile): decompose WhisperDock into shared WhisperComposerBar and MobileWhisperSheet with unconfigured safety modal  _(Richard Pinedo, 2026-08-14)_
+- `3c5e3172c` feat(stage): add theme-aware floating hearts stage scene, frosted light control strip, and unconstrained mobile strip customizer  _(Richard Pinedo, 2026-08-14)_
+- `1b12dbf1d` feat(mobile): add full-screen control strip customizer with edge notch docking and drag positioning  _(Richard Pinedo, 2026-08-14)_
+- `af2683d4a` feat(mobile): overhaul mobile stage header with story timeline switcher and pure Vue popovers  _(Richard Pinedo, 2026-08-14)_
+- `0728fa75b` feat(mobile): revamp mobile stage chrome, ambient hearts layer, and spec 4-way interaction architecture  _(Richard Pinedo, 2026-08-14)_
+- `72221a191` feat(card-creation): resolve custom expression and motion labels in acting tab helpers  _(Richard Pinedo, 2026-08-14)_
+- `9eb603694` feat(mobile): enable live HMR reload, fix quick access grid, card creator dialog, and onboarding skipping  _(Richard Pinedo, 2026-08-14)_
+- `dd31589dd` feat(audio): add real-time SSE audio streaming, actor pacing, and chat sync fixes  _(Richard Pinedo, 2026-08-14)_
+- `011fd1fb0` feat(attention-ecology): live-only screen monitoring with dual error and interest gating  _(Richard Pinedo, 2026-08-14)_
+- `8e44c1d99` Merge remote-tracking branch 'origin/main'  _(Richard Pinedo, 2026-08-14)_
+- `e47c5947f` feat(attention-ecology): add warmup progress, cross-platform capture, and simulation mode to live dashboard  _(Richard Pinedo, 2026-08-14)_
+- `e9f0a6548` feat(onboarding): overhaul consciousness step with live model querying and mobile networking fixes  _(Richard Pinedo, 2026-08-14)_
+- `2c36925b5` refactor(onboarding): replace legacy v1 onboarding with canonical v2 flow, fix settings back navigation, and configure ios export compliance  _(Richard Pinedo, 2026-08-13)_
+- `1acea16b6` fix(stage-edge): point exports to TypeScript source for workspace typechecking  _(Richard Pinedo, 2026-08-13)_
+- `76d0025ff` fix(web-llm): use vite-ignore for web-llm dynamic import & update cors proposal  _(Richard Pinedo, 2026-08-13)_
+- `1fd0c157f` feat(settings): improve voice setup UX with explicit edit buttons and studio guidance banners  _(Richard Pinedo, 2026-08-13)_
+- `6e81876de` build: set CSC_IDENTITY_AUTO_DISCOVERY=false in build:mac script  _(Richard Pinedo, 2026-08-13)_
+- `6c6481fd7` chore: release v0.9.24-stable.20260813  _(Richard Pinedo, 2026-08-13)_
+- `068d427c3` feat(card-editor): surface Caption FX & Expressive Speech Bubble templates in AI Generator and Acting Tab  _(Richard Pinedo, 2026-08-13)_
+- `335710354` feat(captions): add ambient stars and top border 6-pointed star blooms  _(Richard Pinedo, 2026-08-13)_
+- `2dce726ed` feat(captions): add vector heart, teardrop rain, scanline, and rim star bloom renderers  _(Richard Pinedo, 2026-08-13)_
+- `5fa52bfb4` feat(captions): implement 4-channel FX engine, vector bubble path builder, and sentence trigger parser  _(Richard Pinedo, 2026-08-13)_
+- `9ef7106b3` docs: add isolated feature branch strategy note to HMR resilience initiative  _(Richard Pinedo, 2026-08-13)_
+- `f620aebcf` feat(salience): integrate web-rwkv salience gating UI and multi-window proactivity delegation  _(Richard Pinedo, 2026-08-13)_
+- `6a768c6d7` docs(captions): finalize head-tethered caption FX design consistency and PIXI mask container hierarchy  _(Richard Pinedo, 2026-08-13)_
+- `1bf29f778` docs(captions): refine head-tethered captions design with vector geometry contract and channel concurrency  _(Richard Pinedo, 2026-08-13)_
+- `6250398df` docs(captions): update head-tethered captions design with 4-channel FX architecture and parametric vector builder  _(Richard Pinedo, 2026-08-13)_
+- `dc9dc2707` feat(cloud-relay): add workers.dev subdomain probing, slugification, and registration UX  _(Richard Pinedo, 2026-08-13)_
+- `20ddf8a13` feat(stage-ui): default settings/hearing/auto-send-enabled to true  _(Richard Pinedo, 2026-08-13)_
+- `095296cfc` docs: update Sol review file with appended sign-off feedback  _(Richard Pinedo, 2026-08-13)_
+- `94e43da63` docs: integrate Sol final sign-off requirements into HMR resilience architecture initiative  _(Richard Pinedo, 2026-08-13)_
+- `d1e869999` docs: integrate Kimi third-pass review findings into HMR resilience architecture initiative  _(Richard Pinedo, 2026-08-13)_
+- `4bbab69e5` docs: integrate Sol review feedback into HMR resilience architecture initiative  _(Richard Pinedo, 2026-08-13)_
+- `746dae420` docs: add raw first-pass peer review reference file  _(Richard Pinedo, 2026-08-13)_
+- `6a0ac7577` docs: enrich HMR resilience architecture initiative with peer review findings  _(Richard Pinedo, 2026-08-13)_
+- `ce5a95a20` docs: establish HMR resilience architecture initiative and Rosetta Stone references  _(Richard Pinedo, 2026-08-13)_
+- `4259e2531` fix(stage-tamagotchi): scope transparency guard and implement geometric notch hit-testing  _(Richard Pinedo, 2026-08-13)_
+- `ba2a8ec4d` feat(onboarding): centralize starter characters and implement CCv3 card synthesis  _(Richard Pinedo, 2026-08-13)_
+- `e634fe8c6` fix(stage-ui): add selective model cache deletion and handle corrupted WebLLM IndexedDB database stubs  _(Richard Pinedo, 2026-08-12)_
+- `13ed0fd8d` fix(onboarding): restore Whisper model dropdown for app-local-audio-transcription & add VRAM specs  _(Richard Pinedo, 2026-08-12)_
+- `6aec44c29` feat(onboarding): auto-fill credentials & fetch dynamic models/listVoices in Voice Studio  _(Richard Pinedo, 2026-08-12)_
+- `7f3c6de39` feat(onboarding): polish UX navigation, add Companion Wizard to settings & fix App (Local) STT  _(Richard Pinedo, 2026-08-12)_
+- `bf73bd820` fix(live2d): draw seamless single-path vector for head-tethered caption bubble and tail  _(Richard Pinedo, 2026-08-12)_
+- `681388da6` feat(onboarding): transition to Companion Wizard & quick-pick LLM brain  _(Richard Pinedo, 2026-08-12)_
+- `24c500762` feat(onboarding): overhaul step-4 card import wizard & hub curation  _(Richard Pinedo, 2026-08-12)_
+- `c321c0795` feat(event-log): emit live user ingestion and assistant response events to Event Ledger  _(Richard Pinedo, 2026-08-12)_
+- `0eab8306f` feat(captions): implement bite-sized micro-pacer for head-tethered live2d captions  _(Richard Pinedo, 2026-08-12)_
+- `af9a46b4f` feat(captions): integrate sentence sync protocol, actor outline color accent, and state persistence into head-tethered caption  _(Richard Pinedo, 2026-08-12)_
+- `eb1d2027e` feat(event-log): implement unified event log store and workspace route drawer empty state UI  _(Richard Pinedo, 2026-08-12)_
+- `da944a403` feat(stage-ui-live2d): complete real-time 3D perspective skew, TypedArray memory resolution, and cute emoji caption  _(Richard Pinedo, 2026-08-12)_
+- `b7e952d53` feat(stage-ui-live2d): add viewport boundary clamping, rich telemetry, and head anchor positioning for tethered captions  _(Richard Pinedo, 2026-08-12)_
+- `0dad480db` refactor(stage-tamagotchi): update customizer page and edge bundle code  _(Richard Pinedo, 2026-08-12)_
+- `4066ca897` feat(stage-ui): add Live2D head-tethered speech caption bubble component  _(Richard Pinedo, 2026-08-12)_
+- `e6c1f8548` fix(onboarding): replace broken speech icon in Step 7 stage calibration  _(Richard Pinedo, 2026-08-12)_
+- `11f00c243` feat(onboarding): refine Step 6 Her Voice Studio layout, Kokoro heart icon, and cloud provider filtering  _(Richard Pinedo, 2026-08-12)_
+- `cbaa12b42` docs(skills): audit and update skill files with design doc citations, audit tooling, and specialized caption/customizer skills  _(Richard Pinedo, 2026-08-11)_
+- `4ff43fa10` feat(onboarding): refine Onboarding V2 wizard steps 4-7, window dimensions, and webview card interception  _(Richard Pinedo, 2026-08-11)_
+- `ea3e19bc2` feat(onboarding): normalize Starter Cards grid, add Reka UI info popover, and expand gold standard spec  _(Richard Pinedo, 2026-08-11)_
+- `cb0e12ebb` fix(stage-tamagotchi): fix Windows dev launch and electron externalization  _(Richard Pinedo, 2026-08-11)_
+- `8c80472d4` fix(chat): align cross-window active session state and prevent timeline message leaks  _(Richard Pinedo, 2026-08-11)_
+- `1a4082881` docs: finalize master plan and author 38 specialized AIRI skills  _(Richard Pinedo, 2026-08-11)_
+- `4cea0c3f4` feat(onboarding): update onboarding V2 spec and implement transient draft composition  _(Richard Pinedo, 2026-08-11)_
+- `dad49ed5c` docs: overhaul Rosetta Stone index and add specialized skills master plan  _(Richard Pinedo, 2026-08-11)_
+- `396b15f93` fix(stage-tamagotchi): auto-repair path.txt formatting in ensure-electron preflight  _(Richard Pinedo, 2026-08-11)_
+- `e8e7d5d6f` fix(stage-tamagotchi): explicitly clear ELECTRON_RUN_AS_NODE in dev scripts  _(Richard Pinedo, 2026-08-11)_
+- `56613ba0f` feat(onboarding): implement V2 Step 2 Consciousness WebLLM in-context loader, store/card sync & gate unwrapping fix  _(Richard Pinedo, 2026-08-11)_
+- `8341b4704` fix(stage-tamagotchi): detect uninstalled path.txt state in ensure-electron preflight  _(Richard Pinedo, 2026-08-11)_
+- `e235b0241` feat(onboarding): implement V2 Step 1 STT Playground with provider grid, whisper loader, lock key hotkeys & verification gate  _(Richard Pinedo, 2026-08-10)_
+- `5ed5e8dc2` build(stage-edge): update bundled worker script artifact  _(Richard Pinedo, 2026-08-10)_
+- `8b6ef46e4` fix(stage-ui): allow local providers to construct instances without API key credentials  _(Richard Pinedo, 2026-08-10)_
+- `f79cf167a` fix(stage-tamagotchi): resolve typecheck errors in chat and vision devtools  _(Richard Pinedo, 2026-08-10)_
+- `a19617dd4` docs: eliminate curl  _(Richard Pinedo, 2026-08-10)_
+- `f3f55106d` feat(edge): store system prompt in KV storage to bypass 5.1KB Cloudflare text binding cap, scaffold onboarding v2 & fix z-index  _(Richard Pinedo, 2026-08-10)_
+- `c6d73d665` docs(onboarding): finalize modernized 7-step onboarding specification  _(Richard Pinedo, 2026-08-10)_
+- `613420ef7` feat(onboarding): add modernized onboarding proposal, tray setup wizard shortcut & generateObject web-llm fix  _(Richard Pinedo, 2026-08-10)_
+- `a0504c900` fix(web-llm): resolve sliding_window_size vs context_window_size assertion error in gemma3  _(Richard Pinedo, 2026-08-10)_
+- `d9dae32eb` feat(providers): add built-in WebLLM WebGPU provider, full width layout, search indexing & Local Free AI shortcut  _(Richard Pinedo, 2026-08-10)_
+- `7f1c6b654` docs(proposal): incorporate technical audit fixes for getGpuExecutor, Cache API, and serial multi-instance reloading  _(Richard Pinedo, 2026-08-10)_
+- `690fcbfa2` docs(proposal): add web-llm 0.2.84 curated top-5 model tiering & VRAM footprints  _(Richard Pinedo, 2026-08-10)_
+- `105530c10` docs(proposal): add 21 prebuilt WebGPU model architecture families table  _(Richard Pinedo, 2026-08-10)_
+- `01fcd6157` docs(proposal): finalize WebLLM implementation plan at tail end of proposal  _(Richard Pinedo, 2026-08-10)_
+- `ee4d5d318` docs(proposal): add WebLLM built-in WebGPU provider & update Rosetta Stone provider registry architecture  _(Richard Pinedo, 2026-08-10)_
+- `c806e7085` docs(proposal): append Section 13 WebLLM (@mlc-ai/web-llm) architecture  _(Richard Pinedo, 2026-08-10)_
+- `464b2d2b0` fix(tools): restrict fork-explorer code search query strictly to airi forks  _(Richard Pinedo, 2026-08-10)_
+- `dfc8b267b` chore: ignore .fork-explorer-cache.json  _(Richard Pinedo, 2026-08-10)_
+- `5d3168867` feat(tools): add Project Fork Explorer CLI & API fingerprinting proposal  _(Richard Pinedo, 2026-08-10)_
+- `c784d837c` fix(security): sanitize hardcoded API key in gemini-live-pocs utility script  _(Richard Pinedo, 2026-08-09)_
+- `ed62bfc33` fix(speech): Pocket TTS local speech provider model binding & combobox fixes  _(Richard Pinedo, 2026-08-09)_
+- `a6c0e021e` docs(live2d): Live2D DSL playground handoff & documentation  _(Richard Pinedo, 2026-08-09)_
+- `143291ed5` feat(vision): Attention Ecology 0-cost WebGPU guard & devtools inspector (Phase 4)  _(Richard Pinedo, 2026-08-09)_
+- `b0a0cc4ae` feat(salience): RWKV 0.1B salience gate UI & chat grounding integration (Phase 6)  _(Richard Pinedo, 2026-08-09)_
+- `09f8f58f4` feat(settings): index Developer Settings (/settings/system/developer) in search bar autocomplete directory  _(Richard Pinedo, 2026-08-09)_
+- `3201e6eaa` fix(speech): write provider options to providersStore.providers for reactive voice reloading  _(Richard Pinedo, 2026-08-09)_
+- `2540644f4` fix(speech): mutate real reactive getProviderInstanceConfig options instead of temporary shadow object  _(Richard Pinedo, 2026-08-09)_
+- `f96f43a37` fix(speech): bind v-model=model to ProviderModelBrowser & clean debug logs  _(Richard Pinedo, 2026-08-09)_
+- `e882f33ae` fix(speech): unify Pocket TTS model selection & fix listVoices model fallback  _(Richard Pinedo, 2026-08-09)_
+- `3da5a19f7` fix(speech): bi-directionally sync Pocket TTS language dropdown & add Lola to voice presets  _(Richard Pinedo, 2026-08-09)_
+- `be94e28d5` docs(rwkv): update Rosetta Stone Echo-Chips provenance & finalize salience gate proposal spec  _(Richard Pinedo, 2026-08-09)_
+- `bb95caa8a` feat(live2d-runtime): support change_cos structured targets & state-preserving costume swaps (67/67 passed)  _(Richard Pinedo, 2026-08-09)_
+- `f0d184e59` feat(speech): catalog 26 Kyutai Pocket TTS voices & filter dropdown by language selection (Phase 7)  _(Richard Pinedo, 2026-08-09)_
+- `7f6d2e655` feat(live2d-runtime): implement MotionEnable/MotionDisable toggle gating & intimacy store harness test (52/52 passed)  _(Richard Pinedo, 2026-08-09)_
+- `6bd3b61fc` feat(attention-ecology): update CLI harness observers, stage-2 OCR patterns & pocket TTS viability docs  _(Richard Pinedo, 2026-08-09)_
+- `71412d6fa` feat(attention-ecology): add live desktop ASCII terminal dashboard script & doc spec  _(Richard Pinedo, 2026-08-09)_
+- `27bd42f62` feat(vision): integrate Phase 4 Attention Ecology Guard into stage-ui & devtools dashboard  _(Richard Pinedo, 2026-08-09)_
+- `4a2ec9239` docs(telegram): add complete Telegram integration design spec with WebApps, SSE streaming, and 2-way voice notes  _(Richard Pinedo, 2026-08-09)_
+- `e0da48988` docs(rwkv): add Phase 6 RWKV salience gate chatbox UI integration proposal  _(Richard Pinedo, 2026-08-09)_
+- `9504bc310` fix(live2d-runtime): fix runGroup named item matching & add headless DSL VM harness (42/42 passed)  _(Richard Pinedo, 2026-08-09)_
+- `0b9a1501d` feat(attention-ecology): implement Phase 3 VLM semantic summary forwarder (8/8 passed)  _(Richard Pinedo, 2026-08-09)_
+- `bb4c82e40` feat(attention-ecology): integrate tesseract.js WASM OCR for Phase 2 salience promotion (7/7 passed)  _(Richard Pinedo, 2026-08-09)_
+- `4cfb99427` docs(discord): document 15m idle sleep channel notification for cloud relay  _(Richard Pinedo, 2026-08-09)_
+- `cc5b3b194` test(rwkv): validate Phase 4b salience recall (F1 0.86, Precision 0.90) and update plan  _(Richard Pinedo, 2026-08-09)_
+- `73734862e` feat(speech): forward hfToken to worker for gated presets and update viability docs  _(Richard Pinedo, 2026-08-09)_
+- `13724a5af` test(attention-ecology): implement Phase 1 cleanroom harness & benchmark suite  _(Richard Pinedo, 2026-08-09)_
+- `645abbfe6` feat(speech): implement Kyutai Pocket TTS predefined voice presets (Phase 6)  _(Richard Pinedo, 2026-08-09)_
+- `b29df0038` docs(discord): document organic /chat wake and multi-host /togglebot cloud relay architecture  _(Richard Pinedo, 2026-08-09)_
+- `3fdefe288` test(rwkv): Phase 4b boundary-sweep + per-layer Δh engine for toggle4  _(Richard Pinedo, 2026-08-09)_
+- `a1b11f853` test(rwkv): add Phase-4b real-time hidden-state delta tracking (toggle4)  _(Richard Pinedo, 2026-08-09)_
+- `505c790b0` test(rwkv): add grammar-constrained type-enum sampler (Phase 4 echo-chip eval)  _(Richard Pinedo, 2026-08-09)_
+- `61fe9a4f8` feat(speech): complete Kyutai Pocket TTS neural flow sampling engine & voice cloning  _(Richard Pinedo, 2026-08-08)_
+- `2a1f1982d` feat(speech): implement local Kyutai Pocket TTS engine & RWKV test harness updates  _(Richard Pinedo, 2026-08-08)_
+- `88016f6f9` chore: release v0.9.23-stable.20260808  _(Richard Pinedo, 2026-08-08)_
+- `4b1cb2b02` feat(stage-edge): implement visual memory review modal & auto execution mode handover  _(Richard Pinedo, 2026-08-08)_
+- `4ad0f0889` feat(stage-edge): add smart conversation history seeding & 2-way rolling memory for Cloud Relay  _(Richard Pinedo, 2026-08-08)_
+- `fc49ea817` refactor(stage-edge): purge Gemini branding, enforce provider-agnostic 3-part LLM tuple (baseUrl/model/apiKey)  _(Richard Pinedo, 2026-08-08)_
+- `08ad4773c` fix(discord): 24/7 Cloudflare Worker Edge deployment, Ed25519 signature verification, and dynamic persona bindings  _(Richard Pinedo, 2026-08-08)_
+- `5f47a9254` docs(rwkv): decouple Echo Chips offline synthesis into proposal-echo-chips-rwkv-synthesis.md and establish 6-phase roadmap  _(Richard Pinedo, 2026-08-08)_
+- `1e4187b65` docs(discord): incorporate Kimi's full architecture analysis & local routing specifications into design-discord-context-routing.md  _(Richard Pinedo, 2026-08-08)_
+- `aad39f918` fix(discord): Cloudflare account auto-resolution, OAuth deployment auto-prompt & design docs update  _(Richard Pinedo, 2026-08-08)_
+- `25219977e` feat(discord): 2-step Cloud Relay deployment review flow & CORS bypass coalescence  _(Richard Pinedo, 2026-08-08)_
+- `a76241b1a` fix(stage-tamagotchi): consolidate stage-caption follow rules in main process and gate ghost capture window  _(Richard Pinedo, 2026-08-08)_
+- `f3e2a70df` fix(stage-ui): resolve actor model desync on multi-actor pre-speech writes (v4)  _(Richard Pinedo, 2026-08-08)_
+- `8088171f7` docs(discord): update cloud relay architecture spec and 3-tab control plane mockup  _(Richard Pinedo, 2026-08-08)_
+- `b69dca136` feat(providers): support multi-instance selection and 1-click active character model activation  _(Richard Pinedo, 2026-08-08)_
+- `0a64a6bab` fix(navigation): prevent history loop in settings and provider pages  _(Richard Pinedo, 2026-08-08)_
+- `4ca6f268c` fix(script): make start_airi.sh check dependencies and resolve turbo/electron-vite automatically  _(Richard Pinedo, 2026-08-08)_
+- `e8380786e` fix(providers): remove unused providers variable in transcription-provider-settings.vue  _(Richard Pinedo, 2026-08-08)_
+- `01a054bdc` feat(providers): modernize headers, consoleUrl endcaps, speech/STT layouts, and default local CORS bypass  _(Richard Pinedo, 2026-08-08)_
+- `e35ca85e1` feat(providers): bind per-instance config, add API key eye toggle, endcap console link, and i18n keys  _(Richard Pinedo, 2026-08-08)_
+- `adaf74c8f` feat(providers): overhaul provider settings page hero header, multi-instance modals, and exposed form layout  _(Richard Pinedo, 2026-08-07)_
+- `bf3ef2c46` fix(navigation): fix settings layout back button routing to provider category anchor and missing i18n keys  _(Richard Pinedo, 2026-08-07)_
+- `9893e7110` feat(stage-pages): mount ProviderInstancesSection and ProviderDangerZone in chat provider settings page  _(Richard Pinedo, 2026-08-07)_
+- `cd1b26252` feat(live2d-runtime): add HeadlessDslTestHarness scenario runner & automated test suite  _(Richard Pinedo, 2026-08-07)_
+- `389325a3e` feat(live2d): auto-register and track declared VarFloats on heap during manifest load and evaluation  _(Richard Pinedo, 2026-08-07)_
+- `755fcc1e9` feat(live2d): dispatch motion groups to dslVM during setMotion playback  _(Richard Pinedo, 2026-08-07)_
+- `9972f73b2` fix(stage-ui): export model-selector dialog subpath in package.json  _(Richard Pinedo, 2026-08-07)_
+- `b018b51dd` fix(live2d): resolve DisplayModel type property access in playground pages  _(Richard Pinedo, 2026-08-07)_
+- `1c41ad5b7` test(live2d): add unit test for singular/plural & case-insensitive group fallback matching  _(Richard Pinedo, 2026-08-07)_
+- `3d441b72a` feat(live2d): complete Phase 4 Live2D DSL playground, zip-loader fixes & real-model integration tests  _(Richard Pinedo, 2026-08-07)_
+- `1f0533c1f` fix(stage-ui): complete Phase 5 upstream migration compatibility, credential gating, and unit tests  _(Richard Pinedo, 2026-08-07)_
+- `02aa5261f` docs(live2d): remove erroneous .lpk format reference from Phase 4 plan  _(Richard Pinedo, 2026-08-07)_
+- `082bf22b7` docs(live2d): record integration commits f3513968a and 6c0fe6e60 and add Phase 4 standalone playground directives  _(Richard Pinedo, 2026-08-07)_
+- `4920235f5` docs: update live2d engine plan progress log  _(Richard Pinedo, 2026-08-07)_
+- `a9d0e81d1` chore: remove test-qwen.js scratch file from repo  _(Richard Pinedo, 2026-08-07)_
+- `ad9c6726e` fix(stage-ui): normalize legacy provider credential aliases and discard empty stubs during migration  _(Richard Pinedo, 2026-08-07)_
+- `f3513968a` feat(stage-ui-live2d): add dsl-intimacy store and wire runtime adapter  _(Richard Pinedo, 2026-08-07)_
+- `6c0fe6e60` feat(stage-ui): bridge Live2D DSL choice menus & intimacy to dating-sim overlay (Phase 3)  _(Richard Pinedo, 2026-08-06)_
+- `283ce8db9` docs: update Emotion/Motion Expression Library proposal to Rev 5 (Plugin Extension Hook Pattern)  _(Richard Pinedo, 2026-08-06)_
+- `b5638b37d` feat(stage-ui): complete Provider Studio UI overhaul & model browser (Phase 4 complete)  _(Richard Pinedo, 2026-08-06)_
+- `ed51614eb` docs: add proposal for Emotion/Motion Expression Library (Rev 4)  _(Richard Pinedo, 2026-08-06)_
+- `d3025d255` refactor(stage-ui): smart field prioritization for speech & transcription provider settings  _(Richard Pinedo, 2026-08-06)_
+- `42bd53b90` refactor(stage-ui): implement instance-aware model fetching & credential gating (Phase 4 Step 3)  _(Richard Pinedo, 2026-08-06)_
+- `6b14b226e` feat(stage-ui): activate multi-instance store facade & mount UI controls (Phase 4 Steps 1 & 2)  _(Richard Pinedo, 2026-08-05)_
+- `5c6732ec1` docs: expand Phase 4 handoff spec with comprehensive file path catalog & analysis protocol  _(Richard Pinedo, 2026-08-05)_
+- `0c5e615ad` docs: add Phase 4 handoff spec for Provider Studio UI & multi-instance activation  _(Richard Pinedo, 2026-08-05)_
+- `8611f9465` refactor(stage-ui): complete provider store phase 3 migration  _(Richard Pinedo, 2026-08-05)_
+- `aea43ef30` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-08-06)_
+- `420e38bb8` feat(stage-ui-live2d): wire Live2D DSL VM adapter & manifest capture (Phase 2)  _(Richard Pinedo, 2026-08-06)_
+- `7af25d3c7` merge: integrate remote live2d-runtime, model-selector perf, and display-models fixes  _(Richard Pinedo, 2026-08-05)_
+- `b0da28aa8` feat(live2d-runtime): add standalone Live2D DSL VM package and test suite  _(Richard Pinedo, 2026-08-05)_
+- `a523460e7` feat(stage-edge): add native Cloudflare OAuth 2.0 PKCE login server  _(Richard Pinedo, 2026-08-05)_
+- `4330b60d4` feat(stage-edge): add Cloudflare API deployer SDK & CLI facade  _(Richard Pinedo, 2026-08-05)_
+- `9a313a178` feat(apps): initialize stage-edge Cloudflare Worker package & design spec  _(Richard Pinedo, 2026-08-05)_
+- `e5d5141ec` refactor(stage-ui): decompose provider store runtime, lifecycle, and selectors (Phase 2)  _(Richard Pinedo, 2026-08-05)_
+- `1570f70d6` feat(scripts): complete Phase 1 Toggle 4 vector delta experiment matrix  _(Richard Pinedo, 2026-08-04)_
+- `b616ba0af` feat(scripts): complete RWKV cleanroom disk cache and Miss Strawberry benchmark  _(Richard Pinedo, 2026-08-04)_
+- `0cea1021b` feat(scripts): initialize standalone RWKV cleanroom test harness & phase 0 verification  _(Richard Pinedo, 2026-08-04)_
+- `742c8087f` docs: add specs for multi-instance provider studio, toggle 4 ML rework, and rwkv harness  _(Richard Pinedo, 2026-08-04)_
+- `123f1d5e8` refactor(stage-ui): decompose monolithic provider store into modular registry family  _(Richard Pinedo, 2026-08-04)_
+- `036989027` fix(stage-ui): trigger shallowRef reactivity on display-models store mutations  _(Richard Pinedo, 2026-08-04)_
+- `70f613681` perf(stage-ui): upgrade model previews to 512x768 WebP and compress metadata cache  _(Richard Pinedo, 2026-08-04)_
+- `e82781936` perf(stage-ui): optimize model selector memory and pause background WebGL scenes  _(Richard Pinedo, 2026-08-04)_
+- `41f8c83e8` feat(stage-ui): optimize MOSS-TTS-Nano voice cloning pipeline, unify decoding path, and add prompt_audio_codes caching  _(Richard Pinedo, 2026-08-04)_
+- `01759196e` feat(docs,stage-ui): triage pending items catalog, optimize VLM forward pipeline, add Cloudflare edge deployment & Live2D blueprints  _(Richard Pinedo, 2026-08-03)_
+- `4fe762eaf` fix(stage-ui, stage-layouts): optimize Cloud model catalog loading and fix deep-link settings back navigation  _(Richard Pinedo, 2026-08-03)_
+- `39786b5aa` build(win): add portable zip target and multi-asset upload support  _(Richard Pinedo, 2026-08-03)_
+- `e89ca5eca` build: clean physical node_modules before Vite bundling in release scripts  _(Richard Pinedo, 2026-08-03)_
+- `dc84460d6` chore: release v0.9.22-stable.20260803  _(Richard Pinedo, 2026-08-03)_
+- `f7d9adc57` perf(stage-ui): optimize model selector performance with set lookups, debounced search, and 100-item pagination  _(Richard Pinedo, 2026-08-03)_
+- `d6443e8f2` perf(stage-ui): optimize display model selector loading and logs  _(Richard Pinedo, 2026-08-03)_
+- `c19d91537` feat(wizard): add story generator trope deck and sanitize nickname placeholders  _(Richard Pinedo, 2026-08-02)_
+- `156ff18a1` feat(motion): ⚡ real-time in-browser FlowMDM ONNX motion diffusion pipeline (WebGPU)  _(Richard Pinedo, 2026-08-02)_
+- `3522a2ab3` feat(motion): integrate client-side FlowMDM ONNX WebGPU diffusion pipeline  _(Richard Pinedo, 2026-08-01)_
+- `e11c02703` docs(agents): add empirical truth and technical pushback requirements  _(Richard Pinedo, 2026-08-01)_
+- `46659e238` feat(settings): update quick shortcuts layout and add onboarding hero banner to animadex wizard  _(Richard Pinedo, 2026-08-01)_
+- `c1808d99d` docs(release): add windows application control action items and update UI settings  _(Richard Pinedo, 2026-07-31)_
+- `e3ef09804` feat(modules): add Text to Motion module page with procedural acting vs FlowMDM provider toggle  _(Richard Pinedo, 2026-07-30)_
+- `11bdae9d8` feat(sync,providers): voice profile reconciliation, data-catalog updates, and FlowMDM settings playground  _(Richard Pinedo, 2026-07-30)_
+- `6342a60a3` refactor(settings): refine quick access grid into 2 thematic rows with square cards  _(Richard Pinedo, 2026-07-30)_
+- `e11505438` feat(sync): direction-aware quota guard, AVIF background reconciliation, and Option B main process compression  _(Richard Pinedo, 2026-07-30)_
+- `eda2f016c` docs(engine-sidecar): add Section 9 MVP Specification and developer mock harness strategy  _(Richard Pinedo, 2026-07-30)_
+- `8c45b2666` docs(engine-sidecar): add tactile interactivity and gaze/saccade audit for MATE Engine  _(Richard Pinedo, 2026-07-30)_
+- `846581c6c` fix(sync-engine): enforce selective sync model download guard and add sync audit script  _(Richard Pinedo, 2026-07-30)_
+- `4a234ea6b` docs(engine-sidecar): refine MATE Engine architecture, proxy tap-points, and <  _(Richard Pinedo, 2026-07-30)_
+- `8f8347ff0` fix(spine): play mapped audio on one-shot motion preview  _(Richard Pinedo, 2026-07-30)_
+- `f094cddb1` feat(settings): add deep quick access shortcuts and spotlight search bar  _(Richard Pinedo, 2026-07-30)_
+- `b4bb6515e` feat(stage-ui): coalesce VMD motions in customizer, fix auto voice config MMD sort, and add additive Live2D motion blending  _(Richard Pinedo, 2026-07-30)_
+- `ada5b98d2` fix(stage-ui-mmd): map sidecar textures for MMD preview rendering and make Spine import non-blocking  _(Richard Pinedo, 2026-07-29)_
+- `c8a55fbc2` refactor(stage-ui): centralize model mapping persistence and implement lazy catalog loading  _(Richard Pinedo, 2026-07-29)_
+- `5016b011a` fix(stage-ui): prevent Proxy file corruption during model metadata persistence and add MMD regression doc  _(Richard Pinedo, 2026-07-29)_
+- `9b817d309` fix(stage-ui): un-proxy model files before localforage persistence  _(Richard Pinedo, 2026-07-29)_
+- `02bdefd46` chore: release v0.9.21-stable.20260729  _(Richard Pinedo, 2026-07-29)_
+- `0d3ada498` chore: update README release artifacts to v0.9.21-stable.20260729  _(github-actions[bot], 2026-07-29)_
+- `1107b9a9f` feat(comfyui): redesign workflow configurator with target selectors and improve chat error formatting  _(Richard Pinedo, 2026-07-29)_
+- `257f76c5c` feat(settings): add MCP third-party notice, case-insensitive search, character model quick-switch, and tray devtools toggle  _(Richard Pinedo, 2026-07-28)_
+- `7eddfb5ff` fix(stage-model): serialize updateStageModel queue and prevent Live2D mutex leaks  _(Richard Pinedo, 2026-07-28)_
+- `f76d870a4` docs/fix: append senior analysis & resolve ControlStrip displayModelId write path  _(Richard Pinedo, 2026-07-28)_
+- `e16ccce99` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-07-28)_
+- `fd5978a83` docs: add airi card design and apply button race condition bugfix analysis  _(Richard Pinedo, 2026-07-28)_
+- `eb02c1a5f` fix(local-whisper): resolve stuck download progress, incorrect double-multiplication percent, and settings scroll layout transitions  _(Richard Pinedo, 2026-07-28)_
+- `feaa93910` feat(live2d): multi-file import queue with toast progress + fix macOS ZIP artifacts  _(Richard Pinedo, 2026-07-27)_
+- `cbdfc3c81` fix(mcp): make MCP server startup non-blocking at app init  _(Richard Pinedo, 2026-07-27)_
+- `ff03f0c5b` refactor(settings): integrate BrainModelPicker and VoiceCreatorModal into Modules tab  _(Richard Pinedo, 2026-07-26)_
+- `e6caf7f25` feat(settings): extract BrainModelPicker and add Director LLM custom override  _(Richard Pinedo, 2026-07-26)_
+- `063d9dd74` docs: update studio manual and actor stage desync documentation  _(Richard Pinedo, 2026-07-26)_
+- `9a5645af9` build: add release date stamp mismatch warning check to release scripts  _(Richard Pinedo, 2026-07-26)_
+- `c08f7911b` chore: release v0.9.20-stable.20260725 & sync model assignment and layout fixes  _(Richard Pinedo, 2026-07-26)_
+- `06a57dbe3` chore: update README release artifacts to v0.9.20-stable.20260725  _(github-actions[bot], 2026-07-26)_
+- `e59dfdfdf` chore(agents): mandate status checks & commit gesture-interaction export and basic-text-area changes  _(Richard Pinedo, 2026-07-25)_
+- `262b5a4ec` chore(agents): elevate git status reporting rule to critical requirement  _(Richard Pinedo, 2026-07-25)_
+- `8ae7a8596` feat(spine): sync variant and skin parameters from concept registry active expressions  _(Richard Pinedo, 2026-07-24)_
+- `8d6054367` style(studio): consolidate status indicators to top row and place title on second row  _(Richard Pinedo, 2026-07-24)_
+- `b148492a2` fix(stage-ui): deduplicate input:text events across multi-window contexts  _(Richard Pinedo, 2026-07-23)_
+- `235435b5d` feat(vision): tune tagger threshold to 0.20 and depth to 25  _(Richard Pinedo, 2026-07-23)_
+- `2f3c47275` docs: update rosetta stone broadcast channels and spine model design schema  _(Richard Pinedo, 2026-07-23)_
+- `0e5f82eaa` docs: add cloud-relay-design.md — always-on character presence via Cloudflare Workers  _(Richard Pinedo, 2026-07-23)_
+- `233aa8eca` docs(spine): document patch_all_model0_physics.py batch workflow  _(Richard Pinedo, 2026-07-23)_
+- `0389883de` docs(spine): add gesture and tactile interaction mechanics  _(Richard Pinedo, 2026-07-23)_
+- `e68f6aa56` feat(airi-card): separate emotions and motions in CardCreationTabActing helper pills  _(Richard Pinedo, 2026-07-22)_
+- `ab5c9cc3e` docs(discord): finalize context routing spec with secure defaults and context keys  _(Richard Pinedo, 2026-07-22)_
+- `d55208d01` docs(discord): update context routing spec with phased roadmap and edge cases  _(Richard Pinedo, 2026-07-22)_
+- `66c99a8f2` work: local updates before rebase and sync  _(Richard Pinedo, 2026-07-22)_
+- `ce771686b` docs(discord): add design specification for context routing and access control  _(Richard Pinedo, 2026-07-22)_
+- `2c88a897f` build: bump package version to 0.9.19-stable.20260721, add release script flags, and fix index.vue TS error  _(Richard Pinedo, 2026-07-21)_
+- `ae90087d6` chore: update README release artifacts to v0.9.19-stable.20260721  _(github-actions[bot], 2026-07-22)_
+- `38885afed` feat(animadex): implement adhoc custom character creation with vision tag extraction and clean 2-row layout  _(Richard Pinedo, 2026-07-21)_
+- `1278d3ed3` fix(live2d): resolve motion group/index before firing local hooks and broadcasting  _(Richard Pinedo, 2026-07-21)_
+- `7bd6995fc` fix(stage-ui): resolve layout overflow in ModelCustomizer list items  _(Richard Pinedo, 2026-07-21)_
+- `d208d281b` fix(stage-ui): resolve display model self-healing & add ModelAssignmentModal  _(Richard Pinedo, 2026-07-21)_
+- `ffb6cadb0` docs(motion): add text-to-motion design spec and ONNX export scripts  _(Richard Pinedo, 2026-07-21)_
+- `e8bf4260d` fix(control-strip): streamline docked notch to clean 2-state hover and fix Spine eye posture  _(Richard Pinedo, 2026-07-21)_
+- `ac72ff922` fix(spine): prevent track collision and remove destructive setToSetupPose during motion updates  _(Richard Pinedo, 2026-07-21)_
+- `7da6d559f` fix(rehearsal): resolve voice hierarchy and ACT token outfit triggers for Spine models  _(Richard Pinedo, 2026-07-21)_
+- `067b2020a` fix(spine): resolve non-empty skin in preview generator for full body thumbnail capture  _(Richard Pinedo, 2026-07-21)_
+- `f927d8a11` feat(spine): revamp ModelCustomizer to normalize Spine variants and skins into static Emotions list  _(Richard Pinedo, 2026-07-21)_
+- `38e619593` feat(spine): add dual hit-detection architecture and settings UI  _(Richard Pinedo, 2026-07-21)_
+- `c72f4e130` chore: commit remaining actor stage design and speech caption player composable changes  _(Richard Pinedo, 2026-07-20)_
+- `3bab833ff` fix(stage): clamp window bounds to display work area on resize overflow  _(Richard Pinedo, 2026-07-20)_
+- `2e983a1c6` feat(stage): Phase 2 — StageConfigOverlay with size presets, corner snap, and hide  _(Richard Pinedo, 2026-07-20)_
+- `73e9d6c31` fix(stage): fine-tune notch position with dynamic raise on proximity, 10px threshold  _(Richard Pinedo, 2026-07-20)_
+- `298270c06` feat(stage): phase 1 WhisperDock lifecycle — notch, light-dismiss, 220px fit  _(Richard Pinedo, 2026-07-20)_
+- `1f96abfe7` feat(captions): split position and visibility follow settings, overhaul customizer/control-strip toggles, and remove unused island assets  _(Richard Pinedo, 2026-07-20)_
+- `c3cd5fba5` docs: add spine interactions spec and fix capabilities loader regression for binary skeletons  _(Richard Pinedo, 2026-07-20)_
+- `3845b121c` Revert "fix: resolve hardcoded self-healing backup path dynamically using active sync configurations"  _(Richard Pinedo, 2026-07-20)_
+- `d9bae15b5` fix: resolve hardcoded self-healing backup path dynamically using active sync configurations  _(Richard Pinedo, 2026-07-20)_
+- `f028da30c` feat: integrate in-memory Spine 3.x to 4.1 WebAssembly upgrader during import  _(Richard Pinedo, 2026-07-20)_
+- `cd66334fb` feat: integrate Eikanya Archive and SillyTavern Live2D Portal marketplaces in model selector  _(Richard Pinedo, 2026-07-20)_
+- `6b5d69c44` feat(live2d): document live2d caption system and add module config/model selectors improvements  _(Richard Pinedo, 2026-07-19)_
+- `805a71687` feat(chat): implement generation stats popover with token output limit controls  _(Richard Pinedo, 2026-07-19)_
+- `ab91f4cb2` feat(system): automatically coalesce default CORS bypass URLs with user configs  _(Richard Pinedo, 2026-07-19)_
+- `922066702` feat(stage-ui): enhance cloud model browsing with metadata caching and tab-scoped loading  _(Richard Pinedo, 2026-07-19)_
+- `349122ddd` feat(speech): strip markdown image embeds from TTS pre-processing  _(Richard Pinedo, 2026-07-19)_
+- `e506d9da4` checkpoint: cognition tab ui and two-hop pipeline integration  _(Richard Pinedo, 2026-07-19)_
+- `5c9dbab7b` docs: revert modifications to protected AGENTS, README, catalogs, and release notes back to clean master state  _(Richard Pinedo, 2026-07-18)_
+- `19bb146b7` docs: import specifications, implementation plans, and documentation updates from riverben-max upstream fork  _(Richard Pinedo, 2026-07-18)_
+- `02480f061` feat(providers): integrate Pollinations AI and Xiaomi MiMo free providers, fix CORS Turnstile issues and settings layout  _(Richard Pinedo, 2026-07-18)_
+- `b025ad061` build: implement automated macOS release script release:mac and update macOS release guide  _(Richard Pinedo, 2026-07-19)_
+- `1b229a88e` build: implement automated release script release:win and update release docs  _(Richard Pinedo, 2026-07-19)_
+- `cac982334` build: bump Windows package version and fix workspace typescript resolution compile errors  _(Richard Pinedo, 2026-07-19)_
+- `2b9a34a23` chore: update README release artifacts to v0.9.18-stable.20260719  _(github-actions[bot], 2026-07-19)_
+- `926370f4e` feat(studio): add custom actor highlight color picker to Concept Studio and support runtime overrides  _(Richard Pinedo, 2026-07-18)_
+- `36b269087` fix(wizard): normalize AutoVoiceConfigModal styling for light/dark mode and fix type errors  _(Richard Pinedo, 2026-07-18)_
+- `27e28a70c` fix(wizard): normalize Contextual hint strip colors for light/dark mode support  _(Richard Pinedo, 2026-07-18)_
+- `25543ca22` fix(wizard): normalize Persistent World Dock (Hotbar) and Step 2 container background colors for light/dark mode support  _(Richard Pinedo, 2026-07-18)_
+- `150756ded` fix(wizard): force high contrast light/white text colors on character card hover overlay buttons  _(Richard Pinedo, 2026-07-18)_
+- `ae0462f90` feat(wizard): normalize Animadex Creator (guided.vue) styling for light/dark mode support  _(Richard Pinedo, 2026-07-18)_
+- `d75104625` feat(sync): implement remote model catalog sync, selective model downloads, and cleanups  _(Richard Pinedo, 2026-07-18)_
+- `002e213b5` feat(chatbox): implement streaming actor color-coding propagation and normalize ProducerChoiceBubble for light/dark mode  _(Richard Pinedo, 2026-07-18)_
+- `406b21f47` feat(chatbox): right-click settings popovers, onboarding tooltip, light mode normalization, and selfie countdown fixes  _(Richard Pinedo, 2026-07-18)_
+- `64a367d0e` feat: rename generate_vrma to generate_motion with model-type routing and overwrite flag  _(Richard Pinedo, 2026-07-18)_
+- `76a8f2ffd` fix: use dot-notation log tag to avoid UnoCSS bracket selector scanning  _(Richard Pinedo, 2026-07-18)_
+- `879086eef` fix: decouple allowedTools filter from generation.enabled and add filter debug log  _(Richard Pinedo, 2026-07-18)_
+- `5cb1b9ed5` fix: rename defineModel name in CardCreationTabTools to selectedAllowedTools  _(Richard Pinedo, 2026-07-18)_
+- `2b304c7cf` fix: export generateVrmaTools as async promise and pass parameters schema to tool  _(Richard Pinedo, 2026-07-18)_
+- `d33baeedc` feat: implement autonomous generate_vrma tool calling and settings toggle  _(Richard Pinedo, 2026-07-18)_
+- `a6bb3c53e` feat: default shouldDownloadBackup to false in Rehearsal Playground  _(Richard Pinedo, 2026-07-18)_
+- `d42b1fe35` feat: add cross-window state sync for custom VRMA animations  _(Richard Pinedo, 2026-07-18)_
+- `49e9e1a55` feat: separate sandbox explorer from customizer, fix vrm motion key trigger, add none option  _(Richard Pinedo, 2026-07-18)_
+- `b61cc0af6` feat(rehearsal): save generated motion to database and refactor layout  _(Richard Pinedo, 2026-07-17)_
+- `230b0d772` feat(rehearsal): add Create Motion generator MVP in Rehearsal Playground  _(Richard Pinedo, 2026-07-17)_
+- `746e2ddf2` docs: add Live2D compatibility section to proposal  _(Richard Pinedo, 2026-07-17)_
+- `9af901318` docs: add proposal-text-to-vrma-system.md  _(Richard Pinedo, 2026-07-17)_
+- `e913c1228` feat(stage): restore suggest mode keybinding — configurable trigger for quick-suggest  _(Richard Pinedo, 2026-07-15)_
+- `1569ce063` feat(stage-ui): make producer prompt template character-scoped  _(Richard Pinedo, 2026-07-15)_
+- `2109d7bdb` chore: update README release artifacts to v0.9.17-stable.20260715  _(github-actions[bot], 2026-07-15)_
+- `a338bbbeb` build(release): bump version to 0.9.17-stable.20260715 and add release notes  _(Richard Pinedo, 2026-07-14)_
+- `9c930999d` feat: scope stage window open warning for expression/motion previews to rehearsal sandbox only  _(Richard Pinedo, 2026-07-14)_
+- `095d490a8` fix(chat): resolve inline spawnMode images by title from background store  _(Richard Pinedo, 2026-07-13)_
+- `7fe5318fa` feat(settings): expand active suggestion card with full details + clipboard copy  _(Richard Pinedo, 2026-07-13)_
+- `7108eb2a2` feat(chat): add Current Scene section to right context panel  _(Richard Pinedo, 2026-07-13)_
+- `bcca5aa15` style: apply min-w-0 flex container layout to expressions tab wrapper in vrm.vue  _(Richard Pinedo, 2026-07-13)_
+- `1e1695218` style: apply fixed w-44 constraints to expression labels and hide ACT mapping button on settings page  _(Richard Pinedo, 2026-07-13)_
+- `a5bd9cac6` style: apply min-w-0, w-full, and overflow-hidden layout constraints to contain text stretching in model expressions lists  _(Richard Pinedo, 2026-07-13)_
+- `2d2a78b99` style: hide duplicate emotions/motions segment switcher in settings panel to resolve overflow  _(Richard Pinedo, 2026-07-13)_
+- `f6c55c5de` feat: implement unified VRM 1.0 and raw morph target parsing with display key normalization and self-healing backup DB recovery  _(Richard Pinedo, 2026-07-13)_
+- `8204bf6b2` fix: load full DisplayModelFile before updating capability sets to avoid erasing file property in IndexedDB  _(Richard Pinedo, 2026-07-12)_
+- `3f832e73f` feat: implement Rehearsal Room Generate Acting Instructions modal and save pathway  _(Richard Pinedo, 2026-07-12)_
+- `a98c34f7e` feat: add Customizer toggle to system tray menu  _(Richard Pinedo, 2026-07-12)_
+- `829ccc56e` feat: revamp system tray menu, adding chat/stage toggles and position reset  _(Richard Pinedo, 2026-07-12)_
+- `31892e1bd` feat: restrict suggestDialogue LLM input options to visible keys only (Option B)  _(Richard Pinedo, 2026-07-12)_
+- `430d8bb82` fix: refactor motionsToRender to a reactive Record object and hide redundant group tags  _(Richard Pinedo, 2026-07-12)_
+- `70fb7d59c` fix: enforce strict element counts for dynamic rehearsal presets  _(Richard Pinedo, 2026-07-12)_
+- `ec79d4cdf` fix: resolve layout overflow by adding min-h-0 flex constraint to customizer scroll container  _(Richard Pinedo, 2026-07-12)_
+- `100feec49` feat: implement structured LLM Suggest Dialog preset generator buttons  _(Richard Pinedo, 2026-07-12)_
+- `05a178505` fix: resolve compilation errors and stream rehearsal playback over chat orchestrator context bridge  _(Richard Pinedo, 2026-07-12)_
+- `a1b295b81` feat: align rehearsal room sandbox with shared speech intent pipeline and add stage host mapping sync  _(Richard Pinedo, 2026-07-12)_
+- `f045edd34` docs: fill in matched model test-cases and add sandbox legend & insert features to customizer  _(Richard Pinedo, 2026-07-12)_
+- `88bf41b89` feat: resolve and trigger live2d motions on stage via filename keys  _(Richard Pinedo, 2026-07-12)_
+- `9ca51d72e` feat: unify rehearsal room selector grid and fallback staging  _(Richard Pinedo, 2026-07-12)_
+- `48e8dde12` feat: route ModelCustomizer through getOrLoadModelCapabilities and update Rehearsal Room proposal docs  _(Richard Pinedo, 2026-07-11)_
+- `1f1a2e6c7` fix: rewrite rehearsal room character selector with proper card derivation  _(Richard Pinedo, 2026-07-11)_
+- `d2c0a5de5` feat: add compact model selector grid to rehearsal room  _(Richard Pinedo, 2026-07-11)_
+- `0302c5e39` fix: resolve build errors in chat_rehearsal.vue  _(Richard Pinedo, 2026-07-11)_
+- `8be55cd68` feat: unify emotion/motion editor into ModelCustomizer component across all model types  _(Richard Pinedo, 2026-07-11)_
+- `55dce373a` feat(sync): fix card mapping migration path, optimize sync logs performance, fix quota write failures, and enhance selective sync dependency checks  _(Richard Pinedo, 2026-07-11)_
+- `232c0a0b5` feat(providers): add OpenCode Go and Alibaba Cloud chat providers  _(Richard Pinedo, 2026-07-11)_
+- `6bd93819a` perf: resolve startup and sync memory leaks by refactoring localforage.iterate to key-based lookups  _(Richard Pinedo, 2026-07-11)_
+- `6e6133a4a` feat: add batch scripts for production preview and unpacked run configurations  _(Richard Pinedo, 2026-07-11)_
+- `68c0df3b4` fix(proactivity): completely remove spammy dream state evaluation console logs  _(Richard Pinedo, 2026-07-11)_
+- `37812bd87` fix(settings, mmd, dreamstate): resolve settings double-clicking event loops, skip texture load lags, and silence dream state warn logs  _(Richard Pinedo, 2026-07-11)_
+- `4d4247401` chore: update README release artifacts to v0.9.16-stable.20260711  _(github-actions[bot], 2026-07-11)_
+- `f647d8fea` fix(settings): recursively strip null values from imported cards and improve validation path diagnostics  _(Richard Pinedo, 2026-07-11)_
+- `7d622b67b` feat(settings): add camera selfie shortcut button to CardListItem actions toolbar  _(Richard Pinedo, 2026-07-11)_
+- `1118e526e` feat(control-strip): add Characters switcher to defaults and document migration version safety guidelines  _(Richard Pinedo, 2026-07-11)_
+- `ab266bb95` feat(chat): replace proactivity settings with studio settings button using requestNotice window  _(Richard Pinedo, 2026-07-11)_
+- `01be1b5f4` refactor(stage): fix VRM performance, add whisperdock wand glow, slash commands proposal, popover sizing, and border jump clamping  _(Richard Pinedo, 2026-07-11)_
+- `880be42cc` refactor: shared sidebar source + add showcase section + fix typecheck  _(Richard Pinedo, 2026-07-10)_
+- `0673e0ed9` fix: typecheck errors in discord.ts and stage-layouts tsconfig  _(Richard Pinedo, 2026-07-10)_
+- `377c9fe4a` docs: add feature showcase gallery, sidebar, and GitHub Pages workflow  _(Richard Pinedo, 2026-07-10)_
+- `181a3b271` docs: rewrite README and feature-report with comprehensive 34-feature catalog  _(Richard Pinedo, 2026-07-10)_
+- `13c0c849f` docs: add OpenAI-compatible TTS provider reference guide  _(Richard Pinedo, 2026-07-10)_
+- `38cf87553` docs: add major features catalog (first pass)  _(Richard Pinedo, 2026-07-10)_
+- `478b7932e` feat: add Rehearsal Room sidebar with unified emotion/motion prototype  _(Richard Pinedo, 2026-07-10)_
+- `c2db4b804` feat(chat): add image spawn mode selector  _(Richard Pinedo, 2026-07-09)_
+- `c5e380a39` Merge remote-tracking branch 'origin/main'  _(Richard Pinedo, 2026-07-09)_
+- `79012e01f` docs: tighten agent collaboration guidance  _(Richard Pinedo, 2026-07-09)_
+- `5434b6a46` perf: use build:packages in startup batch scripts to avoid build lag  _(Richard Pinedo, 2026-07-09)_
+- `d61d410ac` fix(stage-ui/markdown): implement sliding search window and alphanumeric checks to keep active text highlighting stable  _(Richard Pinedo, 2026-07-09)_
+- `b7a7023b9` fix(stage-ui/markdown): dynamically resolve temp/expired comfyui urls to local IndexedDB ObjectURLs at render time  _(Richard Pinedo, 2026-07-09)_
+- `260ee6850` fix(stage-ui/chat): translate markdown image tags to text descriptions before sending to LLM context  _(Richard Pinedo, 2026-07-09)_
+- `e3c129adb` (fix) default to flatten from mute for auto assign voices  _(Richard Pinedo, 2026-07-09)_
+- `13ce0b6ab` fix(stage-ui): decode unicode and linebreaks in producer suggestions at the source  _(Richard Pinedo, 2026-07-09)_
+- `88697de32` docs: add Rehearsal Room proposal for acting prompt iteration  _(Richard Pinedo, 2026-07-08)_
+- `20e9273e8` fix: accumulate caption segments for rolling history in speech previews  _(Richard Pinedo, 2026-07-08)_
+- `e6b024a84` docs: add stage window collapse behaviors proposal  _(Richard Pinedo, 2026-07-08)_
+- `937aeafa0` feat: show drawing elapsed time after autonomous artistry finishes  _(Richard Pinedo, 2026-07-08)_
+- `4b03be716` fix(stage): use LocalStorage settings for shortReplies and dynamically pass messages length for cache depth  _(Richard Pinedo, 2026-07-08)_
+- `ecc1963dc` feat(stage): replace suggestions shimmer slots with clean spinner and text loader  _(Richard Pinedo, 2026-07-08)_
+- `64c3d240b` fix(stage): synchronize isProcessing state across renderer processes via BroadcastChannel  _(Richard Pinedo, 2026-07-08)_
+- `99628e501` feat(stage): add Drawing status indicator in top-left during scene generation  _(Richard Pinedo, 2026-07-08)_
+- `0a14805ea` feat(stage): redesign top-right controls into grouped smaller pill with quick hide button  _(Richard Pinedo, 2026-07-08)_
+- `55b156d0c` feat(stage): add paperplane instant-send action to suggestion pills  _(Richard Pinedo, 2026-07-08)_
+- `2640bde71` feat(caption): implement inside vs outside pivot docking bounds calculation  _(Richard Pinedo, 2026-07-08)_
+- `974e77a8c` fix(caption): allow resizing caption window by disabling mouse event ignore when cursor is near borders  _(Richard Pinedo, 2026-07-08)_
+- `3a51f24da` fix(stage): use PopoverAnchor instead of PopoverTrigger to limit menu opening to right-clicks only  _(Richard Pinedo, 2026-07-08)_
+- `57b571df5` feat(stage): implement magic wand suggestion overlay and settings in WhisperDock  _(Richard Pinedo, 2026-07-08)_
+- `466a10e38` feat(chat): implement horizontal segmented Chat Layout presets and close popover on selection  _(Richard Pinedo, 2026-07-08)_
+- `8c9100f22` feat(stage-ui): implement sentence-by-sentence audio playback and user caption bridging for suggestions  _(Richard Pinedo, 2026-07-07)_
+- `33902d69e` feat: add dynamic glow state styling to suggest and send buttons when messageInput is not blank  _(Richard Pinedo, 2026-07-07)_
+- `36816a0fe` style: remove adjacent sibling margin selector and apply explicit margins to composer buttons  _(Richard Pinedo, 2026-07-07)_
+- `d189c0c53` feat: unify animadex character matching and catalog webp thumbnail resolving across surfaces  _(Richard Pinedo, 2026-07-07)_
+- `a39544f41` build(win): bump version to 0.9.15-stable.20260707 and fix logo-dark absolute path  _(Richard Pinedo, 2026-07-07)_
+- `deee9a146` chore: update README release artifacts to v0.9.15-stable.20260707  _(github-actions[bot], 2026-07-07)_
+- `cbc34913a` feat: add Configure button to Studio Monitor header that opens card Studio settings tab  _(Richard Pinedo, 2026-07-07)_
+- `3b8df0f64` fix: restrict Studio tab keys to visual_assets ground truth and fix Gen 1/2/3 card heuristics  _(Richard Pinedo, 2026-07-07)_
+- `1b08170fd` feat: resize Cast Roster cards to double height and max 6 columns per row  _(Richard Pinedo, 2026-07-07)_
+- `a7e8db45c` feat: show model previewImage avatars in Character headers inside Studio tab  _(Richard Pinedo, 2026-07-07)_
+- `34b1b91e4` feat: implement Studio monitor sidebar component with actor/place description parser  _(Richard Pinedo, 2026-07-07)_
+- `c18f281ef` chore: add scripts/prune-turbo-cache.js to manage space and update package.json  _(Richard Pinedo, 2026-07-07)_
+- `08ed7137c` feat: migrate and rename Archives tab to Eternal Thread in chat_lifetime.vue  _(Richard Pinedo, 2026-07-07)_
+- `2070bca24` feat: implement lenient image matching on DirectorMonitorView & update design proposal roadmap  _(Richard Pinedo, 2026-07-07)_
+- `e2144277f` feat: implement CharacterContextView diagnostic panel and integrate into CharacterContextDialog and chat_world.vue  _(Richard Pinedo, 2026-07-07)_
+- `25dc4c846` feat: reuse StageBackgroundPicker as a responsive full-page Media Library in chat_media.vue  _(Richard Pinedo, 2026-07-07)_
+- `b3cd46b5b` feat: implement left panel navigation sidebar/overlay shell routing and restructure chat.vue workspace  _(Richard Pinedo, 2026-07-07)_
+- `f40d36ad9` feat: consolidate toolbar - clean slate with magic wand docs and composer inline buttons  _(Richard Pinedo, 2026-07-07)_
+- `2eb76c177` refactor: unify toolbar buttons to naked-on-idle style with consistent hover backgrounds  _(Richard Pinedo, 2026-07-07)_
+- `67da0cfcb` docs: clarify two-level column architecture for left sidebar vs content layout  _(Richard Pinedo, 2026-07-07)_
+- `653ff3ed4` docs: detail left panel routing architecture and component shell model  _(Richard Pinedo, 2026-07-07)_
+- `c80807ccd` refactor: remove panel header, badgify section headers with eye collapse toggles  _(Richard Pinedo, 2026-07-06)_
+- `238c10d10` docs: update Phase 3 progress, document mutual exclusion pivot  _(Richard Pinedo, 2026-07-06)_
+- `72d3f945e` feat: expand right panel with memory cards — echo chips, STMM daily summary blocks, journal entries  _(Richard Pinedo, 2026-07-06)_
+- `6ee2eb4ef` feat: right context panel with lazy-loading media gallery  _(Richard Pinedo, 2026-07-06)_
+- `b3cc654f1` refactor: collapse memories & media gallery into unified header badges, tighten spacing, remove dead spacer  _(Richard Pinedo, 2026-07-06)_
+- `3a2605d3e` feat: add user-profile tip link to producer guidance modal  _(Richard Pinedo, 2026-07-06)_
+- `ac65268e9` feat: add Image Director and Heartbeats toggles to chat titlebar modes popover  _(Richard Pinedo, 2026-07-06)_
+- `454c1144b` feat: quick-suggest shortcut — magic wand reuses composer text as guidance, skipping modal  _(Richard Pinedo, 2026-07-06)_
+- `a2a690f76` refactor: use dynamic suggestionCount from localStorage for loading shimmer placeholders  _(Richard Pinedo, 2026-07-06)_
+- `db08c8d91` feat: kill Imagine Mode, reduce ChatImagesPopover to 2-item Add Media popover, move inline to composer left of magic wand  _(Richard Pinedo, 2026-07-06)_
+- `716fd7ce3` feat: consolidate toolbar — Memory & Context to top bar, grounding modes merged into ellipsis menu, trash nested in Memory popover, Proactivity Settings moved to Memory popover, In-Context History hidden  _(Richard Pinedo, 2026-07-06)_
+- `1092f3a26` docs: add Phase 3 spec — three-column layout, left panel, toolbar elimination, right context panel, deferred token meter  _(Richard Pinedo, 2026-07-06)_
+- `6d8adfa30` feat: realign session selector dropdown next to logo label in title bar  _(Richard Pinedo, 2026-07-06)_
+- `81a46c4bd` docs: mark Phase 2 and imagine prompt + Add actions as completed in revamp proposal  _(Richard Pinedo, 2026-07-06)_
+- `7ce824c0e` fix: resolve textJournalStore.createJournalMoment argument payload and restore WhisperDock index export  _(Richard Pinedo, 2026-07-06)_
+- `e63a85932` feat: make context band panels responsive, stacking vertically on portrait and split side-by-side on md viewports  _(Richard Pinedo, 2026-07-06)_
+- `87f9a2dff` feat: mock Memories and Media Gallery header actions block, placing eye toggle to the right of View All  _(Richard Pinedo, 2026-07-06)_
+- `965a77d93` feat: mock Memories and Media Gallery header rows in InteractiveArea.vue  _(Richard Pinedo, 2026-07-06)_
+- `4a35f712a` style: implement premium w-8 h-8 rounded-xl block buttons for inline sparkle and send/greet actions  _(Richard Pinedo, 2026-07-06)_
+- `c93a23bb9` style: change chat layout root to overflow-hidden flex-col to resolve scroll slack gap at bottom  _(Richard Pinedo, 2026-07-06)_
+- `d7be2fc63` feat: move send mode settings to top header settings dropdown, place suggest response and send/greet buttons inline in composer  _(Richard Pinedo, 2026-07-06)_
+- `d427299e1` feat: implement premium centered session switcher and functional brain popover in chat window titlebar  _(Richard Pinedo, 2026-07-06)_
+- `01e1e9623` chore: update README release artifacts to v0.9.14-stable.20260706  _(github-actions[bot], 2026-07-06)_
+- `79d05b9d8` feat(studio): add Auto-Assign Voices and Motions utility for existing cards  _(Richard Pinedo, 2026-07-06)_
+- `056bd8a0e` fix(short-term-memory): implement promise locking in ensureYesterdayBlock to prevent concurrent summary runs  _(Richard Pinedo, 2026-07-06)_
+- `0d2eca199` feat(control-strip): hold control strip expanded when a popover is active  _(Richard Pinedo, 2026-07-06)_
+- `f0e8085b1` feat(control-strip): implement automatic edge-snapping auto-hide mode with macOS work area boundaries support  _(Richard Pinedo, 2026-07-06)_
+- `f7f982de7` feat(sync): exclude settings/discord/enabled from cloud sync and update data-catalog display model docs  _(Richard Pinedo, 2026-07-06)_
+- `574acca09` feat(discord): add master toggle for DMs and restrict DM command/message ingestion  _(Richard Pinedo, 2026-07-06)_
+- `2297747c5` feat(wizard): support visual_assets speech mapping, add ad-hoc cast expansion proposal, and update chronicles roadmap  _(Richard Pinedo, 2026-07-05)_
+- `27a195af8` feat(providers): add generative and long-form models to AWS Polly provider config  _(Richard Pinedo, 2026-07-05)_
+- `c2d323c40` feat(wizard): refactor voice auto-assigner to use extensible provider registry  _(Richard Pinedo, 2026-07-05)_
+- `eacbdd995` style: constrain chat image heights and refactor gallery background picker layout  _(Richard Pinedo, 2026-07-05)_
+- `0068e6236` feat(journal): add customizable system prompt template for Journal Moments  _(Richard Pinedo, 2026-07-05)_
+- `cfb70edd4` fix(producer): cancel suggestion audio playback when message is sent or component unmounts  _(Richard Pinedo, 2026-07-05)_
+- `c1731ea69` fix(tts): drop punctuation-only chunks before TTS dispatch  _(Richard Pinedo, 2026-07-05)_
+- `0d45fe535` feat(wizard): split Confirm & Create into 3 actions + fix step 3 scroll  _(Richard Pinedo, 2026-07-05)_
+- `f426bc0cf` feat(artistry): implement image journal artistry intrusion staging upon zod tool execution  _(Richard Pinedo, 2026-07-04)_
+- `24da16308` feat(dream): implement dream intrusion staging, configuration in settings, and verbose gating logs  _(Richard Pinedo, 2026-07-04)_
+- `b5629cc12` feat(chat): implement introspective context injection for journal and artistry moment via cross-process broadcast staging  _(Richard Pinedo, 2026-07-04)_
+- `ad2447f8a` docs: add templates for image and text journaling to tools tab proposal  _(Richard Pinedo, 2026-07-04)_
+- `862a91fa5` docs: update release notes for v0.9.13-stable  _(Richard Pinedo, 2026-07-04)_
+- `342f8a21c` docs: add proposals for introspective context injection and tools tab  _(Richard Pinedo, 2026-07-04)_
+- `c1b274de3` build(win): bump version to 0.9.13-stable.20260704  _(Richard Pinedo, 2026-07-04)_
+- `c991f0c44` chore: update README release artifacts to v0.9.13-stable.20260704  _(github-actions[bot], 2026-07-04)_
+- `2104251e2` docs(discord): update revamp feature design doc and chronicles roadmap  _(Richard Pinedo, 2026-07-03)_
+- `9d8120ef0` fix(discord): enable zero-dependency raw PCM audio streaming for Classic mode voice connections  _(Richard Pinedo, 2026-07-03)_
+- `f885f2f83` fix(discord): support real-time audio chunk streaming to voice calls in Classic mode  _(Richard Pinedo, 2026-07-03)_
+- `ac1adf82d` fix(discord): resolve voice note audio truncation for WAV format chunks  _(Richard Pinedo, 2026-07-03)_
+- `c3289837a` chore(hearing): remove temporary debug logs  _(Richard Pinedo, 2026-07-03)_
+- `9b2dd9306` fix(hearing): set explicit card width inside transcription providers list  _(Richard Pinedo, 2026-07-03)_
+- `52e690e73` fix(providers/transcription): remove whisper-local and integrate language selector into app-local  _(Richard Pinedo, 2026-07-03)_
+- `53bc18034` fix(providers/local): add activation toggle button for App (Local) transcription provider  _(Richard Pinedo, 2026-07-03)_
+- `da562b103` fix(speech/mute): correct property path for _discordVoiceSource check  _(Richard Pinedo, 2026-07-03)_
+- `bf1525cf9` feat(speech/mute): suppress local speaker playback for Discord voice calls  _(Richard Pinedo, 2026-07-03)_
+- `b2dc8946b` feat(discord): show active voice call mode in /summon success reply  _(Richard Pinedo, 2026-07-03)_
+- `7c0e89db5` feat(discord/classic-tts): Phase 2 - Ingest STT transcription into active chat session  _(Richard Pinedo, 2026-07-03)_
+- `c3f68c36d` feat(discord/classic-tts): Phase 1 - Classic voice STT capture and transcription  _(Richard Pinedo, 2026-07-03)_
+- `bd1b9a0b4` feat(tamagotchi): implement dynamic label and redirection on Gemini onboarding modal  _(Richard Pinedo, 2026-07-02)_
+- `556e07582` feat(tamagotchi): add Google API key guard to Gemini onboarding modal trigger  _(Richard Pinedo, 2026-07-02)_
+- `4ed2918e3` feat(tamagotchi): unconditionally show gemini-onboarding notice window upon live session toggle for testing  _(Richard Pinedo, 2026-07-02)_
+- `a56a05564` fix(chat/concept): resolve message edit timing bug, add user concept shortcut, update user profile autofill, and update roadmap docs  _(Richard Pinedo, 2026-07-02)_
+- `ab64bee6c` fix(stage-tamagotchi): resolve package paths relative to workspace root in copy-deps.ts  _(Richard Pinedo, 2026-07-02)_
+- `d84e9fd7f` fix(stage-tamagotchi): externalize prism-media to resolve ffmpeg-static error at runtime  _(Richard Pinedo, 2026-07-02)_
+- `1f6c4688e` Merge remote-tracking branch 'origin/main'  _(Richard Pinedo, 2026-07-02)_
+- `dae9564e5` chore: update electron packaging configuration and external dependencies  _(Richard Pinedo, 2026-07-02)_
+- `02b1b4d78` fix(local-stt): use eventa-compatible whisper worker and support english-only models  _(Richard Pinedo, 2026-07-02)_
+- `c9ead9dff` feat: implement per-character tool gating and fix falsy fallbacks for empty prompt settings  _(Richard Pinedo, 2026-07-02)_
+- `944c19901` feat(discord): implement Gemini voice call transcription ingestion, leave auto-stop, and voicecall engine warning on summon  _(Richard Pinedo, 2026-07-02)_
+- `32074763d` feat(discord): add optional emotion option to /selfie slash command and trigger it before capture  _(Richard Pinedo, 2026-07-02)_
+- `563cd1a6a` feat(discord): implement headless /selfie command and fix high-DPI cropping blurriness  _(Richard Pinedo, 2026-07-02)_
+- `b305850f6` fix(stage): prevent blurry selfies on Retina displays by scaling canvas size by DPR  _(Richard Pinedo, 2026-07-02)_
+- `f97995f83` feat(discord): implement /vision command and VLM intake filter toggle  _(Richard Pinedo, 2026-07-02)_
+- `9471b7407` docs: consolidate Vibe Island PoC spec with Fable v2 refinements  _(Richard Pinedo, 2026-07-02)_
+- `ce68c0ffb` docs: consolidate Attention Ecology proposal with Fable v2 refinements  _(Richard Pinedo, 2026-07-02)_
+- `b242066d6` feat: default card sorting to recently added & support .json extension for Live2D expressions  _(Richard Pinedo, 2026-07-02)_
+- `92a7988fd` docs: detail Soul-Controlled animations & interaction feedback loop in Vibe Island PoC  _(Richard Pinedo, 2026-07-02)_
+- `d3c10a2f9` docs: refine Attention Ecology proposal, clarify Discord roadmap & design Vibe Island PoC  _(Richard Pinedo, 2026-07-02)_
+- `79117c6e0` fix(config): inline resilient plugin helper to avoid TS loader error at load time  _(Richard Pinedo, 2026-07-02)_
+- `1b5a55e42` feat: group and deduplicate branched timelines for memory lifetime artifact creation  _(Richard Pinedo, 2026-07-01)_
+- `139515c6c` fix: compile user self-concept under generic concept_user key with correct description  _(Richard Pinedo, 2026-07-01)_
+- `6366323f2` feat: add user self-concept option to wizard Step 3  _(Richard Pinedo, 2026-07-01)_
+- `d9fdb0148` chore: refine toast success message in AutoVoiceConfigModal.vue  _(Richard Pinedo, 2026-07-01)_
+- `02fc67ac0` chore: rename auto-assign config labels and subtexts to include motions  _(Richard Pinedo, 2026-07-01)_
+- `3e0d5d7ec` feat: integrate per-character idle animations into the wizard auto-assign flow  _(Richard Pinedo, 2026-07-01)_
+- `5eff75066` feat: user-configurable idle animations per actor  _(Richard Pinedo, 2026-07-01)_
+- `5710dbb79` feat(wizard): implement AI Auto-Assign Voices batch configurator with preview fallback proxy  _(Richard Pinedo, 2026-07-01)_
+- `2f4a80e02` feat(speech): implement narrator voice fallback to user profile for multi-actor cards  _(Richard Pinedo, 2026-07-01)_
+- `efd529ce5` feat(producer): decouple choice selection, sync textarea on preview, and add auto-play-all checkbox  _(Richard Pinedo, 2026-07-01)_
+- `4c45012ad` fix(artistry): resolve activeCard dynamically in async callbacks to prevent early model swaps  _(Richard Pinedo, 2026-07-01)_
+- `e1df1ce45` fix(stage): fix model positioning race condition on load & update schema docs  _(Richard Pinedo, 2026-07-01)_
+- `5d0101fcd` fix(speech): implement transparent virtual audio studio shim and empty model fallbacks  _(Richard Pinedo, 2026-07-01)_
+- `c364b560c` fix(wizard): align prompt trigger and voice creator modal payload  _(Richard Pinedo, 2026-07-01)_
+- `492508aaf` feat(settings): realign voice creator modal to return 3-part voice payload and fix card synthesis mapping  _(Richard Pinedo, 2026-07-01)_
+- `0a07a2c75` Merge branch 'feature/discord-voice-ui-revamp'  _(Richard Pinedo, 2026-06-30)_
+- `814328e71` docs: update release notes for v0.9.12-stable  _(Richard Pinedo, 2026-06-30)_
+- `f19fd26e7` feat: enforce Stage-window-only leader election for Bidi IPC listeners to prevent duplicate socket connections  _(Richard Pinedo, 2026-06-30)_
+- `d4bd74e53` chore: commit temporary debugging and audio trigger fixes  _(Richard Pinedo, 2026-06-30)_
+- `cc2dc4387` debug: add pre-guard console logs to check voiceCall setting state when IPC chunks arrive  _(Richard Pinedo, 2026-06-30)_
+- `ba9ef4ce6` fix: refactor live-session store IPC listeners to run at store initialization for auto-start  _(Richard Pinedo, 2026-06-30)_
+- `8ccbe64ca` build(win): automate copy-deps for packaging and update version to 0.9.12  _(Richard Pinedo, 2026-06-30)_
+- `516858a5a` feat: implement auto-start and auto-stop lifecycle triggers for Gemini Live session over Discord voice  _(Richard Pinedo, 2026-06-30)_
+- `2e6bcf149` feat: implement pure JS bidirectional audio bridge for Discord and Gemini Live  _(Richard Pinedo, 2026-06-30)_
+- `f3bec720d` feat(discord): implement summon and leave commands to join and leave voice channels  _(Richard Pinedo, 2026-06-30)_
+- `8bc6d3ce1` feat(discord): parse ACTOR tags to bold bracketed headers stripping actor/actress prefixes  _(Richard Pinedo, 2026-06-30)_
+- `0a1d31d94` debug(discord): add detailed console logs in outbound turn handler to trace ACTOR parsing  _(Richard Pinedo, 2026-06-30)_
+- `66fe225b5` feat(discord): parse ACTOR tokens to bold bracketed headers before stripping markers  _(Richard Pinedo, 2026-06-30)_
+- `c130021b3` fix(discord): correct witness toggle method call in management button handler  _(Richard Pinedo, 2026-06-30)_
+- `dee1812fc` feat(discord): implement interactive status and management dashboard widget  _(Richard Pinedo, 2026-06-30)_
+- `811e4b6dc` feat(discord): implement interactive character selector grid widget with pagination  _(Richard Pinedo, 2026-06-30)_
+- `8e51251b2` feat(discord): implement interactive timelines widget with paginated buttons  _(Richard Pinedo, 2026-06-30)_
+- `ba8bd3215` feat: add Play All button to ProducerChoiceBubble for sequential TTS playback of all choices  _(Richard Pinedo, 2026-06-30)_
+- `ba7b3dd98` fix: strip leading whitespace before markdown fences in stripMarkdown; omit empty tools arrays from API payload  _(Richard Pinedo, 2026-06-29)_
+- `8944f0c82` feat: add user-profile settings page and wire up voice profile store  _(Richard Pinedo, 2026-06-29)_
+- `459a8f8f5` fix: replace volume-loud-outline with user-speak-linear and fix nested button layout in ProducerChoiceBubble  _(Richard Pinedo, 2026-06-29)_
+- `ee3a2c920` docs: consolidate roadmap with wizard items and propose global user profile  _(Richard Pinedo, 2026-06-29)_
+- `e21e962ae` feat(card): extract voice creator modal and add concept speech custom voice setup + fix empty prompt tag compilation  _(Richard Pinedo, 2026-06-29)_
+- `9d2b6e028` feat(settings): update default artistry settings for new and existing cards (spawnMode bg, target assistant, threshold 49)  _(Richard Pinedo, 2026-06-29)_
+- `1b2ffa5eb` feat(settings): update artistry ComfyUI workflow instructions to use image_journal format and add active workflow selection warning  _(Richard Pinedo, 2026-06-28)_
+- `84c8a329f` fix(wizard): correct public catalog relative import path and verify successful group upserting  _(Richard Pinedo, 2026-06-28)_
+- `d8c5fc727` debug(wizard): add detailed auto-link diagnostic logging to monitor catalog character matching  _(Richard Pinedo, 2026-06-28)_
+- `9c6bd85be` fix(wizard): bypass tagger early exit to run auto-link catalog pass when all models are already tagged  _(Richard Pinedo, 2026-06-28)_
+- `d5120f097` feat(wizard): auto-upsert character copyright/series into display model groups array during auto-link  _(Richard Pinedo, 2026-06-28)_
+- `c7277f0d6` feat(wizard): hook auto-link catalog into VLM indexing pass, and protect manual unbinds with blacklist  _(Richard Pinedo, 2026-06-28)_
+- `f2bd19d36` fix(wizard): refine suggester prompt guidelines to base dynamics on character archetypes  _(Richard Pinedo, 2026-06-28)_
+- `7f8dca72a` feat(wizard): auto pre-fill model/voice bindings in Step 2, and write back manual changes to persistent bindings  _(Richard Pinedo, 2026-06-28)_
+- `aaa4bb298` style(wizard): stack model actions vertically to prevent overflow, and show bound count in Has Model chip  _(Richard Pinedo, 2026-06-28)_
+- `37986de71` feat(wizard): add Model Preview Toggle and Unbind buttons to catalog character cards  _(Richard Pinedo, 2026-06-28)_
+- `a6cd998b8` fix(wizard): inject strict response format examples into system prompt to enforce actor token outputs  _(Richard Pinedo, 2026-06-28)_
+- `522e8dc83` fix(wizard): use JSON serialize/deserialize to safely copy activeCard artistry block  _(Richard Pinedo, 2026-06-28)_
+- `f1e3f3cd5` feat(wizard): commit character catalog assets and remaining store/ui bugfixes  _(Richard Pinedo, 2026-06-28)_
+- `04a05d7c5` feat(wizard): deep clone active card artistry block on card creation, and sync expressions/motions in manifest  _(Richard Pinedo, 2026-06-28)_
+- `5fc0be740` feat(settings): enrich AI story suggestion prompt rules and sentence length requirements  _(Richard Pinedo, 2026-06-28)_
+- `8b2acbc64` feat(settings): add AI story idea suggester to Step 3 — clickable scenario cards, skeleton loading, guidance + refine  _(Richard Pinedo, 2026-06-28)_
+- `aeb6ff151` style(settings): swap voice config cog for user-speak icon to clarify intent  _(Richard Pinedo, 2026-06-28)_
+- `a7d20e53a` style(settings): tighten sidebar header and unify Step 2 card portrait layout into identity + bindings rows  _(Richard Pinedo, 2026-06-28)_
+- `22d182393` style(settings): simplify visual model selector layout to a clean round avatar with format badge  _(Richard Pinedo, 2026-06-28)_
+- `aaa5b1e71` feat(settings): move Voice Profile Name input inside kokoro-local and standard provider options wrappers, hide for Audio Studio  _(Richard Pinedo, 2026-06-28)_
+- `a58c8a31f` fix(settings): hide model selector and fix provider mapping for Audio Studio in guided wizard voice configuration  _(Richard Pinedo, 2026-06-28)_
+- `b93d397ea` feat(settings): allow select/bind existing voice profiles from Audio Studio in wizard  _(Richard Pinedo, 2026-06-28)_
+- `d6951534f` feat(settings): add provider dropdown, dynamic switcher, and collapsed Kokoro list rows in voice modal  _(Richard Pinedo, 2026-06-28)_
+- `0a44c734f` fix(providers): treat local engines kokoro-local and moss-nano-local as always configured  _(Richard Pinedo, 2026-06-28)_
+- `40893b423` fix(settings): correct Kokoro provider id to kokoro-local and typecast model to string  _(Richard Pinedo, 2026-06-28)_
+- `5cf7f2546` feat(settings): add Quick Audio Studio Creator modal to guided wizard  _(Richard Pinedo, 2026-06-28)_
+- `7b271264e` feat(settings): implement Step 2 visual layout grid for Roster Settings  _(Richard Pinedo, 2026-06-28)_
+- `ef24afa0b` docs: define Kokoro voice selector and mini Audio Studio modal details  _(Richard Pinedo, 2026-06-28)_
+- `c2e6955f2` docs: enrich proposal with 4-step flow, roster settings, model expressions and voice bindings  _(Richard Pinedo, 2026-06-28)_
+- `d2a418046` docs: update proposal with place prompts and card name splits  _(Richard Pinedo, 2026-06-28)_
+- `a5b5688bb` docs: adjust AnimaDex proposal greeting synthesis model  _(Richard Pinedo, 2026-06-28)_
+- `a2f9b20a4` docs: enrich AnimaDex wizard proposal with deterministic schema specs  _(Richard Pinedo, 2026-06-28)_
+- `1370b2c84` feat(settings): add AnimaDex Guided Card Creator page and store  _(Richard Pinedo, 2026-06-28)_
+- `01f8fd356` chore: update README release artifacts to v0.9.11-stable.20260627  _(github-actions[bot], 2026-06-27)_
+- `31d2ca5c9` fix(discord): correct relative import path for memory-text-journal  _(Richard Pinedo, 2026-06-27)_
+- `d07931bab` feat(discord): implement /journalmoment background generation slash command  _(Richard Pinedo, 2026-06-27)_
+- `8e2c8a50f` docs(discord): update discord-revamp spec with active slash commands and /journalmoment proposal  _(Richard Pinedo, 2026-06-27)_
+- `4787443b2` feat(discord): format current-turn tool calls elegantly & add unicode proposal  _(Richard Pinedo, 2026-06-27)_
+- `77dd03939` feat(settings): replace avatar select dropdown with ModelSelectorDialog card trigger  _(Richard Pinedo, 2026-06-27)_
+- `e2062d020` fix(settings): bypass vue webview custom element resolution warning using dynamic component binding  _(Richard Pinedo, 2026-06-27)_
+- `f122a48f0` feat(settings): support tag search and add search input to CardImportWizard  _(Richard Pinedo, 2026-06-27)_
+- `a53b6f908` feat(settings): support tag search in Concept Builder manifestation tab  _(Richard Pinedo, 2026-06-27)_
+- `a1093a933` feat(settings): support tag search in Control Strip avatar popover and persist tag loading  _(Richard Pinedo, 2026-06-27)_
+- `02c8261eb` chore: ignore .obsidian and remove moss tts nano reader submodule  _(Richard Pinedo, 2026-06-27)_
+- `fca988d6f` feat(settings): implement WD14 model auto-tagging, filtering popover, and search integration  _(Richard Pinedo, 2026-06-27)_
+- `d6beb03d2` docs: add proposals for animadex wizard, default cards revamp, and wd14 model auto-tagging  _(Richard Pinedo, 2026-06-27)_
+- `62d9b6452` feat(audio-studio): revamp UST with Option A bracket action mapper, custom replacements & bracket-to-token formatter  _(Richard Pinedo, 2026-06-27)_
+- `8520a257c` docs: clarify database context of SQLite vs IndexedDB in AIRI  _(Richard Pinedo, 2026-06-27)_
+- `789513538` docs: expand animadex wizard proposal with multi-character concepts and WD14 vision integration  _(Richard Pinedo, 2026-06-27)_
+- `14c1f8911` docs: add proposal and roadmap item for AnimaDex character creator wizard  _(Richard Pinedo, 2026-06-27)_
+- `fe6c73145` docs: add TRELLIS dynamic 3D item manifestation proposal  _(Richard Pinedo, 2026-06-26)_
+- `85431fd2c` docs: add Higgs token converter and custom replacement rules to Audio Studio  _(Richard Pinedo, 2026-06-26)_
+- `8969236b0` docs: document Bases for Places design, Concept Creator and Director mood sync  _(Richard Pinedo, 2026-06-26)_
+- `e4b9d5860` docs: restructure roadmap and add core-agent revamp proposal  _(Richard Pinedo, 2026-06-26)_
+- `dc45b91c2` fix(vision): fix draft restored false positive + clean image analysis injection  _(Richard Pinedo, 2026-06-26)_
+- `17fa02582` feat(discord): display active timeline name and universeId in status  _(Richard Pinedo, 2026-06-26)_
+- `d4653ea9e` feat(vision): support forward-to-llm strategy and prompt shims  _(Richard Pinedo, 2026-06-26)_
+- `37dc66a55` feat: include Chat Mode and VLM configuration details in Discord /status command output and apply TypeScript casts in chat.ts  _(Richard Pinedo, 2026-06-26)_
+- `d3cc7586b` feat: add per-character autonomousMonitorDiscordEnabled switch to gate Director's Note reasoning in Discord captions  _(Richard Pinedo, 2026-06-26)_
+- `597155b65` fix: resolve voice note stream sequencing and add /timelines command to discord integration  _(Richard Pinedo, 2026-06-26)_
+- `0a11b3d5d` feat: integrate visual scene state grounding and fix startup window visibility race conditions  _(Richard Pinedo, 2026-06-26)_
+- `35542744c` fix(providers): make openai-compatible TTS voice discovery permissive  _(Richard Pinedo, 2026-06-25)_
+- `dcd7e35d1` docs: formalize Visual Scene State (Director's Scratchpad) as the 5th Grounding Toggle  _(Richard Pinedo, 2026-06-25)_
+- `ef661b756` fix(onboarding): resolve google oauth link toggle and electron redirect bugs  _(Richard Pinedo, 2026-06-25)_
+- `b15eb9ab5` docs: introduce proactivity vision and screenshot pipeline proposal  _(Richard Pinedo, 2026-06-25)_
+- `4529ac49d` revert: remove WebGPU execution provider selection (causes storage buffer limit errors)  _(Richard Pinedo, 2026-06-25)_
+- `debe32b56` fix(tokenizer): use named function referencing this to prevent linter rewriting dummy constructor  _(Richard Pinedo, 2026-06-25)_
+- `ae3faf1db` fix(tokenizer): change dummy arrow function to standard function for Embind constructor  _(Richard Pinedo, 2026-06-25)_
+- `afebf3e7f` feat: add WebGPU hardware acceleration selection for local MOSS TTS  _(Richard Pinedo, 2026-06-25)_
+- `1dba8f243` feat: integrate MOSS-TTS-Nano browser-local provider and voice cloning playground  _(Richard Pinedo, 2026-06-25)_
+- `63a9ecd13` feat: register moss-nano-local provider and integrate OPFS model cache  _(Richard Pinedo, 2026-06-25)_
+- `949701363` docs: add design challenge document for change_cos dependency bottleneck  _(Richard Pinedo, 2026-06-25)_
+- `4e747adcb` docs: integrate chatMode strategy configurations to twitch proposal  _(Richard Pinedo, 2026-06-24)_
+- `f9f336773` feat: introduce mid-card-switch proactivity guard, session ownership validation, and speech pipeline synchronization  _(Richard Pinedo, 2026-06-24)_
+- `0f01bbaf2` fix: correct invalid viewport CSS classes (h-100dvh/w-100dvw) in notice and about pages  _(Richard Pinedo, 2026-06-24)_
+- `8a3f5f9d3` release: bump version to v0.9.10-stable.20260624 and update release notes  _(Richard Pinedo, 2026-06-24)_
+- `6f01f12b4` docs: align cache specification with new Destiny 2 OCR loop architecture  _(Richard Pinedo, 2026-06-24)_
+- `b0cfcafc6` chore: update README release artifacts to v0.9.10-stable.20260624  _(github-actions[bot], 2026-06-24)_
+- `7fc1bee1f` fix: resolve v-if and v-show conflict on pre-flight grounding sections to restore expansion functionality  _(Richard Pinedo, 2026-06-24)_
+- `40f3db7f1` style: restructure pre-flight grounding panel to collapse into exactly one row and display status badges in header  _(Richard Pinedo, 2026-06-24)_
+- `9f10a93fd` fix(sensors): bypass active-win on macOS to use AppleScript and add performance timing logs  _(Richard Pinedo, 2026-06-24)_
+- `d3b15f082` style: invert control strip interaction to single click collapse, double click layout toggle with hover label text  _(Richard Pinedo, 2026-06-24)_
+- `1f659f169` fix(websocket, proactivity): resolve connection authentication loop leak and apply local inactivity checker fix  _(Richard Pinedo, 2026-06-24)_
+- `ec2076ef1` fix(live2d): prevent infinite loop on undefined motion playback  _(Richard Pinedo, 2026-06-24)_
+- `95aaa510b` feat: implement grounding Toggle 4 (Recent Topics) with turn-based decay, Echo Chips priority weighting, pre-flight panel rendering, and lifecycle store context fixes  _(Richard Pinedo, 2026-06-24)_
+- `6143bdd16` docs: update destiny 2 plugin proposal to use PP-OCRv6 tiny instead of VLM  _(Richard Pinedo, 2026-06-24)_
+- `f5139ebd5` docs: add data sourcing and Echo Chips spec to Recent Topics proposal  _(Richard Pinedo, 2026-06-24)_
+- `1a2640310` docs: update Recent Topics design proposal with turn-based decay strategies  _(Richard Pinedo, 2026-06-24)_
+- `dafed1956` feat: show raw/unique turn counters in timelines modal and index entire deduplicated raw corpus  _(Richard Pinedo, 2026-06-24)_
+- `593465a40` feat: index top 10 sessions by message count desc and always include active session  _(Richard Pinedo, 2026-06-24)_
+- `d10566f6a` style: replace leaf icon with history icon in ChatMemoryPopover  _(Richard Pinedo, 2026-06-24)_
+- `6f93be7f8` feat: make grounded memories in preflight section clickable to open preview modal  _(Richard Pinedo, 2026-06-24)_
+- `3c01a76cc` fix: prune deleted raw chat turns from search index  _(Richard Pinedo, 2026-06-24)_
+- `5df6c5578` docs: update grounding proposal to define Timeline vs Universe Memory  _(Richard Pinedo, 2026-06-24)_
+- `51768b1df` fix: retrieve and inject active grounding memory inside store ingest method  _(Richard Pinedo, 2026-06-23)_
+- `34c02d0fe` style: support independent collapse toggle for grounded memories  _(Richard Pinedo, 2026-06-23)_
+- `8ae35105a` feat: implement ChatGroundingPopover and wire RAG semantic search previews  _(Richard Pinedo, 2026-06-23)_
+- `50ce19e69` feat: implement Ephemeral Grounding Preview with static store imports to resolve Vue-TSC Suspense warnings  _(Richard Pinedo, 2026-06-23)_
+- `b59d00539` docs: cite relevant design documents and explain Orama/IndexedDB mapping in Nan0 feedback  _(Richard Pinedo, 2026-06-23)_
+- `5714f87dd` docs: add feedback and architectural requirements for Nan0 integration  _(Richard Pinedo, 2026-06-23)_
+- `354a3f1ae` feat: add Sparkle AI step 5 to CardImportWizard.vue for visual description and artistry prefix  _(Richard Pinedo, 2026-06-23)_
+- `946c7f8d1` docs: remove premium VLM UI warning heuristic from Forward to LLM proposal  _(Richard Pinedo, 2026-06-22)_
+- `9f6c11d66` docs: generalize VLM Forward to LLM pipeline design and add UI warnings  _(Richard Pinedo, 2026-06-22)_
+- `81c209997` docs: outline VLM Forward to LLM pipeline proposal  _(Richard Pinedo, 2026-06-22)_
+- `c15c57569` docs: outline global cache configurations, per-turn overrides, and director evaluation  _(Richard Pinedo, 2026-06-22)_
+- `945da2cff` docs: add proposal and DRY architectural specification for prefix cache alignment  _(Richard Pinedo, 2026-06-22)_
+- `366c6c8bf` feat(desktop): implement single instance lock to prevent parallel processes  _(Richard Pinedo, 2026-06-22)_
+- `05986c6bc` docs: add WebGPU FastVLM HUD tracking and in-game event payload specifications  _(Richard Pinedo, 2026-06-22)_
+- `c816757b2` docs: update proposal with prefix search flow and mercy rule context payloads  _(Richard Pinedo, 2026-06-22)_
+- `eabd44a11` docs: add proposal for Destiny 2 dynamic proactivity plugin  _(Richard Pinedo, 2026-06-22)_
+- `b0ba51af0` feat: implement scoped settings-only cloud restore & fix control strip legibility  _(Richard Pinedo, 2026-06-22)_
+- `610bf501b` fix(sync): resolve macOS SMB close EINVAL and add IndexedDB Quota Guard with outbox cleanups  _(Richard Pinedo, 2026-06-21)_
+- `781d92721` feat: align createJournalMoment to use structured context-aware system prompts and telemetry  _(Richard Pinedo, 2026-06-21)_
+- `c26fc7e96` docs: refine attention ecology proposal with subjective salience and sensory deltas  _(Richard Pinedo, 2026-06-21)_
+- `5536355a7` docs: add proposal for Local WebGPU-gated Attention Ecology  _(Richard Pinedo, 2026-06-20)_
+- `7b553570b` docs: integrate temporal flat design scoping and pre-flight editorial controls to RAG injection design  _(Richard Pinedo, 2026-06-20)_
+- `f695ed5b1` fix(stage-ui): temporarily unlock model sync prevention inside activateConcept for queue-driven swaps  _(Richard Pinedo, 2026-06-20)_
+- `931466722` fix(artistry): remove outer parens nesting around concept snippets  _(Richard Pinedo, 2026-06-20)_
+- `a2c3999ef` fix(airi-card): ensure concept stack watcher respects isModelSyncPrevented lock during speech playback  _(Richard Pinedo, 2026-06-20)_
+- `fc49e67e4` fix(stage-ui): prevent automatic card model syncing during active speech intent playback  _(Richard Pinedo, 2026-06-20)_
+- `f157b1740` fix(sync): implement HMR locks and sync intervals to resolve memory leak / OOM  _(Richard Pinedo, 2026-06-20)_
+- `80fa94ec5` chore(stage-ui): remove 'Vary the emotional register' from system prompt templates  _(Richard Pinedo, 2026-06-20)_
+- `4ffc67dcd` fix(stage-ui): resolve actor-swapping race condition by awaiting nextTick before verifying mounted state  _(Richard Pinedo, 2026-06-20)_
+- `8e07d9013` perf(display-models): add LRU cache for display models to speed up repeat loads  _(Richard Pinedo, 2026-06-20)_
+- `6c08ac1f9` feat(stage-ui): add window.simulateStreamingAssistant to mock real-time token streaming  _(Richard Pinedo, 2026-06-19)_
+- `1233ed9bf` feat(artistry): add console.log for manual sync model changes  _(Richard Pinedo, 2026-06-19)_
+- `b78fc15a2` fix(live2d): ensure lip-sync is applied in post-update ticker loop  _(Richard Pinedo, 2026-06-19)_
+- `d529b5301` feat(producer): implement cache-aligned full-context suggestions and editable prompt template  _(Richard Pinedo, 2026-06-19)_
+- `82b153f93` docs: import specifications and plans from airi-memory-lab  _(Richard Pinedo, 2026-06-19)_
+- `cd6eebfcb` chore: update pnpm-lock.yaml and regenerate capacitor.settings.gradle  _(Richard Pinedo, 2026-06-19)_
+- `21cc01066` feat(mmd): fix idle animation cycle name mismatch and leaking finished listeners  _(Richard Pinedo, 2026-06-19)_
+- `5a4d429eb` feat(mmd): sync previewExpression across windows and increase scale limits  _(Richard Pinedo, 2026-06-19)_
+- `fcb4998d2` feat(mmd): add idle animation cycle support and fix custom motions in Acting tab  _(Richard Pinedo, 2026-06-19)_
+- `279a43c11` Implement Orbit Mode for MMDScene and remove model loading toast alerts  _(Richard Pinedo, 2026-06-19)_
+- `f1e18cbd9` Wire MMDScene dragging and offset change events inside settings ModelSettings view  _(Richard Pinedo, 2026-06-19)_
+- `298fef0e8` Add pointer event logs to MMD.vue for drag diagnostics  _(Richard Pinedo, 2026-06-19)_
+- `7f595c037` Fix MMD model loading, textures, built-in animations, and position store integration  _(Richard Pinedo, 2026-06-19)_
+- `7aa8d1c5b` fix(vrm): add mixer guards in load loops to prevent async race condition crashes and fix typechecks  _(Richard Pinedo, 2026-06-19)_
+- `4e32e0995` feat(spine): integrate one-shot playOneShotAnimation into ACT token system and clean up store duplication  _(Richard Pinedo, 2026-06-18)_
+- `66b1300e3` feat: add Look & Outfit (No Style) template option to Sparkle AI prompt generator  _(Richard Pinedo, 2026-06-18)_
+- `0d899500e` feat: integrate local vision tag extraction context into Sparkle AI prompt optimization  _(Richard Pinedo, 2026-06-18)_
+- `5f23e2302` feat: implement standalone local image tag extractor modal and integrate it into artistry and concept builder views  _(Richard Pinedo, 2026-06-18)_
+- `ce9e3a0f4` feat: remove wd14-vit tagger, add blip-local settings key, and document i18n mapping  _(Richard Pinedo, 2026-06-18)_
+- `b221909f3` feat: implement local vision WebGPU provider, sandbox playground, and SmilingWolf WD v3 tagger support  _(Richard Pinedo, 2026-06-18)_
+- `a5a245b13` feat(sync): implement safe available-motions merger, robust model deletion tombstones, bidirectional metadata sync, and UI Selective Sync settings overhaul  _(Richard Pinedo, 2026-06-18)_
+- `5e9aacfac` feat(models): implement sfw/nsfw 3-state filter, multi-groups categorization, and cloud sync integration  _(Richard Pinedo, 2026-06-17)_
+- `79be65e16` feat(artistry): wrap director prompt and concepts in parentheses  _(Richard Pinedo, 2026-06-17)_
+- `19b3bbf9f` feat(chat): display active preset label or model-first layout in popover & sync improvements  _(Richard Pinedo, 2026-06-17)_
+- `47f0cb677` fix(stage-ui): resolve target character activeSessionId directly to fix cross-window universe desync  _(Richard Pinedo, 2026-06-17)_
+- `3d6106375` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-17)_
+- `b0b421ca5` fix(stage-ui): fix scroll-jerking, duplicate slice highlights, and cross-window universeId resolution for assets and memories  _(Richard Pinedo, 2026-06-17)_
+- `7d38b0239` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-17)_
+- `f43b69516` feat(vision): add standard attachment properties to screen captures and fix type checks  _(Richard Pinedo, 2026-06-17)_
+- `f43cb1136` fix(live2d): normalize motion mappings lookup in settings live2d.vue UI  _(Richard Pinedo, 2026-06-16)_
+- `16407dafe` fix(live2d): resolve outfit expression resets, cross-window trigger propagation, motion mapping suffix normalization, and typecheck compile errors  _(Richard Pinedo, 2026-06-16)_
+- `9c41ce59e` docs: document airi-stores-live2d broadcast channel in Rosetta Stone and cleanup dead temporaryVrma variables  _(Richard Pinedo, 2026-06-15)_
+- `2e9518f75` feat: implement transient VRM motion/animation triggering system  _(Richard Pinedo, 2026-06-15)_
+- `91236bc97` fix: implement decay/reset calculation for VRM emotion trigger events  _(Richard Pinedo, 2026-06-15)_
+- `dc5987a30` fix: resolve VRM expression trigger integration and prevent empty text TTS bad requests  _(Richard Pinedo, 2026-06-15)_
+- `60f85f431` feat: implement flat universe-based memory isolation and resolve type safety checks  _(Richard Pinedo, 2026-06-15)_
+- `3569f8f73` docs(flat-timeline): refine design with spacious UniversePickerModal flow and edit hooks  _(Richard Pinedo, 2026-06-15)_
+- `005258434` docs(flat-timeline): spec combobox universe selector and editing controls in parallel timelines modal  _(Richard Pinedo, 2026-06-15)_
+- `cb96cd215` docs(flat-timeline): document backward compatibility and smart-heal migration heuristics  _(Richard Pinedo, 2026-06-15)_
+- `0d8cb342d` docs(flat-timeline): add sessionId tagging for image/text memories and session migration flow details  _(Richard Pinedo, 2026-06-15)_
+- `67524602e` docs: rename timeline isolation design to nested and introduce simplified flat universe design proposal  _(Richard Pinedo, 2026-06-15)_
+- `79f9b926e` feat(markdown): implement nudge-only scroll boundary highlighting for active sentence reader  _(Richard Pinedo, 2026-06-15)_
+- `d431dedd1` feat(chat): implement circular color spacing to prevent actor color collisions in chat bubbles  _(Richard Pinedo, 2026-06-15)_
+- `61a182962` fix(chat-session): sync activeSessionId in secondary windows on index updates and resolve director monitor notes mismatch  _(Richard Pinedo, 2026-06-15)_
+- `83486edd3` Merge branch 'pr-7'  _(Richard Pinedo, 2026-06-15)_
+- `eb49370d9` chore(release): bump version to v0.9.9-stable.20260615 and update release notes  _(Richard Pinedo, 2026-06-15)_
+- `2784c5880` feat(airi-card): bundle and auto-import Audio Studio voice profiles  _(Richard Pinedo, 2026-06-14)_
+- `45df9485b` fix(stage-ui): allow actor chips to be selected and copied naturally in markdown renderer  _(Richard Pinedo, 2026-06-14)_
+- `51c92aee7` 修复 AIRI 聊天 provider 空值报错  _(w2879587272-ai, 2026-06-14)_
+- `e05b1e6f5` fix: resolve window state restoration and model positioning when toggling dating sim  _(Richard Pinedo, 2026-06-13)_
+- `7cfbd3698` feat: allow batch importing multiple VRM models in model selector  _(Richard Pinedo, 2026-06-13)_
+- `efb0f36f7` feat: support motions and 'None' option for all 4 models in Control Strip  _(Richard Pinedo, 2026-06-13)_
+- `6f17f0027` fix(stage-ui): preserve actor tags in rawContent when editing messages  _(Richard Pinedo, 2026-06-13)_
+- `bda1cc6ec` docs: add timeline isolation and partial temporal inheritance design proposal  _(Richard Pinedo, 2026-06-12)_
+- `80e09425d` fix(sync-engine): stabilize auto sync scheduler and startup reconciliation in multi-window Electron environments  _(Richard Pinedo, 2026-06-12)_
+- `966a3f20f` fix(sync): filter out cross-talk keys from other mounts in normalizeStorageKey  _(Richard Pinedo, 2026-06-12)_
+- `edf0a1216` fix(sync): align size calculations in checkSyncConflict with actual remote formatting  _(Richard Pinedo, 2026-06-12)_
+- `46198ca94` perf(sync): optimize reconciliation with content size pre-checks and clean logs  _(Richard Pinedo, 2026-06-12)_
+- `9378d3d4a` fix(sync): optimize reconciliation with content check on timestamp mismatch  _(Richard Pinedo, 2026-06-12)_
+- `d498df8ea` fix(sync): preserve original localStorage keys to prevent duplicates and toggle bugs  _(Richard Pinedo, 2026-06-12)_
+- `b76582b5c` feat(sync): implement local-wins conflict resolution strategy  _(Richard Pinedo, 2026-06-12)_
+- `bc4bac5c3` fix(sync): restore eventa patches and prevent model/chat sync data loss  _(Richard Pinedo, 2026-06-12)_
+- `dbaef98c6` feat(actor-sync): implement playback barrier, model prefetching, dynamic state scoping, and single-flight guards  _(Richard Pinedo, 2026-06-12)_
+- `57ff19309` fix(sync): resolve Vite import-analysis failure in cloud-sync page by replacing barrel import with direct file reference  _(Richard Pinedo, 2026-06-11)_
+- `eacf5d593` fix(sync): set remoteSyncEnabled during onboarding data restore to populate Google avatar profile  _(Richard Pinedo, 2026-06-11)_
+- `dd84ad6ba` feat(sync): wire real google appdata backup restore flow, fix progress simulation, light mode layouts, and selective sync color variables  _(Richard Pinedo, 2026-06-11)_
+- `a1216af39` feat(onboarding): wire syncEngineStore credentials saving and resolve active provider from backups target  _(Richard Pinedo, 2026-06-11)_
+- `126b15dfd` feat(auth): integrate embedded PGlite, onboarding auth linkage fixes, and diagnostic logging  _(Richard Pinedo, 2026-06-11)_
+- `d2ea53b17` fix(stage-web): integrate model-specific positioning store for web landing stage layout offsets  _(Richard Pinedo, 2026-06-11)_
+- `f0480724d` fix(stage-ui): resolve WebGL context lock & NaN bone offset layout bugs for Spine rendering on web  _(Richard Pinedo, 2026-06-11)_
+- `d847f5cf9` feat(sync): populate selective sync tree with remote catalog assets and add refresh control  _(Richard Pinedo, 2026-06-11)_
+- `75e6ce163` chore: update README release artifacts to v0.9.8-stable.20260611  _(github-actions[bot], 2026-06-11)_
+- `60d2fa235` chore(release): bump version to v0.9.8-stable.20260611 and update release notes  _(Richard Pinedo, 2026-06-11)_
+- `e689a66f0` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-11)_
+- `94b7775c8` fix: relocate storeToRefs destructuring to prevent ReferenceError before initialization  _(Richard Pinedo, 2026-06-10)_
+- `2d5a24ccb` docs: update BYOS cloud sync design document with redesigned onboarding flow and credentials locker resolution  _(Richard Pinedo, 2026-06-10)_
+- `eca2e415b` fix: remove unused imports, declarations, and slot bindings to resolve ReferenceError in ChatArea.vue  _(Richard Pinedo, 2026-06-10)_
+- `ad87589a1` feat: implement actual selective sync filtering logic in sync-engine and wire up selective sync modal triggers  _(Richard Pinedo, 2026-06-10)_
+- `818ee24cc` style: simplify chat labels, support 4x model formats in header, sort backgrounds by size desc, and refine orphaned backgrounds label  _(Richard Pinedo, 2026-06-10)_
+- `f562ac3d4` feat: implement querying and live-binding display logic for selective sync modal  _(Richard Pinedo, 2026-06-10)_
+- `c65432b01` feat: group background images by character id bundle in selective sync modal  _(Richard Pinedo, 2026-06-10)_
+- `38436774d` feat: implement Selective Sync modal UI shell and character-based checkbox macro helpers  _(Richard Pinedo, 2026-06-10)_
+- `5552ea9ab` fix: implement custom touch dragging for Control Strip and Actor Stage windows in Electron  _(Richard Pinedo, 2026-06-10)_
+- `5d494f6dc` docs: enrich BYOS sync doc with selective sync concept mapping & data rift prevention  _(Richard Pinedo, 2026-06-10)_
+- `4ec1a9fe4` (fixes) android build and web stage issues  _(Richard Pinedo, 2026-06-10)_
+- `d8b3a81cd` fix(stage-web): hide control strip on web — electron-only UI  _(Richard Pinedo, 2026-06-10)_
+- `494876b91` fix: restore background rendering & remove plausible analytics  _(Richard Pinedo, 2026-06-10)_
+- `132df1bb9` feat(docs, scripts): add update-forks-catalog script and update forks catalog with recent active forks  _(Richard Pinedo, 2026-06-10)_
+- `42c597a6a` fix(stage-ui): resolve reactive loop reloading model on concept stack toggle and patch eventa webworker parse errors  _(Richard Pinedo, 2026-06-10)_
+- `a14a90fa0` refactor: modularize chat composer logic & sort manifestation models override list  _(Richard Pinedo, 2026-06-09)_
+- `35cfd17d7` fix(stage-ui-live2d, stage-ui): self-heal Live2D expression files in subdirectories during import  _(Richard Pinedo, 2026-06-09)_
+- `255514639` docs: add Ideogram 4 prompt schema and cross-reference in regional orchestration proposal  _(Richard Pinedo, 2026-06-08)_
+- `208641230` feat: add boundary message preview popover to Producer Guidance Modal  _(Richard Pinedo, 2026-06-08)_
+- `16df39c63` docs: restore omitted details from old rosetta stone — lifetime pipeline, STMM rebuilds, rich journal, menu/nickname descriptions  _(Richard Pinedo, 2026-06-08)_
+- `20c384460` docs: document Discord tool call availability in rosetta stone and manual  _(Richard Pinedo, 2026-06-08)_
+- `1cd2296eb` docs: add provider-catalog.md with categorized provider index, cross-link from rosetta stone  _(Richard Pinedo, 2026-06-08)_
+- `8c39fa564` docs: add dating sim engine and system prompt builder to rosetta stone  _(Richard Pinedo, 2026-06-08)_
+- `f08e0091b` docs: fix rosetta stone — correct Spine path, add MMD, add missing packages  _(Richard Pinedo, 2026-06-08)_
+- `f62973747` docs: polish rosetta stone — split modules table, add STT/BroadcastChannels/Spine, fix paths  _(Richard Pinedo, 2026-06-08)_
+- `ecc01e27f` docs: consolidate rosetta stone — strip from AGENTS.md, rebuild as full reference  _(Richard Pinedo, 2026-06-08)_
+- `3155cf79a` docs: normalize all filenames to kebab-case + add data-catalog and moss-tts proposal updates  _(Richard Pinedo, 2026-06-08)_
+- `48e052a93` docs: add Discord slash commands manual page  _(Richard Pinedo, 2026-06-08)_
+- `4fcab47aa` docs(audio-studio): add autoLowercaseCapsExclude whitelist to UST option 6  _(Richard Pinedo, 2026-06-08)_
+- `64c69893f` docs: add core-agent scoping verdict to Nash entry + UST auto-lowercase caps option  _(Richard Pinedo, 2026-06-08)_
+- `21e652fe8` docs(forks): correct dasilva333 upstream relationship — pre-coordination required for large scope PRs  _(Richard Pinedo, 2026-06-08)_
+- `ac41f30d5` docs: add FORKS_ECOSYSTEM.md — living catalog of active moeru-ai/airi forks  _(Richard Pinedo, 2026-06-08)_
+- `f7f482f32` docs: enrich RAG injection proposal with Toggle 4 (Recent Topics) and TF-IDF decay model  _(Richard Pinedo, 2026-06-08)_
+- `c0540774c` docs: add proposals for Dynamic Memory RAG Injection and Higgs Audio v3 TTS integration  _(Richard Pinedo, 2026-06-08)_
+- `b1886deda` docs: add proposal for Web CORS proxy bypass via Cloudflare Workers  _(Richard Pinedo, 2026-06-08)_
+- `bc06a85ed` feat(tamagotchi): relocate and fix connection settings page to support dynamic CORS bypass URLs  _(Richard Pinedo, 2026-06-08)_
+- `a6eb7dd53` feat(tamagotchi): implement dynamic user-managed CORS bypass settings  _(Richard Pinedo, 2026-06-08)_
+- `465f72f5b` feat(tamagotchi): remove deprecated qwen domains from CORS bypass list  _(Richard Pinedo, 2026-06-08)_
+- `8b7f92e53` feat(tamagotchi): add opencode.ai and pioneer.ai to CORS bypass list  _(Richard Pinedo, 2026-06-08)_
+- `43d0448d0` docs: add Zero-Custody Google Drive AppData Sandbox credential broker design  _(Richard Pinedo, 2026-06-08)_
+- `ff89564dc` docs: document selective sync & onboarding integration milestone in BYOS doc  _(Richard Pinedo, 2026-06-07)_
+- `b6d9f07ce` fix: resolve duplicate function definitions in sync-engine.ts after cherry-pick  _(Richard Pinedo, 2026-06-07)_
+- `724eac29e` feat: implement safe local backup restoration and document live2d test subjects  _(Richard Pinedo, 2026-06-07)_
+- `f86880b20` docs: expand Director Regional Orchestration proposal with Ideogram 4 pivot, concept key enrichment, and corpus saturation guidance  _(Richard Pinedo, 2026-06-07)_
+- `b88840fc9` fix: prevent OOM, EBUSY, and provider wipe on startup sync  _(Richard Pinedo, 2026-06-07)_
+- `105ae188a` fix: add manual model input fallback under Edit Card modules and generation tabs when model list is empty  _(Richard Pinedo, 2026-06-07)_
+- `14bf9f5c4` feat: implement token usage stats dashboard and export database in stage-ui  _(Richard Pinedo, 2026-06-07)_
+- `406c415e0` fix: chat sessions index sync nuke and recovery bridge  _(Richard Pinedo, 2026-06-07)_
+- `b8dd20579` fix: default to tactileMode and make storyline cover image paths relative  _(Richard Pinedo, 2026-06-07)_
+- `b386bdd81` feat: default Dating Sim maxTurns to 18  _(Richard Pinedo, 2026-06-06)_
+- `ec48aff1d` bump: version v0.9.7-stable.20260606  _(Richard Pinedo, 2026-06-06)_
+- `98c7d36cb` feat: add dynamic mode selection modal to Dating Sim and fix S3 sync bootstrapping  _(Richard Pinedo, 2026-06-06)_
+- `989940bd5` chore: update README release artifacts to v0.9.7-stable.20260606  _(github-actions[bot], 2026-06-07)_
+- `ee84099c8` fix: exclude scene/backgrounds from localStorage sync and handle quota limits gracefully  _(Richard Pinedo, 2026-06-06)_
+- `925cdeb8e` feat: add active provider dropdown selector to cloud-sync settings UI  _(Richard Pinedo, 2026-06-06)_
+- `e664813af` feat: implement S3 cloud sync engine and configuration UI  _(Richard Pinedo, 2026-06-06)_
+- `a24b4bb80` feat: enhance Sparkle AI context injection to preserve existing system prompt core details  _(Richard Pinedo, 2026-06-06)_
+- `06d928e83` feat: add Multi-Role system prompt template and studio concept context injection in Sparkle AI  _(Richard Pinedo, 2026-06-06)_
+- `b07eaa3af` feat: improve subtext descriptions for Dating Sim, Models, Memory, and AIRI Card  _(Richard Pinedo, 2026-06-06)_
+- `b6e0dacf9` docs: add guide on how to maintain the manual  _(Richard Pinedo, 2026-06-06)_
+- `1456b3728` feat: add Studio reciprocal nav button, explanation blurb, and documentation guide  _(Richard Pinedo, 2026-06-06)_
+- `04bc048e7` feat(settings): prioritize active card sorting and add edit button to card details  _(Richard Pinedo, 2026-06-06)_
+- `13d445295` feat(dating-sim): fix real-time captions sync and add interactive height expansion  _(Richard Pinedo, 2026-06-06)_
+- `a20a9ddeb` feat(dating-sim): improve game over layout and fix start new story flow  _(Richard Pinedo, 2026-06-06)_
+- `3e81fa31a` feat: scope semantic search to character and implement same-session jump navigation  _(Richard Pinedo, 2026-06-05)_
+- `d7a828f7f` style(stage-ui): support 2-column square grid layout in portrait view for background picker  _(Richard Pinedo, 2026-06-05)_
+- `44cd70020` chore: update README release artifacts to v0.9.6-stable.20260605  _(github-actions[bot], 2026-06-05)_
+- `ff80431ea` chore(release): bump version to v0.9.6-stable.20260605 and update release notes  _(Richard Pinedo, 2026-06-05)_
+- `aedb056ce` docs: add engine sidecar research journal comparing Godot vs Mate-Engine  _(Richard Pinedo, 2026-06-05)_
+- `68b42835a` feat: revamp card settings page layout, navigation, and fix typescript errors  _(Richard Pinedo, 2026-06-05)_
+- `f17d58930` (fix) qol improvements  _(Richard Pinedo, 2026-06-05)_
+- `02cb32ad4` feat(settings): add mood-tag template to Sparkle AI and render interactive fallback buttons for unsupported speech providers  _(Richard Pinedo, 2026-06-05)_
+- `f1b259088` Merge branch 'feature/dating-sim-demo'  _(Richard Pinedo, 2026-06-05)_
+- `6a6963cae` fix(dating-sim): resolve climax tie-breaker score logic, update autonomous choices weights prompt, and document deadlock tie-breaker roadmap  _(Richard Pinedo, 2026-06-05)_
+- `24d452473` fix(dating-sim): resolve climax off-by-one timing issue, add turns over HUD style and new-story restart card  _(Richard Pinedo, 2026-06-05)_
+- `a4dc5c47f` fix(dating-sim): require all choices to have at least 1 point in prompts to prevent 0/0 options  _(Richard Pinedo, 2026-06-05)_
+- `873c6bc23` fix(dating-sim): strip orchestration tokens from fallback subtitle text  _(Richard Pinedo, 2026-06-05)_
+- `0edd912f2` fix(dating-sim): resolve gameover climax narrative trigger and set maxTurns to 4 for testing  _(Richard Pinedo, 2026-06-05)_
+- `7272d8359` fix(window): restore control strip bounds on refresh, improve edge magnetism, and hide native macOS traffic lights  _(Richard Pinedo, 2026-06-05)_
+- `5709c55e7` fix(dating-sim): unify free-text path and gate AA fallback  _(Richard Pinedo, 2026-06-05)_
+- `336f3a14a` feat(dating-sim): promote Director to Producer GD-NT with weighted choices  _(Richard Pinedo, 2026-06-05)_
+- `90dbb6420` fix(dating-sim): restore weighted choices after free-text input  _(Richard Pinedo, 2026-06-05)_
+- `3c2067828` feat(artistry): wire DG sceneryRoute into AA image routing  _(Richard Pinedo, 2026-06-05)_
+- `ccbb6d84d` feat: add paragraph-length prompting guidance when short replies are disabled  _(Richard Pinedo, 2026-06-04)_
+- `d88720717` feat: add Suggestions Count and Short Replies settings to Prompt the Producer modal  _(Richard Pinedo, 2026-06-04)_
+- `5b8eee43d` fix: resolve setIgnoreMouseEvents spread syntax error in caption.vue  _(Richard Pinedo, 2026-06-04)_
+- `fefe43794` fix: resolve caption drag handle hover detection and fix follow stage listener leak  _(Richard Pinedo, 2026-06-04)_
+- `9c988daab` feat: wire up captionLayoutMode in CaptionPanel and update description in Control Customizer  _(Richard Pinedo, 2026-06-04)_
+- `493333705` fix: resolve stage/captions window toggle loop and document mcp memory architecture  _(Richard Pinedo, 2026-06-04)_
+- `46191604c` docs: enrich ROSETTA_STONE with Dating Sim, context injection, and concept sync architectures  _(Richard Pinedo, 2026-06-04)_
+- `5fb840ec2` chore(artistry): revert visual prompt injection to avoid unused ghost code  _(Richard Pinedo, 2026-06-04)_
+- `d064c0eba` fix(studio): await updateCard and applyCurrentStackManifestations to resolve race conditions on toggling concepts  _(Richard Pinedo, 2026-06-04)_
+- `51443d9c9` feat(dating-sim): implement global context injection and dynamic scenario exclusion  _(Richard Pinedo, 2026-06-04)_
+- `0cfb34105` feat(dating-sim): decouple cover widget and transition backdrop on turn start  _(Richard Pinedo, 2026-06-04)_
+- `fbf23b424` fix(web-rwkv): guard against malformed model URL strings  _(Richard Pinedo, 2026-06-04)_
+- `777b3f306` docs(web-rwkv): add post-implementation notes and sampling param design rationale  _(Richard Pinedo, 2026-06-04)_
+- `6f56b7cc4` fix(web-rwkv): use cache: 'no-store' to bypass browser HTTP cache  _(Richard Pinedo, 2026-06-04)_
+- `578511bd0` feat(system): add global hugging face token and pass it to web-rwkv, kokoro, and whisper downloaders  _(Richard Pinedo, 2026-06-04)_
+- `01b8163e6` feat(web-rwkv): robust safetensors header validation & integrate model cache into cache manager  _(Richard Pinedo, 2026-06-04)_
+- `3b4c5432a` feat: add Activate/Deactivate provider panels for local keyless web-rwkv and whisper-local  _(Richard Pinedo, 2026-06-04)_
+- `de3fe9cac` feat: add click-to-copy defaults JSON block for missing penalties parameters in web-rwkv settings  _(Richard Pinedo, 2026-06-04)_
+- `2e1888428` fix: preserve web-rwkv in createProviderRegistry  _(Richard Pinedo, 2026-06-04)_
+- `05a9a7dd2` feat: backport browser-local RWKV-7, Whisper-local STT, and WebGPU coordinator  _(Richard Pinedo, 2026-06-04)_
+- `75d23f1dd` add live2d_dsl_test_cases_handoff.md document  _(Richard Pinedo, 2026-06-04)_
+- `f244213cd` feat(caption/scenery): implement custom font sizing, transparent bg, and settings-configurable scenery routing  _(Richard Pinedo, 2026-06-04)_
+- `37f894d1d` feat(caption): modularize CaptionPanel component and integrate showActiveSentenceOnly in DatingSimOverlay  _(Richard Pinedo, 2026-06-04)_
+- `676f2b33b` feat(dating-sim): integrate storyboard selector modal and dynamic background  _(Richard Pinedo, 2026-06-03)_
+- `a498c75c9` feat(dating-sim): set up Game Mode UI and add persistent settings to preferences page  _(Richard Pinedo, 2026-06-03)_
+- `65e39675f` feat(dating-sim): conditionalize stage_widgets tool, clean choice scaffolding, and add game mechanics spec  _(Richard Pinedo, 2026-06-03)_
+- `014c4e242` feat(dating-sim): fix checkbox bindings, implement persistent context depth, and add manual sparkle choice generator  _(Richard Pinedo, 2026-06-03)_
+- `6135b87a0` feat(chat): implement standalone inline Producer response suggestions  _(Richard Pinedo, 2026-06-03)_
+- `df2387b30` fix(dating-sim): remove update_dating_sim_variables tool from always-enabled builtin tools\n\nThe tool was unconditionally registered into every session's context,\nsubliminally biasing the actor's persona toward dating sim behavior\nregardless of whether the mode was active. This corrupts character\npersonality (e.g. Asuka becoming unnaturally flirtatious in a platonic\nsession). Tool should only be injected when dating sim mode is explicitly\nenabled by the user.  _(Richard Pinedo, 2026-06-03)_
+- `7f35ef4bd` chore: merge origin/main into feature/dating-sim-demo (52 commits)\n\n- Bring in 52 commits from main including selfie WYSIWYG, gaze fixes,\n  cloud sync, cross-window sync broadcasts, and reasoning fallback fixes\n- Remove deprecated Stage.vue (deleted on main, safely discarded)\n- Hand-merge RendererStage.vue: preserve all selfie/capture pipeline\n  from main while grafting dating-sim DSL event listeners from demo branch\n- Take main's README (3 days of release notes/badge updates)  _(Richard Pinedo, 2026-06-03)_
+- `0a12cbe6d` docs: add Intimacy Engine & Dating Sim architecture specification  _(Richard Pinedo, 2026-06-03)_
+- `d8c9c6104` feat(stage-ui): implement WYSIWYG selfies feature with camera viewfinder guide and Electron window screenshots  _(Richard Pinedo, 2026-06-03)_
+- `99e1477c1` first commit  _(aki-dev-code, 2026-06-04)_
+- `4e50a48e4` live2d DSL integration demo  _(aki-dev-code, 2026-06-04)_
+- `036476cc6` docs: add project sticker system spec documentation  _(Richard Pinedo, 2026-06-03)_
+- `95d11b77c` fix(sync): implement cross-window sync broadcasts for display models, stmm, and lifetime memory  _(Richard Pinedo, 2026-06-03)_
+- `5448e3b78` docs: document final reasoning-only fallback bug resolution  _(Richard Pinedo, 2026-06-03)_
+- `860c6ea14` fix(chat): resolve reasoning-only fallback bug and add airi-card sync broadcast  _(Richard Pinedo, 2026-06-03)_
+- `20dde92d7` feat(gaze): simplify mouse tracking and add follow speed controls for VRM/MMD  _(Richard Pinedo, 2026-06-03)_
+- `1a15bec67` fix(caption): prevent infinite loop of visibility toggle IPC updates and disable mouse tracking console logs  _(Richard Pinedo, 2026-06-03)_
+- `ee42fefad` fix(live2d): resolve mouse tracking coordinate mapping and gaze lock  _(Richard Pinedo, 2026-06-03)_
+- `0431d329a` fix: strip reactive proxies before writing cards to IndexedDB to avoid DataCloneError  _(Richard Pinedo, 2026-06-03)_
+- `10a357042` fix: make captions toggle independent of actor stage as per rules  _(Richard Pinedo, 2026-06-03)_
+- `20685f556` fix: normalize live2d focus tracking coordinates relative to model and bounds  _(Richard Pinedo, 2026-06-03)_
+- `185b3f56a` fix: set and propagate updatedAt on card updates to prevent clobbering  _(Richard Pinedo, 2026-06-03)_
+- `0bdac1856` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-02)_
+- `0c73a613d` chore: remove transition animation from control strip container  _(Richard Pinedo, 2026-06-02)_
+- `f51bc1b43` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-02)_
+- `fe0c5c593` fix(live2d): support mouse tracking on actor stage and add follow speed option  _(Richard Pinedo, 2026-06-02)_
+- `4d17d95b4` fix: normalize path separators in sync-engine for Windows backgrounds  _(Richard Pinedo, 2026-06-02)_
+- `3303efbc2` fix(live2d): prevent random idle saccades from overriding mouse tracking focus  _(Richard Pinedo, 2026-06-02)_
+- `4f4fb00e0` fix(stage-ui): forward pre-computed LTMM embeddings to search indexer  _(Richard Pinedo, 2026-06-02)_
+- `082f32d6f` fix(stage-ui): reuse pre-computed document embeddings in search worker and fix background sync blob check  _(Richard Pinedo, 2026-06-02)_
+- `8446634dc` fix(sync): resolve cross-device image attachments and add director notes safety conflict guards  _(Richard Pinedo, 2026-06-02)_
+- `e977966b6` fix(chat): ensure chat scrolls to bottom on initial load and session load  _(Richard Pinedo, 2026-06-02)_
+- `af095b8b7` docs: add diagnostic report for linux wayland cpu spikes  _(Richard Pinedo, 2026-06-02)_
+- `7e2887057` fix(airi-card): add loading guard to prevent character list wipes  _(Richard Pinedo, 2026-06-02)_
+- `085ee0ce4` chore(agents): document upstream remote restrictions  _(Richard Pinedo, 2026-06-02)_
+- `27089642a` chore: exclude stage-pocket and remove large media files from docs  _(Richard Pinedo, 2026-06-02)_
+- `a50b18da4` perf: store model preview images as sidecar files instead of inlining them in manifest.json  _(Richard Pinedo, 2026-06-02)_
+- `9e0e50fdf` fix: remove unused router and chatStream imports and instances  _(Richard Pinedo, 2026-06-02)_
+- `85db1c9c9` feat: implement character model cloud sync and fix unused variable compiler errors  _(Richard Pinedo, 2026-06-02)_
+- `b5c8bbda4` fix(sync): resolve potential promise deadlock on error in parallelLimit helper  _(Richard Pinedo, 2026-06-02)_
+- `4fe2082f6` feat(sync): display character name and message details on sync conflict cards  _(Richard Pinedo, 2026-06-02)_
+- `c5f75480b` perf(sync): optimize sync engine using parallel processing and write-file mtime return  _(Richard Pinedo, 2026-06-02)_
+- `3607292a3` fix(sync): dispatch and listen for airi:idb-key-updated to reactively reload cards after sync  _(Richard Pinedo, 2026-06-02)_
+- `6bf5e696a` fix(sync): route all airi-cards mutations through persistCards (initialize, seedDefaults)  _(Richard Pinedo, 2026-06-02)_
+- `2bb0cbbec` fix(sync): move airi-cards to IndexedDB to fix QuotaExceededError during sync restore  _(Richard Pinedo, 2026-06-02)_
+- `31445dc1c` feat(sync): implement automatic merge strategy for character cards localStorage key  _(Richard Pinedo, 2026-06-02)_
+- `766943ef6` feat(sync): implement full localStorage cloud sync & improve orphaned sessions UI  _(Richard Pinedo, 2026-06-02)_
+- `e9d3f05c3` chore: update README release artifacts to v0.9.5-stable.20260602  _(github-actions[bot], 2026-06-02)_
+- `db96bddb1` docs(contributing): add GITHUB_TOKEN override tip to windows-release-guide  _(Richard Pinedo, 2026-06-02)_
+- `623578765` chore(release): bump version to v0.9.5-stable.20260602  _(Richard Pinedo, 2026-06-02)_
+- `39db697bb` feat(sync): add directional contraction heuristics, normalize Windows path separators, and implement conflict resolution UI  _(Richard Pinedo, 2026-06-02)_
+- `b4ad5b4d1` docs: add proposal for built-in local WebGPU RWKV LLM provider  _(Richard Pinedo, 2026-06-02)_
+- `c100ec590` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-06-02)_
+- `2e45a3eca` feat(chatbox): implement semantic memory search dialog inside memory popover  _(Richard Pinedo, 2026-06-02)_
+- `752a56443` feat(settings): add orphaned sessions maintenance and background sync integrations  _(Richard Pinedo, 2026-06-02)_
+- `f2935215a` feat(settings): redesign concept studio manifestation tab with model override grid and add active badges  _(Richard Pinedo, 2026-06-01)_
+- `469c73d3c` feat: BYOS Cloud Sync Phase 1 implementation & key normalization fix  _(Richard Pinedo, 2026-06-01)_
+- `e91b9a5e5` docs: add Rollout Phases and SMB/Samba details to BYOS doc  _(Richard Pinedo, 2026-06-01)_
+- `3b1cbe1af` docs: add BYOS Cloud Sync design document  _(Richard Pinedo, 2026-06-01)_
+- `58914afdb` fix(chat): remove unused compiler directive comments in markdown-renderer to satisfy strict build checks  _(Richard Pinedo, 2026-05-31)_
+- `29f9174ae` fix(chat): support robust curly-brace tag closing in marker parser and fix unfinished specials assertions  _(Richard Pinedo, 2026-05-31)_
+- `0149e8002` fix(chat): decouple highlight listeners from strict isMainWindow to fix startup highlighting in chat window  _(Richard Pinedo, 2026-05-31)_
+- `7201fba0f` fix(chat): fix isMainWindow route detection to support Electron chat window route  _(Richard Pinedo, 2026-05-31)_
+- `d8c177b74` Revert "fix(chat): fix reasoning-only fallback data pipeline and clean up in-flight UI state"  _(Richard Pinedo, 2026-05-31)_
+- `7d0e79ed6` fix(chat): fix reasoning-only fallback data pipeline and clean up in-flight UI state  _(Richard Pinedo, 2026-05-31)_
+- `02ee8f2c0` perf(chat): centralize inter-window IPC broadcast listeners in Pinia store  _(Richard Pinedo, 2026-05-31)_
+- `91b405ab6` fix(chatbox): decouple highlight DOM from Vue patching via CSS Custom Highlight API  _(Richard Pinedo, 2026-05-31)_
+- `febb7bee8` fix(chatbox): decouple highlight DOM from Vue patching to prevent thrash-OOM  _(Richard Pinedo, 2026-05-31)_
+- `ecc3c8fcc` fix: autonomous artistry concurrency fixes  _(Richard Pinedo, 2026-05-31)_
+- `1cae7362f` Revert "fix(pipelines-audio): prevent tts chunk splitting inside narrative brackets with newline safety reset"  _(Richard Pinedo, 2026-05-30)_
+- `3f85e10ed` refactor(stage-ui): remove deprecated global UST settings and migrate extreme symbols stripping to per-voice configs  _(Richard Pinedo, 2026-05-30)_
+- `fe219bcd0` fix(pipelines-audio): prevent tts chunk splitting inside narrative brackets with newline safety reset  _(Richard Pinedo, 2026-05-30)_
+- `87c58b0c6` feat(chat): enable assistant inline editing and fix message duplication on retry  _(Richard Pinedo, 2026-05-30)_
+- `c3f292987` feat(director): implement visual scratchpad for spatial continuity and display in UI  _(Richard Pinedo, 2026-05-30)_
+- `30e89199c` fix(chat): await setSessionMessages in handleRetry to resolve race condition duplication  _(Richard Pinedo, 2026-05-30)_
+- `0ccd44ef2` feat(chatbox): highlight active spoken sentence in real-time  _(Richard Pinedo, 2026-05-30)_
+- `abf5a936c` fix(settings): properly format display model option prefixes for Spine and MMD  _(Richard Pinedo, 2026-05-30)_
+- `2ad4375ce` fix(spine): implement slot-attachment talk animation playback for mouth sync  _(Richard Pinedo, 2026-05-30)_
+- `d8dc0c3e3` docs: add rosetta stone for mouth sync and add spine mouth debug logging  _(Richard Pinedo, 2026-05-30)_
+- `fd8365498` fix(tamagotchi): restrict download interception to webviews to fix local card exports  _(Richard Pinedo, 2026-05-30)_
+- `179f417a4` feat: unify lip sync, inject scenario/greetings, and implement functional Greet button  _(Richard Pinedo, 2026-05-30)_
+- `d679a261a` fix: resolve localStorage reset due to bloated color cache keys & add restore backup UI  _(Richard Pinedo, 2026-05-29)_
+- `1d74afa02` chore: update README release artifacts to v0.9.4-stable.20260529  _(github-actions[bot], 2026-05-29)_
+- `60a04e4f0` release: bump version to v0.9.4-stable.20260529 and update release notes  _(Richard Pinedo, 2026-05-29)_
+- `227bcdadf` fix(stage): pass mouthOpenSize down to ThreeScene for cross-window VRM lipsync  _(Richard Pinedo, 2026-05-29)_
+- `b00f6be5d` feat(vrm): support centralized mouthOpenSize for cross-window lipsync  _(Richard Pinedo, 2026-05-29)_
+- `58be0548f` fix(vrm): restore expressionManager update to re-enable lip sync and ACT expressions  _(Richard Pinedo, 2026-05-29)_
+- `b91cb477a` merge: resolve conflicts with origin/main in use-vrm-cloth-interaction.ts  _(Richard Pinedo, 2026-05-29)_
+- `024cdbd66` feat(chat): implement trigger-based history compaction settings and subsystem with background archival forking  _(Richard Pinedo, 2026-05-29)_
+- `c4ca672a8` fix(layout): adjust bounds & snapping coordinates for compacted control strip  _(Richard Pinedo, 2026-05-28)_
+- `d363770c5` style(stage-ui): compact control strip; feat(ui): add openOnClick to Combobox  _(Richard Pinedo, 2026-05-28)_
+- `2a9a9b1f9` feat(tts): add voice switch popover, apply local Kokoro TTS fix and resolve build errors  _(Richard Pinedo, 2026-05-28)_
+- `adf7057c2` fix(desktop): resolve startup race condition that resets Control Strip position to center  _(Richard Pinedo, 2026-05-28)_
+- `bb5c26344` chore(artistry): disable all console logs and warnings for [AutonomousArtist]  _(Richard Pinedo, 2026-05-28)_
+- `f2b2fbd62` fix(desktop): disable maximizing Actor Stage window to prevent macOS space contention and window hiding side effects  _(Richard Pinedo, 2026-05-28)_
+- `99bc6cd1e` docs: add token usage metrics spec and PR summary scripts  _(Richard Pinedo, 2026-05-28)_
+- `92ba4c6d1` feat: add abbreviated lifetime token counter to chatbox toolbar  _(Richard Pinedo, 2026-05-28)_
+- `2f03e17be` feat: implement hardcoded Usage Stats panel in Control Customizer  _(Richard Pinedo, 2026-05-28)_
+- `f9757a5d5` chore: update README release artifacts to v0.9.4-stable.20260527  _(github-actions[bot], 2026-05-28)_
+- `41b625251` release: bump version to v0.9.4-stable.20260527 & update release notes  _(Richard Pinedo, 2026-05-28)_
+- `58c5d664f` (fix) upstream fixes from PR1819 for managing deleted sessions  _(Richard Pinedo, 2026-05-27)_
+- `8f990ef82` (docs) new moss tts architecture for local voice cloning  _(Richard Pinedo, 2026-05-27)_
+- `84b645f48` fix(stage): disable show-axes in RendererStage and hide cloth interaction tetherLine by default  _(Richard Pinedo, 2026-05-27)_
+- `b2aaf845c` fix(vrm): set cloth interaction tetherLine invisible by default to prevent stray line artifact  _(Richard Pinedo, 2026-05-27)_
+- `6f9544717` fix(stage): disable show-axes during repositioning to eliminate visual line artifact  _(Richard Pinedo, 2026-05-27)_
+- `2da7def40` feat: cherry-pick context hardening and bridge ingest isolation (#1819) & fix three-mmd types [#1819](https://github.com/7n1m4/airi/pull/1819) _(Richard Pinedo, 2026-05-27)_
+- `2689fc19c` fix(inference): pass raw ArrayBuffer directly to Whisper worker for WAV decoding  _(Richard Pinedo, 2026-05-27)_
+- `cf0a25216` fix(inference): resolve Whisper English-only options constraint and update list  _(Richard Pinedo, 2026-05-27)_
+- `dbf636fa6` fix(inference): correct relative import paths in ModelCacheManager and transcription provider  _(Richard Pinedo, 2026-05-27)_
+- `69d804455` feat(inference): port and integrate ModelCacheManager UI (Phase 4)  _(Richard Pinedo, 2026-05-27)_
+- `5cf391c61` feat(inference): integrate VAD Web Worker and Semantic Search indexer scheduling (Phase 3)  _(Richard Pinedo, 2026-05-27)_
+- `5842faed4` feat(inference): port unified WebGPU inference infrastructure from upstream  _(Richard Pinedo, 2026-05-27)_
+- `63d643af2` fix(ui): prevent onClickOutside from fighting handleAction toggle in ControlStrip popovers  _(Richard Pinedo, 2026-05-27)_
+- `55289b039` style: remove debug logs and re-enable local storage color caching  _(Richard Pinedo, 2026-05-27)_
+- `d4d50777b` fix(ui): watch displayModels store in CharacterAvatar to handle async load race condition  _(Richard Pinedo, 2026-05-27)_
+- `81b8bb73d` feat(ui): unified CharacterAvatar component & premium dynamic backgrounds  _(Richard Pinedo, 2026-05-27)_
+- `d51906407` feat(settings): deep-link edit route & make card editor tabs wrap responsively  _(Richard Pinedo, 2026-05-27)_
+- `ac48b7020` (feat) new characters popover for controlstrip  _(Richard Pinedo, 2026-05-27)_
+- `baf36ed6a` feat(customizer): replace HTML5 DnD with pointer-event sorting on preview strip  _(Richard Pinedo, 2026-05-27)_
+- `b54d896ea` feat(window-title): add centralized ROUTE_TITLES registry to App.vue mapping all main routes  _(Richard Pinedo, 2026-05-27)_
+- `63adf66c8` feat(window-title): dynamically update window titles for actor stage, captions, and control strip routes  _(Richard Pinedo, 2026-05-27)_
+- `c01bdaeb8` chore(control-strip): silence debug and config.json print logs  _(Richard Pinedo, 2026-05-27)_
+- `9b65d5d79` fix(control-strip): fix position restoration bug, save/load collapsed state & background color, and add verbose config.json read/write logs  _(Richard Pinedo, 2026-05-27)_
+- `176229ae4` fix(maintenance): apply maintenance patch from personal_airi (Kokoro model preload, Live2D speaksync, silenced logging, proactivity window gating)  _(Richard Pinedo, 2026-05-27)_
+- `10192654c` feat(settings): convert Stealth Heartbeat Prompt to textarea and add Sparkle AI generation support  _(Richard Pinedo, 2026-05-27)_
+- `b6803a1f9` feat(settings): convert Visual DNA to textarea on Artistry tab and add Sparkle AI generation support  _(Richard Pinedo, 2026-05-27)_
+- `19af69ede` docs: add prompt crafting catalog documentation  _(Richard Pinedo, 2026-05-27)_
+- `b6366c44b` feat(settings): roll out Sparkle AI field generator across all tabs and improve ACT token parsing robustness  _(Richard Pinedo, 2026-05-27)_
+- `9febd5bf3` fix(desktop): resolve fs typo and unused download variables in main index  _(Richard Pinedo, 2026-05-27)_
+- `8b84f7379` fix(customizer): fix drag-to-sort by removing active-drag opacity state update that triggered Chromium drag cancellation  _(Richard Pinedo, 2026-05-26)_
+- `35ded1725` fix(customizer): delay dragIndex state setting to avoid Chromium cancelling drag gesture  _(Richard Pinedo, 2026-05-26)_
+- `dade400be` fix(customizer): fix drag-to-sort regression by using layout-neutral box-shadow indicators and webkit-user-drag  _(Richard Pinedo, 2026-05-26)_
+- `a3d47a81f` feat(settings): add integrated card browser webview and CardImportWizard  _(Richard Pinedo, 2026-05-26)_
+- `aeecd4149` feat: clean up global UST options from global speech configuration tab  _(Richard Pinedo, 2026-05-26)_
+- `d4e866fe2` fix: remove invalid v-slot directives from container divs in speech.vue  _(Richard Pinedo, 2026-05-26)_
+- `40f3aa885` chore: add virtual-audio-studio provider localization keys  _(Richard Pinedo, 2026-05-26)_
+- `5bf58b050` feat: implement Audio Studio with dynamic Web Audio DSP effects & voice library playground controls  _(Richard Pinedo, 2026-05-26)_
+- `07f652695` fix(vrm): calibrate and fix inverted x-axis drag direction for VRM models  _(Richard Pinedo, 2026-05-26)_
+- `6392b1fc5` fix(spine): look up hit area bones prioritizing ID over name  _(Richard Pinedo, 2026-05-26)_
+- `404f5a181` feat(spine): add rich click coordinate diagnostics and expand hit detection radius  _(Richard Pinedo, 2026-05-26)_
+- `f922e7dc1` fix(spine): scale textures dynamically and correct WebGL positioning  _(Richard Pinedo, 2026-05-26)_
+- `febe1edd5` feat(spine): auto-detect premultiplied alpha from atlas header  _(Richard Pinedo, 2026-05-26)_
+- `38e54f29f` fix(settings): pass spinePremultipliedAlpha to SpineScene in settings stage  _(Richard Pinedo, 2026-05-26)_
+- `6b30b366c` feat(control-strip): disable toast spawning in control strip main window  _(Richard Pinedo, 2026-05-26)_
+- `ce2a7f0a3` perf(mmd): pre-decode textures in parallel to ImageBitmap and synchronize scene loading  _(Richard Pinedo, 2026-05-26)_
+- `3e7adbc41` fix(main): register get-monitor-count via ipcMain.handle for raw ipcRenderer.invoke path  _(Richard Pinedo, 2026-05-26)_
+- `688fa5356` fix(mmd): invert Y-axis pointer delta during canvas drag moves  _(Richard Pinedo, 2026-05-26)_
+- `16de075d7` feat(positioning): map MMD model positioning and control sliders to unified positioning store  _(Richard Pinedo, 2026-05-26)_
+- `a2d2effab` fix: resolve MMD placement controls and dragging/scaling positioning bugs  _(Richard Pinedo, 2026-05-26)_
+- `a1797ee68` feat: modularize 3D scene placement & dynamic lighting controls for MMD and VRM  _(Richard Pinedo, 2026-05-26)_
+- `50f348daa` fix(vrm): implement idle animation cycling with proper Three.js object isolation  _(Richard Pinedo, 2026-05-26)_
+- `d0a84b20b` feat(settings): refactor VRM motions customizations layout to match Live2D/Spine style  _(Richard Pinedo, 2026-05-26)_
+- `e89769cf7` fix(spine): handle empty base animation as explicit standstill, add docs  _(Richard Pinedo, 2026-05-26)_
+- `34344ba09` feat(spine): implement idle animations playlist cycling and settings UI controls  _(Richard Pinedo, 2026-05-26)_
+- `8ccaf686d` fix(spine): fix undefined physics error in preview updateWorldTransform  _(Richard Pinedo, 2026-05-26)_
+- `82625835b` chore(i18n): add live2d.customization.tabs localization keys  _(Richard Pinedo, 2026-05-26)_
+- `846ca39de` feat(spine): split settings customization into Expressions and Animations tabs  _(Richard Pinedo, 2026-05-26)_
+- `8f44246a6` fix(spine): invert Y offset dragging to match WebGL coordinate system  _(Richard Pinedo, 2026-05-26)_
+- `aa9b09984` feat(spine): implement drag-to-pan and wheel-to-scale interactions in SpineScene  _(Richard Pinedo, 2026-05-26)_
+- `5f0193de1` refactor(chat): completely remove hardcoded rehype-shiki and LaTeX formatting system prompt injections  _(Richard Pinedo, 2026-05-26)_
+- `1f5d87609` fix(spine): disable unpack premultiplied alpha webgl to prevent texture double-premultiplication  _(Richard Pinedo, 2026-05-26)_
+- `9d4450fb3` fix(spine): resolve dark transparent halo artifacts by linking and enabling premultipliedAlpha settings  _(Richard Pinedo, 2026-05-26)_
+- `9fec0bc2c` feat(spine): improve thumbnail preview centering and scale safeguards  _(Richard Pinedo, 2026-05-26)_
+- `b5ac27f16` feat(live2d): prioritize broadcasting captions to caption overlay with OS toast fallback  _(Richard Pinedo, 2026-05-25)_
+- `89faf122e` feat(live2d): support native OS notification toasts for Actor Stage captions  _(Richard Pinedo, 2026-05-25)_
+- `56fb473ad` feat(live2d): deduplicate runtime motions and coalesce localized text captions in settings UI  _(Richard Pinedo, 2026-05-25)_
+- `15495c7a1` fix(stage): handle NaN coordinates to prevent window disappearing loop and update preset UI layout  _(Richard Pinedo, 2026-05-25)_
+- `efb58bf61` chore: update README release artifacts to v0.9.3-stable.20260525  _(github-actions[bot], 2026-05-25)_
+- `56bc6c3b8` chore: bump version to v0.9.3-stable.20260525  _(Richard Pinedo, 2026-05-25)_
+- `2360dacb3` fix(stage): bypass close interception during app quit to prevent shutdown hangs  _(Richard Pinedo, 2026-05-25)_
+- `958d3755b` fix(tray): make control strip show-only from tray actions to prevent accidental hides  _(Richard Pinedo, 2026-05-25)_
+- `7181761a5` fix(tray): prevent tray click listener from triggering on macOS to resolve double-toggle hide bug  _(Richard Pinedo, 2026-05-25)_
+- `6cfc8dc78` refactor(electron): prioritize chat window over actor stage window in activate focus hierarchy  _(Richard Pinedo, 2026-05-25)_
+- `522300729` fix(electron): intercept stage close to hide, sync visibility back to Vue, and handle prioritized dock activation focus  _(Richard Pinedo, 2026-05-25)_
+- `338e8417d` feat(live2d): always restore baseline on motion transition and implement settled idle snapshot with policy diagnostics  _(Richard Pinedo, 2026-05-25)_
+- `fba6bf39d` fix(stage-ui): live2d layout overflow and motion name extensions  _(Richard Pinedo, 2026-05-25)_
+- `90bea0d37` fix(live2d): stabilize runtime motion cycling  _(Richard Pinedo, 2026-05-25)_
+- `53a9e1383` feat(stage-ui): implement self-healing motions dictionary splitting for multi-models  _(Richard Pinedo, 2026-05-25)_
+- `bff8579ef` feat: fix Live2D hit test coordinate translation and smart hitArea motion mapping  _(Richard Pinedo, 2026-05-24)_
+- `e6ce16242` docs: add strict no-push policy to AGENTS.md guide  _(Richard Pinedo, 2026-05-24)_
+- `0d2ba5589` feat(stage-ui-live2d): implement full Live2D tactile mode and hover glow overlay  _(Richard Pinedo, 2026-05-24)_
+- `a372184cf` fix(stage-ui): bundle referenced audio files in Live2D split ingestion  _(Richard Pinedo, 2026-05-24)_
+- `f3d90a4f7` fix(stage-ui): enable motion audio playback on actor route for Live2D and Spine  _(Richard Pinedo, 2026-05-24)_
+- `0a7aa5788` fix(stage-ui-live2d): convert availableMotions and parameterMetadata to ref to avoid localStorage quota error  _(Richard Pinedo, 2026-05-24)_
+- `fdc6e605d` feat(stage-ui): implement unified ingestion and self-healing cleansing pipeline for Live2D models  _(Richard Pinedo, 2026-05-24)_
+- `badee946b` feat(stage-ui): auto-discover motions and fix manifest naming in Live2D multi-model splitter  _(Richard Pinedo, 2026-05-24)_
+- `781dcc4a6` fix(renderer): remove dynamic always-on-top watcher from main window  _(Richard Pinedo, 2026-05-24)_
+- `e56e55b30` feat(stage-ui): add step-by-step toast feedback to Live2D multi-model zip splitting  _(Richard Pinedo, 2026-05-24)_
+- `ae034c772` Merge remote-tracking branch 'origin/feature/control-strip-revamp'  _(Richard Pinedo, 2026-05-24)_
+- `147245054` feat(stage-ui): implement in-memory Live2D multi-model zip splitting  _(Richard Pinedo, 2026-05-24)_
+- `ce63d0075` fix(ui): dynamically recreate parser and interceptor on native tool-call to preserve post-tool-call text  _(Richard Pinedo, 2026-05-23)_
+- `8bd00685c` fix(ui): flush parser buffer before enqueuing tool calls to avoid splitting text slices  _(Richard Pinedo, 2026-05-23)_
+- `c23c23e0d` fix(shared): heal surrogate pairs correctly in healMozibake to preserve emojis  _(Richard Pinedo, 2026-05-23)_
+- `7da44c927` feat(background): add fullscreen lightbox preview to stage background picker  _(Richard Pinedo, 2026-05-23)_
+- `39a2f558a` feat(memory): propagate memory budget downstream and persist short-term config  _(Richard Pinedo, 2026-05-23)_
+- `06c597695` fix(chat): fix delete session button and sync deletions cross-window  _(Richard Pinedo, 2026-05-23)_
+- `950016dfa` fix(director): solve toast notification failure, director notes sync, and control strip bounds clobbering  _(Richard Pinedo, 2026-05-23)_
+- `940522279` fix: resolve message edit truncation race condition, infinite state sync loop, and shift+enter double ingest bug  _(Richard Pinedo, 2026-05-23)_
+- `b7b2a7a06` chore: update README release artifacts to v0.9.2-stable.20260522  _(github-actions[bot], 2026-05-23)_
+- `c080ccb11` chore: bump version to v0.9.2-stable.20260522  _(Richard Pinedo, 2026-05-23)_
+- `2118b8088` fix: look for clientMessageId at root level of historical messages during ingest sync  _(Richard Pinedo, 2026-05-22)_
+- `862eb2cdc` debug: add verbose diagnostics for cross-window ingestion and draft salvaging  _(Richard Pinedo, 2026-05-22)_
+- `dee283de7` fix: broadcast chat session updates before awaiting DB persistence to prevent draft timeouts  _(Richard Pinedo, 2026-05-22)_
+- `afa388504` feat: refine semantic search with RRF, MMR, and CJK tokenization  _(Richard Pinedo, 2026-05-22)_
+- `ee1c7d3b4` docs: add ingestion pipeline lessons learned to rosetta stone  _(Richard Pinedo, 2026-05-22)_
+- `38198da94` feat(live2d): apply expressions persistence and cleanups from patch  _(Richard Pinedo, 2026-05-22)_
+- `e6ad9ed5a` feat: implement robust cross-window message acknowledgment and draft salvaging  _(Richard Pinedo, 2026-05-22)_
+- `822c3b3f8` docs: update rosetta stone and implement chatbox user message editing  _(Richard Pinedo, 2026-05-22)_
+- `ecbed244e` feat: refine stage presets, elevate control strip layering, fix medium icon, and relocate director toasts  _(Richard Pinedo, 2026-05-22)_
+- `a5bdd361a` improved control strip  _(Richard Pinedo, 2026-05-22)_
+- `63407e486` fix(stage-ui): resolve duplicate chat bubbles and clean up console stream logs  _(Richard Pinedo, 2026-05-22)_
+- `fbd98ec9f` feat: resolve edge-snapping, clean up customizer open buttons, fix popover click-through, and resolve linting errors  _(Richard Pinedo, 2026-05-22)_
+- `0a1283313` feat(tamagotchi): implement control strip collapse and fix settings double-tap & actor hover border  _(Richard Pinedo, 2026-05-22)_
+- `734d49941` fix: repair drag-and-drop, handlebar icon, and close button contrast in customizer  _(Richard Pinedo, 2026-05-22)_
+- `b4bb489e2` improved customizer  _(Richard Pinedo, 2026-05-22)_
+- `998458c4c` merge: fold latest changes from main (including live2d and AIRI card layout fixes)  _(Richard Pinedo, 2026-05-22)_
+- `a7b7fc457` merge: resolve conflicts in index.vue, integrate remote control-strip-revamp changes  _(Richard Pinedo, 2026-05-22)_
+- `87dec53df` fix: guard BrowserWindow and webContents against destroyed state globally on prototype  _(Richard Pinedo, 2026-05-22)_
+- `154a3a135` style: lint formatting fixes  _(Richard Pinedo, 2026-05-22)_
+- `2dc83a592` feat: persist window position and apply control customizer UX tweaks  _(Richard Pinedo, 2026-05-22)_
+- `4e58d26eb` fix: resolve object destroyed crash on quit and implement window edge snapping  _(Richard Pinedo, 2026-05-22)_
+- `2d39c13e7` feat: implement control strip standalone window sizing, dragging, and smart popovers  _(Richard Pinedo, 2026-05-22)_
+- `c5520eaae` fix: clean up AIRI Card layouts, use square image crop, show labels/toolbars consistently, and add light background for fallback preview  _(Richard Pinedo, 2026-05-21)_
+- `b51036a50` feat(live2d): apply artmesh patch and enforce model rendering for preview thumbnails  _(Richard Pinedo, 2026-05-21)_
+- `4c1f67ee1` Commit changes  _(Richard Pinedo, 2026-05-21)_
+- `8a13419ab` Update live-session.ts  _(Richard Pinedo, 2026-05-21)_
+- `1f00230c6` feat: unified chat input routing bridge with serialization-friendly hooks  _(Richard Pinedo, 2026-05-21)_
+- `d983001fc` feat(stage-ui): port ControlsIsland menus/popovers to ControlStrip with simple bottom placement  _(Richard Pinedo, 2026-05-21)_
+- `e2b5e6963` feat(tamagotchi): synchronize caption and stage visibility when captionFollowStage is enabled  _(Richard Pinedo, 2026-05-21)_
+- `f3efdb1e4` feat(tamagotchi): hide customizer toggle, align caption window with stage window, and premium style caption/docking indicators  _(Richard Pinedo, 2026-05-21)_
+- `817c29156` feat: relocate positioning controls to actor stage  _(Richard Pinedo, 2026-05-21)_
+- `f30409ada` feat: unify stage modes, add control strip status dots, and disable toasts  _(Richard Pinedo, 2026-05-21)_
+- `8f2321f7a` feat(stage): remove obstructive drag mode overlay from main window  _(Richard Pinedo, 2026-05-21)_
+- `61dfcf172` feat(stage): position whisperdock wrapper to fix hover-exemption hitbox  _(Richard Pinedo, 2026-05-21)_
+- `f516ef4ab` feat(stage): fix fade-on-hover setting respect and implement nuanced hover regions in actor stage  _(Richard Pinedo, 2026-05-21)_
+- `c60441680` chore: update README release artifacts to v0.9.1-stable.20260520  _(github-actions[bot], 2026-05-21)_
+- `e61cfa9bd` release: v0.9.1-stable.20260520  _(Richard Pinedo, 2026-05-20)_
+- `5a656e5ea` working on the stage functionality, not looking good  _(Richard Pinedo, 2026-05-20)_
+- `8340b18ef` fix: control strip buttons persistence and customizer group ordering  _(Richard Pinedo, 2026-05-20)_
+- `a66cdff0d` feat(customizer): Option B left-sidebar layout, master button catalog, and window resize to 780x620  _(Richard Pinedo, 2026-05-20)_
+- `3c970a0f4` fix(chat,backup): resolve session redirect loop, 0-count timeline reactivity, and Windows backup failures  _(Richard Pinedo, 2026-05-20)_
+- `6ff531b98` feat(control-strip): introduce standalone customizer window manager, interactive mockup page, and master button catalog  _(Richard Pinedo, 2026-05-20)_
+- `0463d6288` feat: stateful captions toggle and 5-way speech session status dot quick-toggle in Control Strip  _(Richard Pinedo, 2026-05-20)_
+- `6c6025e83` feat(stage): remove 3-way interaction switcher and support reactive hover tooltips for all controls  _(Richard Pinedo, 2026-05-20)_
+- `c9adb554b` design(stage): refine control strip layout order, replace captions icon with CC, and set sparkle for speech session  _(Richard Pinedo, 2026-05-20)_
+- `c31ff09f6` feat(stage): support unified red/green status dot indicator for microphone quick toggle button  _(Richard Pinedo, 2026-05-20)_
+- `1fe918dde` fix(stage): implement elegant state-driven explicit toggle window logic matching the actor stage design  _(Richard Pinedo, 2026-05-19)_
+- `fe2e8541b` feat(stage): add high-fidelity developer logs to the control strip and chat window show/hide flow  _(Richard Pinedo, 2026-05-19)_
+- `1ed6c8d76` fix(stage): resolve chat toggle focused visibility bug and optimize main window identifier lookup  _(Richard Pinedo, 2026-05-19)_
+- `2cbdab1ef` feat(stage): support clean red/green status dot indicators and correct toggleWindowShow logic for chatbox  _(Richard Pinedo, 2026-05-19)_
+- `c0261d900` feat(stage): exit close button on full-width input console  _(Richard Pinedo, 2026-05-19)_
+- `044f5bf0e` feat(stage): full-width flush chat console layout and hidden sticker panel cataloging  _(Richard Pinedo, 2026-05-19)_
+- `098fee863` feat(stage): perfect standalone window styling, rounded-xl crop, and bottom-right drag handle  _(Richard Pinedo, 2026-05-19)_
+- `e2079056f` feat(control-strip): split actor stage, resolve drag handle focus collision, and implement settings-driven window toggle  _(Richard Pinedo, 2026-05-19)_
+- `419f2d441` feat(stage): split character renderer to standalone actor window and implement modular control strip  _(Richard Pinedo, 2026-05-19)_
+- `de07856b8` chore: update README release artifacts to v0.9.1-stable.20260519  _(github-actions[bot], 2026-05-19)_
+- `e960798e7` release: v0.9.1-stable.20260519  _(Richard Pinedo, 2026-05-19)_
+- `57f553b9a` docs: finalize control strip RFC with whisperdock, startup sequence and 7 gemini controls  _(Richard Pinedo, 2026-05-19)_
+- `253370785` docs: add customizable control strip rfc and architecture plan  _(Richard Pinedo, 2026-05-19)_
+- `3b3a8827f` feat(live2d): add interactive click-and-drag translation for positioning  _(Richard Pinedo, 2026-05-19)_
+- `f40472ffb` feat(live2d): add mouse wheel/gesture zoom support for Live2D models  _(Richard Pinedo, 2026-05-19)_
+- `7706f17d2` fix(live2d): use index-preserving sanitization for empty motion/expression files to prevent crashes  _(Richard Pinedo, 2026-05-19)_
+- `bbcdaf196` feat(chat): update action menu and chat items  _(Richard Pinedo, 2026-05-18)_
+- `70e256b0b` feat(tamagotchi): implement trailing throttle localStorage autosave for chatbox drafts  _(Richard Pinedo, 2026-05-18)_
+- `d14d8471b` feat: integrate xvan's performance optimizations and UI enhancements  _(Richard Pinedo, 2026-05-18)_
+- `128823d3a` feat(chat,speech): integrate reactive model favorites popover & revamp audio studio specification  _(Richard Pinedo, 2026-05-18)_
+- `feefea7b2` feat(live2d): implement custom idle loop cycle subsets and standstill states  _(Richard Pinedo, 2026-05-18)_
+- `8f9592c20` fix(live2d): uniquely identify and key motions by logical group and index  _(Richard Pinedo, 2026-05-17)_
+- `faab1bc3e` fix(live2d): sanitize zip loader settings in-memory and fix model selector scroll overlay  _(Richard Pinedo, 2026-05-17)_
+- `00218b8d0` feat(stage-ui-live2d): implement leadership delegation for Live2D motion sound files  _(Richard Pinedo, 2026-05-17)_
+- `b97c705ad` fix(live2d): resolve settings preview positioning offset sync and in-memory motion sanitization  _(Richard Pinedo, 2026-05-17)_
+- `dd49f571c` fix(sensors): resolve active-win ESM wrapper loading issue and fix i18n bundling path flattening  _(Richard Pinedo, 2026-05-17)_
+- `a43d70ea2` fix(spine): prevent physics is undefined error in preview generation for Spine 4.2+  _(Richard Pinedo, 2026-05-17)_
+- `13bdc0b2f` chore(i18n): untrack generated messages bundle  _(Richard Pinedo, 2026-05-17)_
+- `ae1abab23` fix(spine): support Spine 4.0+ binary format and add robust version parser fallbacks  _(Richard Pinedo, 2026-05-17)_
+- `fa9dc1985` fix(live2d): center avatar by default and synchronize settings sliders with global positioning store  _(Richard Pinedo, 2026-05-17)_
+- `0e182a31b` chore: release v0.9.1-stable.20260517  _(Richard Pinedo, 2026-05-17)_
+- `b9780905b` fix(i18n): migrate bundler script from js-yaml to yaml to resolve PNPM hoist leak on Windows CI  _(Richard Pinedo, 2026-05-17)_
+- `3a6127394` fix(stage-ui): resolve TS compiler errors in backup and chat orchestrator stores  _(Richard Pinedo, 2026-05-17)_
+- `ac8121ce8` feat(stage-ui): implement screenplay actor formatting with high-contrast dynamic chips and typography overrides  _(Richard Pinedo, 2026-05-17)_
+- `224efad57` diagnostics: add extremely granular logging for getSegmentedText and injectActorColors  _(Richard Pinedo, 2026-05-16)_
+- `46021a621` fix(chatbox): resolve overlapping regex tag stripping in assistant-item  _(Richard Pinedo, 2026-05-16)_
+- `9452ed573` feat(chatbox): align actor colored segments with rawContent in assistant-item  _(Richard Pinedo, 2026-05-16)_
+- `139cff4d5` diagnostics: log assistant-item incoming text and slices for verification  _(Richard Pinedo, 2026-05-16)_
+- `e0c2b55be` feat(chatbox): implement actor-aware colored segments in chat history bubbles  _(Richard Pinedo, 2026-05-16)_
+- `0729ebf81` feat(caption): add real-time active segment highlighting and improve legibility of inactive text  _(Richard Pinedo, 2026-05-16)_
+- `bf2a2c915` feat(caption): implement colored segmented captions with actor-aware tracking and readability fixes  _(Richard Pinedo, 2026-05-16)_
+- `d137f2000` feat(ui): implement smart caption click-through and refine autonomous artistry concept filtering  _(Richard Pinedo, 2026-05-16)_
+- `b059e9006` feat(chat): implement Journal Moment feature with real-time preview and LLM integration  _(Richard Pinedo, 2026-05-15)_
+- `fec6c48ac` fix(chat): emit fork-switch and delete-following from action menu  _(Richard Pinedo, 2026-05-15)_
+- `ac6b884ba` feat(chat): implement Fork & Switch and fix menu grouping  _(Richard Pinedo, 2026-05-15)_
+- `24f2d5768` feat(chat): implement Trim Timeline and fix Director visual continuity  _(Richard Pinedo, 2026-05-15)_
+- `98b2931b2` Revert "feat(artistry): pass active concepts to Director for visual continuity"  _(Richard Pinedo, 2026-05-15)_
+- `e0dce4714` feat(artistry): pass active concepts to Director for visual continuity  _(Richard Pinedo, 2026-05-15)_
+- `8da42ad31` feat(backup): restore backup UI, hook, and implement main process handler  _(Richard Pinedo, 2026-05-15)_
+- `b9b1a03e4` feat(chat): update action menu with retry handler and new UI layout  _(Richard Pinedo, 2026-05-15)_
+- `f7e829d7c` feat(chat): implement fork handler for user messages with LLM trigger  _(Richard Pinedo, 2026-05-15)_
+- `90055f4c9` fix(deps): patch node-gyp to support Visual Studio 2026  _(Richard Pinedo, 2026-05-14)_
+- `dd6e6155f` feat(chat): implement fork handler for assistant messages and inline editing for session titles  _(Richard Pinedo, 2026-05-14)_
+- `b7d6feae3` fix: build-time typecheck errors for v0.9.1 stable release  _(Richard Pinedo, 2026-05-14)_
+- `8bb537719` chore: bump version to v0.9.1-stable.20260514  _(Richard Pinedo, 2026-05-14)_
+- `ea4ce1064` feat: enhance chat import UI with toasts and add dynamic token budget to lifetime memory provisioning  _(Richard Pinedo, 2026-05-14)_
+- `e1ba53c8d` Tidy up spine preview and ignore i18n dist-lite  _(Richard Pinedo, 2026-05-14)_
+- `120e78fec` Add backup store  _(Richard Pinedo, 2026-05-14)_
+- `1e593012e` Fix canvas size feedback loop in spine preview  _(Richard Pinedo, 2026-05-14)_
+- `0dd9ebf51` fix(spine): correct double-scale in hitbox math and add audio trace logging  _(Richard Pinedo, 2026-05-14)_
+- `feeca7899` fix(spine): re-apply skeleton transform on canvas resize to prevent 30px shift on load  _(Richard Pinedo, 2026-05-14)_
+- `e43a50649` feat(spine): add dynamic tactile mode toggle and support spine hitboxes with hide enabled mode  _(Richard Pinedo, 2026-05-14)_
+- `faead0d34` fix(mmd): support Shift-JIS filenames in zip extraction  _(Richard Pinedo, 2026-05-14)_
+- `481aab2e1` fix(mmd): restore image previews during ingest  _(Richard Pinedo, 2026-05-14)_
+- `01dc5c4de` feat(explore): add NicoNico MMD link & document future modalities support  _(Richard Pinedo, 2026-05-14)_
+- `a34431a3a` fix(i18n): bundle i18n messages on install and build with robust path resolution  _(Richard Pinedo, 2026-05-14)_
+- `fa9f68caa` feat(director): archive director notes on clear chat to clean up view  _(Richard Pinedo, 2026-05-14)_
+- `6bc4c80fd` feat(mmd): hook up MMD execution in Stage and idle cycler in Controls Island  _(Richard Pinedo, 2026-05-13)_
+- `116230fb1` feat(airi-card): hook up MMD morphs and motions to Acting tab  _(Richard Pinedo, 2026-05-13)_
+- `e1d3bcf08` feat(mmd): fix morph target expressions and wire up active state UI  _(Richard Pinedo, 2026-05-13)_
+- `13a8ca932` feat(mmd): add idle animations and wire up motion selection  _(Richard Pinedo, 2026-05-13)_
+- `e5b93e150` feat(mmd): fix morph target reactivity and add settings panel  _(Richard Pinedo, 2026-05-13)_
+- `349386628` feat(mmd): implement thumbnail generation for MMD models  _(Richard Pinedo, 2026-05-13)_
+- `28b3e70d0` feat(mmd): fix camera positioning to render MMD models  _(Richard Pinedo, 2026-05-13)_
+- `36ba49904` fix(gallery): use fixed height on small screens to prevent collapsing  _(Richard Pinedo, 2026-05-13)_
+- `783f72408` feat(chatbox): add Visit Image Studio shortcut and StageBackgroundDialogPicker to Tamagotchi  _(Richard Pinedo, 2026-05-13)_
+- `2f057c493` fix(sync): resolve cross-window indexeddb state clobbering for chat and memory stores  _(Richard Pinedo, 2026-05-13)_
+- `f47bb7a4c` merge: resolve conflicts and include local changes  _(Richard Pinedo, 2026-05-12)_
+- `c0a82449f` wip: local changes before pulling release  _(Richard Pinedo, 2026-05-12)_
+- `924418f75` chore: update README release artifacts to v0.9.1-stable.20260512  _(github-actions[bot], 2026-05-12)_
+- `0fb8d7f5f` chore: release AIRI v0.9.1-stable.20260512  _(Richard Pinedo, 2026-05-12)_
+- `d2e38dcd4` wip: checkpoint mmd extraction and loading architecture  _(Richard Pinedo, 2026-05-11)_
+- `49d2d96c9` feat: improve Spine version detection and error handling for unsupported versions  _(Richard Pinedo, 2026-05-11)_
+- `531bb99a0` feat: add bone-based hover overlay for tactile mode in Spine  _(Richard Pinedo, 2026-05-11)_
+- `154352d55` feat: improve Spine animations management (Phase A & B) - add None option, scrollable list with renaming/visibility, and Independent Overlays toggle  _(Richard Pinedo, 2026-05-11)_
+- `4328ec715` feat(positioning): migrate Spine, Live2D, and VRM to usePositioningStore  _(Richard Pinedo, 2026-05-11)_
+- `71e185be2` feat: implement spine bone tracking click detection for tactile mode  _(Richard Pinedo, 2026-05-11)_
+- `3f257001c` feat(spine): support model0.json manifests and audio playback with leader election  _(Richard Pinedo, 2026-05-10)_
+- `b5abf1f74` fix(chat): roll up multiple system messages for Gemini compatibility  _(Richard Pinedo, 2026-05-10)_
+- `4f2eada8b` feat: add theme toggle to view-window sub-menu  _(Richard Pinedo, 2026-05-10)_
+- `c68422ecc` Merge branch 'main' of github.com:dasilva333/airi  _(Richard Pinedo, 2026-05-10)_
+- `8f48754fd` feat: update acting tab logic and fix activeCard reference  _(Richard Pinedo, 2026-05-10)_
+- `d82550dbb` feat: port spatial controls to stage-tamagotchi  _(Richard Pinedo, 2026-05-10)_
+- `548146132` feat(live2d): redesign motions tab with hide/edit capabilities and clean names in acting tab  _(Richard Pinedo, 2026-05-09)_
+- `325637011` feat(spine): fix rendering issues by forcing non-premultiplied alpha  _(Richard Pinedo, 2026-05-09)_
+- `04eed2774` feat: store Spine active animations per model and add preview in settings  _(Richard Pinedo, 2026-05-09)_
+- `71c4a221f` feat: support independent toggles for Spine animations and connect emotions queue  _(Richard Pinedo, 2026-05-09)_
+- `eb6538eeb` feat: integrate Spine support (Phase 1) and add i18n strings  _(Richard Pinedo, 2026-05-09)_
+- `4ed66ecb6` feat(ui): compartmentalize stage background picker and add 'none' option  _(Richard Pinedo, 2026-05-06)_
+- `e49b98ca9` feat(ui): harmonize wide and portrait views with premium glassmorphic styling  _(Richard Pinedo, 2026-05-06)_
+- `9b585f4e3` fix: resolve syntax error in ChatImagesPopover props and finalize portrait refactor  _(Richard Pinedo, 2026-05-06)_
+- `425b788c0` style: harmonize popover triggers with premium mobile rail look  _(Richard Pinedo, 2026-05-06)_
+- `d68d614ca` feat: mobile portrait rail refactor and comfyui web health check  _(Richard Pinedo, 2026-05-06)_
+- `d3b41f2b8` feat: implement ComfyUI web fallback for autonomous artistry  _(Richard Pinedo, 2026-05-06)_
+- `c41068e55` feat: 1:1 Tamagotchi UI parity for web interaction area  _(Richard Pinedo, 2026-05-06)_
+- `455814c23` Milestone: Fixed iOS white screen crash and macOS codesigning errors  _(Richard Pinedo, 2026-05-06)_
+- `a70f6d425` chore: release v0.9.1-stable.20260506  _(Richard Pinedo, 2026-05-06)_
+- `5c1e2f61b` feat: decouple transient manifestation state from persistent character configuration  _(Richard Pinedo, 2026-05-06)_
+- `fdc3bc6ec` feat(artistry): harden migration, optimize assets, and resolve tech debt  _(Richard Pinedo, 2026-05-06)_
+- `749859a0a` fix: remove unused variables in stage-pages to resolve typecheck errors  _(Richard Pinedo, 2026-05-05)_
+- `d0ed0331d` chore: complete removal of PostHog telemetry and inherited deployment baggage  _(Richard Pinedo, 2026-05-05)_
+- `51594862d` ci: resolve build-info resolution and storybook collector crashes, remove legacy workflows  _(Richard Pinedo, 2026-05-05)_
+- `a0e33adf2` chore: update README release artifacts to v0.9.1-stable.20260505  _(github-actions[bot], 2026-05-05)_
+- `218a11581` chore: bump version to v0.9.1-stable.20260505  _(Richard Pinedo, 2026-05-05)_
+- `4753721b1` fix: stabilize Stage renderer performance and resolve silent crashes  _(Richard Pinedo, 2026-05-04)_
+- `f6f894af9` fix: resolve Stage.vue idle crashes and double-execution of orchestration tokens  _(Richard Pinedo, 2026-05-04)_
+- `572cfab0e` fix(chat): correct regex group indexing for tool call bridging  _(Richard Pinedo, 2026-05-03)_
+- `4958aa471` feat(chat): implement lenient tool call parsing for truncated LLM responses  _(Richard Pinedo, 2026-05-03)_
+- `dd8f8c4ec` chore: update README release artifacts to v0.9.1-stable.20260504  _(github-actions[bot], 2026-05-03)_
+- `d1ef15917` chore: bump version to v0.9.1-stable.20260504 (Hotfix)  _(Richard Pinedo, 2026-05-03)_
+- `f2e197176` fix(discord): rename DEBUG_IMAGE type to prevent UnoCSS crash  _(Richard Pinedo, 2026-05-03)_
+- `9ff506b2a` fix(stage-ui): prevent root-level property stripping in airi-card normalization  _(Richard Pinedo, 2026-05-03)_
+- `b40b819c6` feat(tray): multi-monitor support with nested menus and mini size option  _(Richard Pinedo, 2026-05-03)_
+- `6601d344b` Merge branch 'main' of https://github.com/dasilva333/airi  _(Richard Pinedo, 2026-05-03)_
+- `a4389b36c` fix(stage): defer ACTOR model/background swap to playback time  _(Richard Pinedo, 2026-05-03)_
+- `5bedc0702` feat(studio): actor-bound background overrides with Scene tab  _(Richard Pinedo, 2026-05-03)_
+- `84e6d6dca` chore: update README release artifacts to v0.9.1-stable.20260503  _(github-actions[bot], 2026-05-03)_
+- `5416aa0d4` chore: bump version to v0.9.1-stable.20260503  _(Richard Pinedo, 2026-05-02)_
+- `09c06bf3e` fix: resolve windows dev script crash and post-pull type regressions  _(Richard Pinedo, 2026-05-02)_
+- `45891592b` fix: address environment bring-up bugs and strict tool schema issues  _(Richard Pinedo, 2026-05-02)_
+- `85a8d41c5` fix(stage-ui): resolve NO_REPLY typing loop and ensure chat history insertion  _(Richard Pinedo, 2026-05-02)_
+- `e7b98e643` feat(discord): implement OpenClaw-inspired queue vs steer modes and NO_REPLY silence hook  _(Richard Pinedo, 2026-05-02)_
+- `4ea06480e` Add Electron environment safeguard to start_airi.sh  _(Richard Pinedo, 2026-05-02)_
+- `87d977659` Fix Pinia store ID collision: Rename stage-layouts background store  _(Richard Pinedo, 2026-05-02)_
+- `c031e4e13` Implement Phase 2 of Lain Protocol: Unified Expression Sync and Gallery UI  _(Richard Pinedo, 2026-05-02)_
+- `6e08302c8` feat(chat): implement raw token persistence, outbound marker filtering, and log cleanup  _(Richard Pinedo, 2026-05-02)_
+- `df3f41eb5` feat(orchestration): implement token-driven multi-character synchronization  _(Richard Pinedo, 2026-05-01)_
+- `53efbe6e1` feat: implement chat session recovery bridge and hallucination-proof autonomous director  _(Richard Pinedo, 2026-05-01)_
+- `cddefd48b` feat(studio): implement base/layer concept logic and manifestation bridge  _(Richard Pinedo, 2026-05-01)_
+- `688fbabce` fix: restore correct message ordering in chat history  _(Richard Pinedo, 2026-05-01)_
+- `c6537255e` fix: resolve Studio metadata loss during ingestion and card editing  _(Richard Pinedo, 2026-04-30)_
+- `4c23e4000` feat: Production Studio & Immersive Concept Stacking architecture  _(Richard Pinedo, 2026-04-30)_
+- `e55f12ec1` feat(studio): implement Production Studio tab with Concept Registry and tabbed Builder Modal  _(Richard Pinedo, 2026-04-30)_
+- `5786d26bb` feat(artistry): fix autonomous artistry concept persistence and implement eternal record context injection  _(Richard Pinedo, 2026-04-30)_
+- `314f8d82b` feat: autonomous artistry concept stacking and reasoning pipeline patch  _(Richard Pinedo, 2026-04-29)_
+- `368db4868` production studio idea  _(Richard Pinedo, 2026-04-29)_
+- `d2e0285ef` docs: restructure release workflow to prioritize note review and safety  _(Richard Pinedo, 2026-04-29)_
+- `435f21760` docs: add strict process safety and taskkill guidelines to release guide  _(Richard Pinedo, 2026-04-29)_
+- `9ccbcc9e6` chore: bump version to v0.9.1-stable.20260429  _(Richard Pinedo, 2026-04-29)_
+- `2ecc2f0ff` refactor: implement persona system refresh with head-tail pruning and stable IDs  _(Richard Pinedo, 2026-04-28)_
+- `fef9ee8c5` feat(lhack): universal export support and final stability fixes  _(Richard Pinedo, 2026-04-27)_
+- `ade9d9888` feat(lhack): robust texture swap and visual sync stabilization  _(Richard Pinedo, 2026-04-27)_
+- `e25862459` feat(lhack): finalize surgical eraser and fix export persistence  _(Richard Pinedo, 2026-04-27)_
+- `55cc2f059` feat(lhack): stable shell with texture deck and surgical download/upload  _(Richard Pinedo, 2026-04-27)_
+- `299f09964` feat: support Live2D expressions in card editor and general model setting improvements  _(Richard Pinedo, 2026-04-27)_
+- `c621310e1` fix(card): persist autonomous monitor and history depth settings in card creation  _(Richard Pinedo, 2026-04-26)_
+- `7217c8a82` feat(memory): refine Eternal Thread distillation with context sliders, strict validation, and reasoning fallbacks  _(Richard Pinedo, 2026-04-26)_
+- `52506639a` fix(discord): replace unreliable TTS timeout with pipeline event listeners  _(Richard Pinedo, 2026-04-26)_
+- `757510da9` fix(discord): correct typing indicator metadata access and add heartbeat  _(Richard Pinedo, 2026-04-26)_
+- `5765c70f2` feat: restore inline bracket-based mood extraction and bubble styling  _(Richard Pinedo, 2026-04-26)_
+- `48be49155` fix: add robust response_format fallbacks for memory provisioning  _(Richard Pinedo, 2026-04-26)_
+- `7e8972920` fix(live2d): resolve model clipping issues and scaling bounds  _(Richard Pinedo, 2026-04-25)_
+- `05e265ac6` perf(live2d): resolve severe framerate drops, GC pressure, and layout cropping issues on complex models  _(Richard Pinedo, 2026-04-25)_
+- `092b75f75` fix(live2d): resolve rendering issues for complex models and add SDK 5.3 compatibility guard  _(Richard Pinedo, 2026-04-25)_
+- `38ccf171f` fix: resolve typescript regressions after discord merge  _(Richard Pinedo, 2026-04-25)_
+- `aff1ffbb8` merge: origin/main into main, preserving autonomous artistry discord hooks  _(Richard Pinedo, 2026-04-25)_
+- `1b192d1fd` fix(discord): resolve IPC crash and typecheck regressions after rebase  _(Richard Pinedo, 2026-04-25)_
+- `65fbd5181` feat: implement /director slash command and autonomous artistry toggle helpers  _(Richard Pinedo, 2026-04-24)_
+- `da0485c8e` docs: inscribe discord service and artistry DNA into the rosetta stone  _(Richard Pinedo, 2026-04-24)_
+- `524aebbe3` docs: update discord revamp progress and refine /director command spec  _(Richard Pinedo, 2026-04-24)_
+- `49207a27e` feat: finalized Discord vision plumbing and gold-standard character artistry defaults  _(Richard Pinedo, 2026-04-24)_
+- `cd5655db7` feat: implement Discord image attachment support with VLM stand-in routing  _(Richard Pinedo, 2026-04-24)_
+- `660a3befc` fix: ensure lastChannelId is updated on Discord interactions to route background images back  _(Richard Pinedo, 2026-04-24)_
+- `d751a02a0` feat: implement /status and /imagine slash commands for Discord continuity  _(Richard Pinedo, 2026-04-24)_
+- `7017af16b` feat: implement /character and /new slash commands for Discord continuity  _(Richard Pinedo, 2026-04-24)_
+- `3df7f093e` fix: implement leadership election for Discord interactions to prevent duplicate responses  _(Richard Pinedo, 2026-04-24)_
+- `231aab6d4` fix: sync Discord commands on connection established  _(Richard Pinedo, 2026-04-24)_
+- `8ed21f501` fix: resolve type errors across stage-ui and stage-tamagotchi  _(Richard Pinedo, 2026-04-24)_
+- `a96b39114` feat: implement Discord slash command system and /history command  _(Richard Pinedo, 2026-04-24)_
+- `6407e8ddc` feat: add Discord typing indicator when LLM is generating  _(Richard Pinedo, 2026-04-23)_
+- `3bc2bd36c` fix: aggressively strip ACT tokens to prevent leaking into Discord TTS  _(Richard Pinedo, 2026-04-23)_
+- `877424397` docs: update slash command specs and deferrals  _(Richard Pinedo, 2026-04-23)_
+- `ab8caaac8` feat(artistry): move director monitor toggle to per-character settings and implement history depth UI  _(Richard Pinedo, 2026-04-23)_
+- `bd3910d82` feat(artistry): implement parallel director notes with context window and ui tracking  _(Richard Pinedo, 2026-04-23)_
+- `6d31b6cc6` feat(discord): implement unified voice note pipeline via native IPC bypass and audio aggregation  _(Richard Pinedo, 2026-04-23)_
+- `5ea68d56f` feat(discord): native image routing pipeline via ipc bypass [STABLE]  _(Richard Pinedo, 2026-04-23)_
+- `6ae66578b` feat(discord): implement bidirectional image pipeline with native IPC bypass and autonomous routing  _(Richard Pinedo, 2026-04-23)_
+- `6075fb765` docs(discord): refine voice taxonomy and native interaction model  _(Richard Pinedo, 2026-04-23)_
+- `b65d3b717` feat(discord): add error handling outbound relay and auto-boot  _(Richard Pinedo, 2026-04-23)_
+- `af23ddf26` feat(discord): wire inbound messages to brain orchestrator and remove filters  _(Richard Pinedo, 2026-04-22)_
+- `fc0f38637` feat(discord): implement native discord service with mission control ui and gateway telemetry  _(Richard Pinedo, 2026-04-22)_
+- `0764bb7d9` docs: finalize design refresh for Discord Revamp plan  _(Richard Pinedo, 2026-04-22)_
+- `f8f1195f2` chore(nix): update assets hash  _(github-actions[bot], 2026-04-22)_
+- `b96ea7364` chore: sync development changes  _(Richard Pinedo, 2026-04-22)_
+- `a0666f2f6` chore: update README release artifacts to v0.9.1-stable.20260422  _(github-actions[bot], 2026-04-22)_
+- `655fd2813` release: v0.9.1-stable.20260422  _(Richard Pinedo, 2026-04-22)_
+- `8cdd046f7` fix(main): resolve silent crash by safeguarding native module imports and enabling npmRebuild  _(Richard Pinedo, 2026-04-22)_
+- `e8e380f42` feat(pipelines-audio): forwardport UST tech improvements from PR 1702  _(Richard Pinedo, 2026-04-21)_
+- `044bb9d73` chore: resolve merge conflict in Comfy.vue  _(Richard Pinedo, 2026-04-21)_
+- `c9d750934` fix(vision): resolve race condition in model persistence and improve artistry prompt context  _(Richard Pinedo, 2026-04-21)_
+- `6e877f8c5` feat(artistry): implement Companion-Centric Autonomous Artistry and fix OpenRouter 404  _(Richard Pinedo, 2026-04-21)_
+- `4f248ae92` chore: update README release artifacts to v0.9.1-stable.20260421  _(github-actions[bot], 2026-04-21)_
+- `ef154cec9` fix(tts): resolve initialization deadlock and unify pipeline diagnostics  _(Richard Pinedo, 2026-04-21)_
+- `ea22257a8` chore: bump version to 0.9.1-stable.20260420 and restructure release docs  _(Richard Pinedo, 2026-04-20)_
+- `dcfc74503` fix(i18n): resolve Traditional Chinese language reset bug  _(Richard Pinedo, 2026-04-20)_
+- `4d9f58902` tts fix  _(Richard Pinedo, 2026-04-19)_
+- `bbc563d73` feat: implement Attach to Chat, Director Decision toasts, and background persistence fix  _(Richard Pinedo, 2026-04-19)_
+- `882a775f9` feat(interaction): implement photoshop override and fix i18n map  _(Richard Pinedo, 2026-04-19)_
+- `8814a6c7c` feat: implement Autonomous Artistry pipeline and Mori v3 refactor  _(Richard Pinedo, 2026-04-18)_
+- `86d2c67f4` fix(artistry): resolve image journal index drift and auto-snap logic after merge  _(Richard Pinedo, 2026-04-18)_
+- `cdb0073bc` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-04-18)_
+- `ae937e662` Merge origin/feature/memory-lab into main with unified UI shrink-wrap resolutions  _(Richard Pinedo, 2026-04-18)_
+- `17dbb5c46` feat: stabilize main before memory integration  _(Richard Pinedo, 2026-04-18)_
+- `3c41349cf` feat: finalize Subject Lain wardrobe discovery and exclusionary swapping  _(Richard Pinedo, 2026-04-16)_
+- `c85b70432` feat(vrm): finalize wardrobe discovery and interaction engine for Subject Lain  _(Richard Pinedo, 2026-04-16)_
+- `3a9d9fd3f` feat(vrm): implement wardrobe discovery UI in Control Island with reactive tactile detection  _(Richard Pinedo, 2026-04-16)_
+- `62dea2eef` fix(artistry): increase prompt truncation limit from 380 to 2000 in Replicate provider  _(Richard Pinedo, 2026-04-18)_
+- `6ce736c06` chore(memory): finalize dream state gating defaults  _(Richard Pinedo, 2026-04-17)_
+- `ba2d54d66` fix(memory): refine dream state loop diagnostics  _(Richard Pinedo, 2026-04-17)_
+- `0d8603a06` feat(memory): drive dream state from raw chat windows  _(Richard Pinedo, 2026-04-17)_
+- `2d922596d` feat(memory): wire dream state lifecycle and lifetime prompt context  _(Richard Pinedo, 2026-04-17)_
+- `8c3c89496` feat(artistry/vrm): optimize wardrobe discovery performance and fix artistry config resolution  _(Richard Pinedo, 2026-04-16)_
+- `841b50d85` feat(vrm): implement zero-latency tactile interaction with precomputed manifest and fast-track picking  _(Richard Pinedo, 2026-04-16)_
+- `9ce42b952` feat(vrm): implement managed transient affinity heuristics & inclusive discovery  _(Richard Pinedo, 2026-04-16)_
+- `7429cae4a` feat(vrm): restore interaction stability & inclusive mesh discovery  _(Richard Pinedo, 2026-04-16)_
+- `f181af0b9` feat(vrm): implement 'Pure Home' physics & backport tactile interaction optimizations  _(Richard Pinedo, 2026-04-16)_
+- `ee865d2b9` fix: unify coordinate spaces for cloth interaction visual effects  _(Richard Pinedo, 2026-04-15)_
+- `7e03d7a2a` feat: implement Wired-style cloth interaction, Poke Puffs, and UI consolidation  _(Richard Pinedo, 2026-04-15)_
+- `795e7216b` feat(vrm): finalize primitive-aware surgical export and dynamic expression discovery  _(Richard Pinedo, 2026-04-15)_
+- `643a5c961` feat(memory): align lifetime provisioning with lab pipeline  _(Richard Pinedo, 2026-04-14)_
+- `e2f40e5a7` feat: implement validated Bunny Mint protocol and history explorer  _(Richard Pinedo, 2026-04-14)_
+- `cd24fb161` tool call fixes  _(Richard Pinedo, 2026-04-13)_
+- `fb8e2cfbe` chore: tune default search limit to Top 3 for higher context density  _(Richard Pinedo, 2026-04-13)_
+- `5a08be36a` feat: implement unified semantic memory search terminal and multi-layer retrieval  _(Richard Pinedo, 2026-04-13)_
+- `ebe384e26` feat: implement high-density Mixed Rail memory interface and Chatbox 2.0 architecture  _(Richard Pinedo, 2026-04-13)_
+- `c172df99c` feat: high-fidelity neurological memory hub and consoles overhaul  _(Richard Pinedo, 2026-04-12)_
+- `e7d1dbae4` feat(chat): refactor journal chips layout and restore chat bubble width parity with clean-pr  _(Richard Pinedo, 2026-04-12)_
+- `6990a6b6a` feat: port modern chat action menu and fix bubble layout issues  _(Richard Pinedo, 2026-04-12)_
+- `cc5e9b6dd` chore: update README release artifacts to v0.9.1-stable.20260412  _(github-actions[bot], 2026-04-12)_
+- `5e67bd8c1` feat(vrm): implement dynamic blendshape discovery and mapping indicators  _(Richard Pinedo, 2026-04-12)_
+- `43ccd9395` chore: release v0.9.1-stable.20260412  _(Richard Pinedo, 2026-04-12)_
+- `e83a5a1c8` feat(stage-tamagotchi): restore and refine profile switcher in control island  _(Richard Pinedo, 2026-04-11)_
+- `2720b5115` docs: sync reference sheet and porting report  _(Richard Pinedo, 2026-04-11)_
+- `4873d0000` fix(vision): resolve anonymous screenshot failures and improve macOS permission handling  _(Richard Pinedo, 2026-04-10)_
+- `57f957ad3` fix(stage-ui): defer stream resolution in llm store to avoid ghost streams during tool calls  _(Richard Pinedo, 2026-04-09)_
+- `1b2a18051` docs: Update semantic search blueprint to Hybrid Intelligence architecture  _(Richard Pinedo, 2026-04-08)_
+- `9a6fc5b2c` fix: register missing icon collections in uno.config.ts  _(Richard Pinedo, 2026-04-08)_
+- `fdb82d3f6` feat: refine vision settings UI and add disabled state to RadioCardSimple  _(Richard Pinedo, 2026-04-08)_
+- `d0e27914b` fix: gemini tool calling sse healing & vision model discovery  _(Richard Pinedo, 2026-04-08)_
+- `4eda913a9` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-04-08)_
+- `4816ff57b` fix: durable cross-platform patch for active-win native build  _(Richard Pinedo, 2026-04-08)_
+- `ac2f141ec` fix(vision): bypass modality filtering for local/BYOM providers  _(Richard Pinedo, 2026-04-08)_
+- `72d13e4a5` feat(memory): implement language-aware summarization and update roadmap  _(Richard Pinedo, 2026-04-08)_
+- `69242debf` chore: bump version to 0.9.1-stable.20260408  _(Richard Pinedo, 2026-04-08)_
+- `20c6dc147` feat: gemini UI refinements and markdown renderer improvements  _(Richard Pinedo, 2026-04-08)_
+- `e5f04dba8` docs: remove roadmap.md  _(Richard Pinedo, 2026-04-08)_
+- `ca0e7c5b2` feat: consolidate builtin tools with conditional guards and MCP integration  _(Richard Pinedo, 2026-04-07)_
+- `e8a6810b0` feat: stabilize caption docking, layout history, and shaping fixes  _(Richard Pinedo, 2026-04-07)_
+- `8563fc176` docs: refine memory blueprint with LoCoMo targets and lightweight web philosophy  _(Richard Pinedo, 2026-04-06)_
+- `a356d63b8` docs: correct nicknames and add commit etiquette in AGENTS.md  _(Richard Pinedo, 2026-04-06)_
+- `0f6daa8e3` docs: rename AI reference to The Rosetta Stone  _(Richard Pinedo, 2026-04-06)_
+- `a8889c35a` docs: map critical UI surfaces and subsystems in AGENTS.md  _(Richard Pinedo, 2026-04-06)_
+- `999b23948` docs: consolidate sections and refine header layout  _(Richard Pinedo, 2026-04-06)_
+- `b5193790f` added documentation to settings  _(Richard Pinedo, 2026-04-06)_
+- `b5e2035dc` feat(journal): clickable inline images + shared preview modal refactor && sensors: conditional window tracking  _(Richard Pinedo, 2026-04-06)_
+- `4f647c611` feat(tamagotchi): refactor image_journal to multi-modal 'mode' system and implement inline rendering  _(Richard Pinedo, 2026-04-06)_
+- `c0dee1f66` fix: resolve electron main process boot error with active-win (CJS/ESM interop)  _(Richard Pinedo, 2026-04-06)_
+- `e0913c04e` fix: resolve pnpm-workspace.yaml config conflict between neverBuiltDependencies and onlyBuiltDependencies  _(Richard Pinedo, 2026-04-06)_
+- `c41e9b429` feat: optimize proactivity logic and refactor sensor grounding to invisible system block  _(Richard Pinedo, 2026-04-06)_
+- `0165316ed` fix: resolve active-win import crash and update roadmap docs  _(Richard Pinedo, 2026-04-06)_
+- `18df4d800` style: align ChatMemoryPopover trigger with InteractiveArea buttons  _(Richard Pinedo, 2026-04-06)_
+- `95b5dc1bc` fix(deps): stabilize monorepo build, update active-win, and resolve native module crashes on macOS  _(Richard Pinedo, 2026-04-05)_
+- `767946f34` feat: add save icon to image journal strips and previews  _(Richard Pinedo, 2026-04-06)_
+- `29a66adae` feat: enrich discord revamp spec and update character card schema  _(Richard Pinedo, 2026-04-05)_
+- `2ef88e24f` feat: implement Live API Master Gate and granular Vision control  _(Richard Pinedo, 2026-04-05)_
+- `0443b05bc` feat: add 3x3 caption command center and stabilise native window logic  _(Richard Pinedo, 2026-04-05)_
+- `36e3fad5f` feat: implement hardware-level turn reset and update roadmap  _(Richard Pinedo, 2026-04-05)_
+- `69d75ac59` feat: finalize caption docking, restore buttery dragging, and harden shutdown  _(Richard Pinedo, 2026-04-04)_
+- `54cb52606` feat(tamagotchi): implement persistent caption overlay and docking logic  _(Richard Pinedo, 2026-04-04)_
+- `1f80e21de` feat(docs,speech,live2d): implement Narrative Logic and recategorized Speech validation  _(Richard Pinedo, 2026-04-04)_
+- `678bb80d1` fix(stage-ui): stabilize model selector previews by preventing automatic character model resets  _(Richard Pinedo, 2026-04-04)_
+- `0cac2b980` docs(roadmap): sync completed artistry, context, and island features  _(Richard Pinedo, 2026-04-04)_
+- `22070cc02` feat(artistry): add global and per-character None provider with dynamic prompt stripping  _(Richard Pinedo, 2026-04-04)_
+- `99ebc0561` feat(chat): implement context-width inheritance from global settings  _(Richard Pinedo, 2026-04-04)_
+- `55a7fc6d4` feat(ui): implement Control Island mutual exclusion and Gemini auto-hide  _(Richard Pinedo, 2026-04-04)_
+- `091098a2b` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-04-04)_
+- `10b382179` feat(sensor): migrate native Win32 FFI to Koffi and restore proactivity  _(Richard Pinedo, 2026-04-04)_
+- `3c36e546e` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-04-04)_
+- `d5291e8a4` fix: resolve type-narrowing failure in proactivity store  _(Richard Pinedo, 2026-04-04)_
+- `2babe3552` chore: bump version to 0.9.1-stable.20260404 and fix bundling/performance regressions  _(Richard Pinedo, 2026-04-04)_
+- `62a480e16` update(discord revamp doc)  _(Richard Pinedo, 2026-04-04)_
+- `d8ff11452` docs: roadmap update with discord bot enhancements  _(Richard, 2026-04-04)_
+- `cc20b62dc` docs: roadmap update with artistry, proactivity, and infrastructure goals  _(Richard, 2026-04-04)_
+- `843eb61df` perf: re-disable proactivity engine to restore performance baseline  _(Richard Pinedo, 2026-04-04)_
+- `175b84cf3` fix: resolve typecheck errors and re-enable proactivity engine for v0.9.0-stable  _(Richard Pinedo, 2026-04-04)_
+- `4d37b15da` chore: update README release artifacts to v0.9.0-stable.20260404  _(Richard Pinedo, 2026-04-04)_
+- `8f311be40` chore: repair i18n locales, harden yaml toolkit, and update roadmap  _(Richard Pinedo, 2026-04-04)_
+- `f494c568a` fix: ensure externalized workspace packages are in production dependencies  _(Richard Pinedo, 2026-04-03)_
+- `4a6b024e3` fix: resolve v0.9.0 performance regressions and character prompt disconnect  _(Richard Pinedo, 2026-04-03)_
+- `e596877c4` feat(stores): stabilize module configuration and resolve speech provider race condition  _(Richard Pinedo, 2026-04-03)_
+- `1553dee61` chore: update README release artifacts to v0.9.0-stable.20260403  _(github-actions[bot], 2026-04-04)_
+- `830b585ed` chore: cleanup unused files and patches from root  _(Richard Pinedo, 2026-04-03)_
+- `bd717ae76` feat(stores): stabilize module configuration and resolve speech provider race condition  _(Richard Pinedo, 2026-04-03)_
+- `bee357dd8` feat: suppress provider startup noise and fix onboarding character seeding  _(Richard Pinedo, 2026-04-03)_
+- `7f2a5fe2a` chore(nix): update assets hash  _(github-actions[bot], 2026-04-03)_
+- `6fcc358e2` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-04-03)_
+- `150fdef50` perf: revert async PBO rendering and memoize proactivity metrics  _(Richard Pinedo, 2026-04-02)_
+- `041892522` chore: remove unintended semantic memory stub  _(Richard Pinedo, 2026-04-02)_
+- `0a23fd090` feat: complete localization for all AI providers and backfill missing titles  _(Richard Pinedo, 2026-04-02)_
+- `f3ab0a4ee` fix(ui): stabilize hearing detection mode layout with flexbox  _(Richard Pinedo, 2026-04-02)_
+- `1ec510c99` feat: stabilize Control Island boundaries and add Gemini API key guard  _(Richard Pinedo, 2026-04-02)_
+- `cce2cfb2a` chore: stabilize provider lifecycle and harden electron build  _(Richard Pinedo, 2026-04-02)_
+- `a7439d6fd` feat: restore Gemini Live conversation context  _(Richard Pinedo, 2026-04-02)_
+- `5584e94ce` feat: stabilize authentication, persistence, and macOS Caps Lock shortcut  _(Richard Pinedo, 2026-04-02)_
+- `b43bc2e4b` feat(macos): implement Caps Lock mic toggle polling fix and add macos setup docs  _(Richard Pinedo, 2026-04-02)_
+- `f52058af0` docs: add Discord Revamp blueprint  _(Richard Pinedo, 2026-04-02)_
+- `e56069ead` feat: apply macos compatibility fixes, fix qwen-portal runtime error, and sync all untracked docs  _(Richard Pinedo, 2026-04-02)_
+- `f846579a3` docs: finalize cognitive memory blueprint with PCL contradiction resolution and Plast Mem citations  _(Richard Pinedo, 2026-04-02)_
+- `7171c8dda` docs: pivot semantic search blueprint to cognitive memory architecture  _(Richard Pinedo, 2026-04-02)_
+- `586caf83f` fix: mcp servers config path to canonical @appData/airi  _(Richard Pinedo, 2026-04-01)_
+- `83abe3dfc` (feat) mcp build in progress  _(Richard Pinedo, 2026-04-01)_
+- `e5924f230` feat: stabilize MCP config path and add chat hover timestamps  _(Richard Pinedo, 2026-04-01)_
+- `40a3950f1` feat(security): enable electron sandbox & fix cjs preload compilation  _(Erickira3, 2026-04-01)_
+- `c39f41cb1` fix: resolve ERR_HTTP2_PROTOCOL_ERROR on Deepgram fetch by converting Blob to ArrayBuffer  _(Richard Pinedo, 2026-04-01)_
+- `524b73656` style: lower WhisperDock position for flush alignment with side controls  _(Richard Pinedo, 2026-04-01)_
+- `905da2ebb` feat(gemini): stabilize Live API audio pipeline and add Algenib/Fenrir voices  _(Richard Pinedo, 2026-04-01)_
+- `18c51cafb` feat: implement gemini native audio playback queue and robust modality forking  _(Richard Pinedo, 2026-04-01)_
+- `25a19409f` feat: unify Gemini Controls active color to Emerald and fix missing status i18n keys  _(Richard Pinedo, 2026-03-31)_
+- `1e34c49a2` feat: implement Gemini token tracking, proactivity schedule bypass, and UI refinements  _(Richard Pinedo, 2026-03-31)_
+- `15e777b97` fix(gemini-live): restart WebSocket when grounding toggle changes  _(Richard Pinedo, 2026-03-31)_
+- `5090024fa` feat: gemini live grounding UI, RadioCardSimple layout fix, and validation scripts  _(Richard Pinedo, 2026-03-31)_
+- `fb66bb3e7` chore: update README release artifacts to v0.9.0-stable.20260331  _(github-actions[bot], 2026-03-31)_
+- `ee3e9cf21` fix: satisfy stage-ui typechecks for live-session and whisper-dock  _(Richard Pinedo, 2026-03-31)_
+- `a96a46d2a` fix: remove unused MAX_HISTORY to pass typecheck  _(Richard Pinedo, 2026-03-31)_
+- `ac423cfd5` chore: bump version to v0.9.0-stable.20260331  _(Richard Pinedo, 2026-03-31)_
+- `f3f6a0885` feat: redesign gemini control interface with 3x3 grid and lifetime usage tracking  _(Richard Pinedo, 2026-03-31)_
+- `2aed4faf6` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-31)_
+- `d8f932513` feat: complete Gemini Live integration with streaming text and categorizer pipeline  _(Richard Pinedo, 2026-03-31)_
+- `46a00b0e4` refactor: remove unauthorized system prompt button and input from stage UI  _(Richard Pinedo, 2026-03-30)_
+- `04384b20e` feat: research standalone adhesive sticker widgets with multi-window support and transparency fixes  _(Richard Pinedo, 2026-03-30)_
+- `ea88309fd` docs: document dynamic system prompt synchronization  _(Richard Pinedo, 2026-03-30)_
+- `a46be950e` feat: dynamic system prompt synchronization  _(Richard Pinedo, 2026-03-30)_
+- `47afab0e3` feat: character-scoped stickers and hallucination suppression  _(Richard Pinedo, 2026-03-30)_
+- `248c25fa4` feat(vhack): implemented surgical pick-and-purge texture eraser and restored export persistence  _(Richard Pinedo, 2026-03-30)_
+- `15f87e7cc` feat: implement 'Full Gusto' Kawaii Sticker system, Expressions awareness context, and HackerPanel fix  _(Richard Pinedo, 2026-03-30)_
+- `2c98edffa` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-30)_
+- `1d9a68900` chore(nix): update assets hash  _(github-actions[bot], 2026-03-30)_
+- `1ec6d94fc` feat: implement 'wild' random positioning for stickers using viewport dimensions  _(Richard Pinedo, 2026-03-30)_
+- `f52d69886` ui: tweak WhisperDock width to clear side buttons in portrait mode  _(Richard Pinedo, 2026-03-30)_
+- `74b4b3afb` style: disable sticker frame and shadow for transparent assets  _(Richard Pinedo, 2026-03-30)_
+- `8fb69cc02` feat: implement kawaii sticker system, fix vrm loader and misc improvements  _(Richard Pinedo, 2026-03-29)_
+- `af8e44a79` feat(stage-ui): add WhisperDock quick-input component  _(Richard Pinedo, 2026-03-29)_
+- `0d99e871c` chore: sync rebase progress for settings, stores, and docs  _(Richard Pinedo, 2026-03-29)_
+- `7aa4111b7` fix: disable native active-win polling and suppress related warnings  _(Richard Pinedo, 2026-03-29)_
+- `5b850d74d` feat: implementation of proactive animation scheduler and alignment of characters/cards  _(Richard Pinedo, 2026-03-29)_
+- `5ffd3374d` feat: revamp character profile picker in control island  _(Richard Pinedo, 2026-03-29)_
+- `2005eee40` feat: implement functional Sense Portal (easy mode) onboarding flow  _(Richard Pinedo, 2026-03-29)_
+- `3d6ad3141` feat(renderer): port high-performance async PBO rendering from fork and improve start script  _(Richard Pinedo, 2026-03-29)_
+- `aef3b2bb3` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-29)_
+- `694c0f442` Merge branch 'h4rdc/feat/gateway-hardening'  _(Richard Pinedo, 2026-03-29)_
+- `80ba634d2` fix: silence active-win/heartbeat log spam and improve accountability  _(Richard Pinedo, 2026-03-28)_
+- `a442a09e7` temp: safety save of WIP features (AWS Polly, Hacker Icons, Animation fixes)  _(Richard Pinedo, 2026-03-29)_
+- `1fe64027b` feat: implement modular wardrobe system and restore onboarding overhaul blueprint  _(Richard Pinedo, 2026-03-29)_
+- `ef1c2b217` feat: implement modular wardrobe system and improve vrm animation cycle  _(Richard Pinedo, 2026-03-29)_
+- `f35d81203` feat: add 'Apply to Active Character' button and cross-platform stability hardening  _(Richard Pinedo, 2026-03-28)_
+- `bda6d434a` feat: implement gateway accountability and security hardening  _(Richard Pinedo, 2026-03-28)_
+- `54265b00f` fix(stage-ui): perfectly restore onboarding character selection UI  _(Richard Pinedo, 2026-03-28)_
+- `7330a92fe` feat: rollup of safe changes (data export/import, speech fix, character defaults) without onboarding or gateway  _(Richard Pinedo, 2026-03-28)_
+- `60ad12c39` docs: memorialize semantic search research, integration blueprint, and linux troubleshooting report  _(Richard Pinedo, 2026-03-28)_
+- `e51815ce7` feat(stt): stabilize local whisper transcription (working anchor)  _(Richard Pinedo, 2026-03-27)_
+- `d4947cd6d` feat(artistry): restore and split Replicate presets for generation and editing  _(Richard Pinedo, 2026-03-27)_
+- `bd40647d9` feat(artistry): restore and split Replicate presets for generation and editing  _(Richard Pinedo, 2026-03-27)_
+- `aed9951b2` feat: add dual-purpose send button and fix enter key reliability  _(Richard Pinedo, 2026-03-27)_
+- `b6769df95` docs: update roadmap and character field audit  _(Richard Pinedo, 2026-03-27)_
+- `30addc4d3` feat: implement reload accountability and fix reactivity issues  _(Richard Pinedo, 2026-03-27)_
+- `e86d74cd4` feat: stabilize Stage UI by implementing property-based File equality and segmented card reactivity  _(Richard Pinedo, 2026-03-27)_
+- `1d690e187` feat: improve qwen provider and make electron ipc web-safe  _(Richard Pinedo, 2026-03-27)_
+- `8ef49b897` feat(settings): reorganize settings groups and align metadata sorting  _(Richard Pinedo, 2026-03-27)_
+- `3f288e581` feat(providers): refine metadata catalog and update provider definitions  _(Richard Pinedo, 2026-03-27)_
+- `111833584` refactor(stage-ui): extract provider store seams  _(Richard Pinedo, 2026-03-27)_
+- `942bf7666` feat: beginner-friendly provider onboarding and speech metadata refinement  _(Richard Pinedo, 2026-03-26)_
+- `a51d34895` fix(artistry): resolve triple-execution and token limit regressions  _(Richard Pinedo, 2026-03-26)_
+- `db3343892` fix(comfyui): deep placeholder resolution and three.js import fixes  _(Richard Pinedo, 2026-03-26)_
+- `a91131d55` fix: resolve invalid end tag in CardCreationTabArtistry.vue  _(Richard Pinedo, 2026-03-26)_
+- `9e85185bc` chore: bump version to v0.9.0-stable.20260326  _(Richard Pinedo, 2026-03-26)_
+- `99c47f9b6` feat(artistry): implement {{IMAGE}} and {{PROMPT}} placeholders for bidirectional ComfyUI & Replicate flows  _(Richard Pinedo, 2026-03-26)_
+- `fa57d6f10` feat(vhack): unify artistry providers (replicate, nanobanana, comfyui)  _(Richard Pinedo, 2026-03-26)_
+- `88a51e667` feat(rebase): implementation of v-hack native editor, ai studio & qwen-portal provider  _(Richard Pinedo, 2026-03-26)_
+- `823734763` feat(llm): implement tools auto-degrade and stream resilience fixes from alpha.22  _(Richard Pinedo, 2026-03-25)_
+- `15fde2377` feat: selective upstream sync phase 2 (yaml additive merge)  _(Richard Pinedo, 2026-03-25)_
+- `ae8fae5ee` feat: selective upstream sync phase 1 (baby steps)  _(Richard Pinedo, 2026-03-25)_
+- `67245322f` feat(stage-ui): revamp VRM settings panel layout  _(Richard Pinedo, 2026-03-25)_
+- `3fc379616` docs: add comprehensive feature report for fork  _(Richard Pinedo, 2026-03-25)_
+- `27fb34b2f` perf: throttle window interaction IPC and enforce node engines  _(Richard Pinedo, 2026-03-25)_
+- `2686ff4ef` fix(live2d): prevent addChild crash on null stage during async load  _(Richard Pinedo, 2026-03-25)_
+- `2f7339f6a` fix(electron): bypass deepgram CORS via session-level header injection  _(Richard Pinedo, 2026-03-25)_
+- `c1820088c` feat(hearing): bypass deepgram CORS via temporary JWT token exchange  _(Richard Pinedo, 2026-03-24)_
+- `31fe1a2bd` feat: add deepgram native stt provider and fix artistry transient rendering  _(Richard Pinedo, 2026-03-24)_
+- `08962620b` docs: structural reorganization and ai-optimized renaming of project documentation  _(Richard Pinedo, 2026-03-24)_
+- `722171766` fix(renderer): stabilize audio recording and optimize control island interaction  _(Richard Pinedo, 2026-03-24)_
+- `255a1514c` fix(audio): stabilize microphone capture and fix empty recordings on Windows  _(Richard Pinedo, 2026-03-24)_
+- `9863ca356` feat(chat): implement cross-window session sync for STT and proactivity  _(Richard Pinedo, 2026-03-24)_
+- `c620784e9` feat: implement coalesced journal preview with markdown rendering  _(Richard Pinedo, 2026-03-24)_
+- `08ff84a85` feat: implement ACT/Bracket-based bubble styling with inline effects  _(Richard Pinedo, 2026-03-24)_
+- `9acce8cb0` feat: implement context width parameter and hybrid context meter UI  _(Richard Pinedo, 2026-03-24)_
+- `2f8af0af6` feat: implement phase 1.6 grounding sync  _(Richard Pinedo, 2026-03-24)_
+- `7d1ac2fd7` feat(artistry): native ComfyUI HTTP integration with callback-driven architecture and workflow manager  _(Richard Pinedo, 2026-03-24)_
+- `f5554dab5` feat(artistry): native comfyui integration with workflow manager and http polling. removed legacy wsl bridge.  _(Richard Pinedo, 2026-03-23)_
+- `d765459b7` feat(chat): add memory rebuild button with cache status popover and trash safety hook  _(Richard Pinedo, 2026-03-23)_
+- `891591886` feat(chat): implement Phase 1 UX improvements (mood styling, journal chips, deep links)  _(Richard Pinedo, 2026-03-23)_
+- `da460dd5f` fix(chat): robustly handle streaming errors and restore user input  _(Richard Pinedo, 2026-03-22)_
+- `7926d1c18` feat(tamagotchi): enable clipboard image paste (CTRL+V) support in chat  _(Richard Pinedo, 2026-03-22)_
+- `0ab61b051` fix(live2d): resolve state synchronization bug across character switches  _(Richard Pinedo, 2026-03-22)_
+- `0e6680b36` feat: vision turn differentiation, history trimming, rebuild today & control island enhancements  _(Richard Pinedo, 2026-03-22)_
+- `b50bd5b80` feat: improve chat error handling with formatted details and JSON stringification  _(Richard Pinedo, 2026-03-22)_
+- `ca7ee4f17` fix: globally resolve LLM DataCloneError by deep-cloning messages in llm.ts  _(Richard Pinedo, 2026-03-22)_
+- `ce8432453` feat: add vision support for LM Studio, fix DataCloneError, stuck UI, and provider visibility  _(Richard Pinedo, 2026-03-22)_
+- `45634a259` i18n: add missing tray menu translations for non-en locales  _(Richard Pinedo, 2026-03-22)_
+- `0c98ef4d6` feat: finalize vision milestone (vlm filtering, UI, prompt shim, and chat orchestrator)  _(Richard Pinedo, 2026-03-22)_
+- `b95c8ea01` docs: add vision support design and implementation plan  _(Richard Pinedo, 2026-03-22)_
+- `f9f8fdd74` feat: make artistry widget spawn conditional on set_as_background  _(Richard Pinedo, 2026-03-22)_
+- `323db1d03` feat: refactor control island, fix image journal and restructure settings  _(Richard Pinedo, 2026-03-22)_
+- `d4b87085a` feat: restore image_journal, implement hybrid tool call recovery, and selective merge of pr #1 [#1](https://github.com/7n1m4/airi/pull/1) _(Richard Pinedo, 2026-03-21)_
+- `540f979de` feat: integrate idle loop animation cycle  _(Richard Pinedo, 2026-03-21)_
+- `15b2362bb` feat: redesign providers settings view with tabs  _(Richard Pinedo, 2026-03-21)_
+- `94c310c55` feat: restore SillyTavern V1/V2 support and refine Artistry presets  _(Richard Pinedo, 2026-03-21)_
+- `db2c27ace` fix(i18n): add missing app_local_audio settings translations  _(Richard Pinedo, 2026-03-21)_
+- `7443c6063` docs: add stable release guide and build lessons learned  _(Richard Pinedo, 2026-03-21)_
+- `f84c4e82b` feat: stable release v0.9.0-stable.20260321 with node:crypto fix  _(Richard Pinedo, 2026-03-21)_
+- `6e2d1352c` chore: fix node:crypto error & prepare stable release 0.9.0-stable.20260321  _(Richard Pinedo, 2026-03-21)_
+- `c2095fd2b` fix: resolve workspace module resolution for build config using subpath exports  _(Richard Pinedo, 2026-03-21)_
+- `f5f0e5a66` feat: implement resilient asset downloads and SKIP_DOWNLOADS support  _(Richard Pinedo, 2026-03-21)_
+- `8a6617f76` fix: resolve type errors and refine tool bridge  _(Richard Pinedo, 2026-03-21)_
+- `017aba795` feat: unified background store and cross-process widget fix  _(Richard Pinedo, 2026-03-21)_
+- `1c5f94eb0` fix: persist journal backgrounds across reload with data URLs and sync dropdown  _(Richard Pinedo, 2026-03-20)_
+- `33b2fe857` feat: stabilize image journal and enhance gallery tool with background support  _(Richard Pinedo, 2026-03-20)_
+- `0d0315ce8` fix: increase stream idle timeout to 10 minutes and implement migration  _(Richard Pinedo, 2026-03-20)_
+- `f9957ab01` feat: implement chat message deletion with hover-triggered trash icon  _(Richard Pinedo, 2026-03-20)_
+- `b614fcae0` fix(stage-ui): hoist chat hooks to module scope to survive HMR  _(Richard Pinedo, 2026-03-20)_
+- `69a977793` feat(stage-tamagotchi): replace close with hide and update tray position logic  _(Richard Pinedo, 2026-03-20)_
+- `9f00dcf5a` feat(memory): expand continuity hooks and gate GPU overrides  _(Richard Pinedo, 2026-03-20)_
+- `32e095510` feat(chat): format text journal tool blocks  _(Richard Pinedo, 2026-03-20)_
+- `4b3aeec80` feat(memory): add long-term journal tools  _(Richard Pinedo, 2026-03-20)_
+- `5108eeea3` feat(memory): inject short-term blocks into sessions  _(Richard Pinedo, 2026-03-20)_
+- `e2c05a8ab` feat(memory): add short-term rebuild prototype  _(Richard Pinedo, 2026-03-20)_
+- `65edbfc1d` docs: add memory architecture proposals  _(Richard Pinedo, 2026-03-19)_
+- `881a67edf` feat(airi-card): wire generation request overrides  _(Richard Pinedo, 2026-03-19)_
+- `ac62b0b3d` feat(airi-card): add generation settings tab  _(Richard Pinedo, 2026-03-19)_
+- `836871c92` feat(vrm): support custom idle loops  _(Richard Pinedo, 2026-03-19)_
+- `9ca39b6dc` feat(scene): bundle default backgrounds  _(Richard Pinedo, 2026-03-19)_
+- `eedd92275` fix(build): restore production app builds  _(Richard Pinedo, 2026-03-19)_
+- `c1c73d4df` feat(tamagotchi): improve chat and settings window titles  _(Richard Pinedo, 2026-03-19)_
+- `4ca589115` chore: consolidate identity fields and planning docs  _(Richard Pinedo, 2026-03-19)_
+- `0ddb483fb` chore: refactor airi card dialog tabs  _(Richard Pinedo, 2026-03-19)_
+- `2d272d39e` fix(chat): hide ACT markers in chat bubbles  _(Richard Pinedo, 2026-03-19)_
+- `b82432343` fix(widgets): stabilize artistry history and journal docs  _(Richard Pinedo, 2026-03-19)_
+- `3dea51841` fix(proactivity): drop NO_REPLY heartbeat output  _(Richard Pinedo, 2026-03-18)_
+- `3c39fbbf2` fix(chat): stabilize remote replay speech lifecycle  _(Richard Pinedo, 2026-03-18)_
+- `d50e98a3f` fix(chat): harden speech pipeline and ACT marker handling  _(Richard Pinedo, 2026-03-18)_
+- `52e2298ec` chore: update fork docs and card maintenance  _(Richard Pinedo, 2026-03-18)_
+- `06b4145d9` feat(card): restore portable backgrounds and discovery links  _(Richard Pinedo, 2026-03-18)_
+- `a0d9657eb` fix(chat): include latest user message in requests  _(Richard Pinedo, 2026-03-18)_
+- `6ac7acb78` fix(stage): avoid cloning click events for island actions  _(Richard Pinedo, 2026-03-18)_
+- `30d200882` feat(scene): preserve background names and live apply card selection  _(Richard Pinedo, 2026-03-18)_
+- `0676a01c2` fix(card): default character backgrounds to none  _(Richard Pinedo, 2026-03-18)_
+- `e15be4c2b` fix(stage): serialize config writes  _(Richard Pinedo, 2026-03-18)_
+- `17418ba95` fix(stage): restore control island window dragging  _(Richard Pinedo, 2026-03-18)_
+- `852965378` fix(stage): stabilize and speed up control island resize  _(Richard Pinedo, 2026-03-18)_
+- `61f4c45d4` feat: implement scene gallery and character overrides, fix control island interaction  _(Richard Pinedo, 2026-03-18)_
+- `0ca4a7d7e` feat: implement Scene System Phase 1 and refine Idle Motion System  _(Richard Pinedo, 2026-03-18)_
+- `c7a15d07f` feat: integrate tool-aware heartbeats, fix character switching churn, and add DeepSeek streaming support  _(Richard Pinedo, 2026-03-17)_
+- `73c570df6` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-18)_
+- `c78210075` feat: add persistent tool compatibility cache and fix ACT token parsing regression  _(Richard Pinedo, 2026-03-17)_
+- `554ee6174` feat: refactor control island icons and add interaction feedback toasts  _(Richard Pinedo, 2026-03-17)_
+- `42dc54260` docs: move Malformed Prompt Stall fix to Recent Changes in progress log  _(Richard Pinedo, 2026-03-17)_
+- `d6cb52f62` docs: update AIRI_PROGRESS.md to reflect volume sensor integration and build fixes  _(Richard Pinedo, 2026-03-17)_
+- `987208453` feat: integrate volume sensor and fix explicit build regressions  _(Richard Pinedo, 2026-03-17)_
+- `ab38980d9` docs: update AIRI_PROGRESS.md with tiered roadmap and recent fixes  _(Richard Pinedo, 2026-03-17)_
+- `c9495b0d6` feat: fix Live2D loading (206 Partial Content) and robustify opfs-loader  _(Richard Pinedo, 2026-03-17)_
+- `517d23784` feat: fix hotkey persistence, harden bedrock provider, and add animation cycler  _(Richard Pinedo, 2026-03-17)_
+- `999fef6c8` feat: restore chat synchronization and reasoning support  _(Richard Pinedo, 2026-03-17)_
+- `e89ee09f1` feat: implement card import validation and fix PNG export crash  _(Richard Pinedo, 2026-03-17)_
+- `0728de6e9` docs: update progress and animation ecosystem  _(Richard Pinedo, 2026-03-17)_
+- `f048b9d78` feat: implement session-aware dynamic snapshots for AIRI card export  _(Richard Pinedo, 2026-03-17)_
+- `c172ba8bf` feat: robust Phase 2 ACT Token recovery snapshot (persistent motions, turn-level resets, fixed lip-sync)  _(Richard Pinedo, 2026-03-16)_
+- `38255c248` chore(nix): update assets hash  _(github-actions[bot], 2026-03-16)_
+- `bcdf2854b` feat: add customizable VRM idle animations (Phase 1)  _(Richard Pinedo, 2026-03-16)_
+- `020131142` fix: resolve Live2D loading regression and invisibility unit mismatch  _(Richard Pinedo, 2026-03-16)_
+- `8f18ba477` chore(nix): update assets hash  _(github-actions[bot], 2026-03-16)_
+- `b508eaab7` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-16)_
+- `7e86d93c2` feat: replace mediabunny with native pcm/wav recorder and clean up poc  _(Richard Pinedo, 2026-03-16)_
+- `722b2a9ee` feat: improve proactivity sensors and silence chat completion log spam  _(Richard Pinedo, 2026-03-16)_
+- `f70f55edb` feat: add tts diagnostic logs and proactivity sensor improvements  _(Richard Pinedo, 2026-03-16)_
+- `4afdef11b` feat(sync): integrate upstream provider validation UI  _(Richard Pinedo, 2026-03-16)_
+- `ec61eb379` docs(discord): clarify standalone bot startup  _(Richard Pinedo, 2026-03-15)_
+- `94b913d09` fix(channel-server): separate dev port and harden startup  _(Richard Pinedo, 2026-03-15)_
+- `1fcc62355` fix(airi-card): normalize imported card defaults  _(Richard Pinedo, 2026-03-15)_
+- `3a82e48bc` feat(airi-card): add framed png export  _(Richard Pinedo, 2026-03-15)_
+- `2e6f9e169` feat(airi-card): support chara card png import export  _(Richard Pinedo, 2026-03-15)_
+- `5d2458c70` feat(airi-card): add acting tab and json export  _(Richard Pinedo, 2026-03-15)_
+- `eda5567a8` feat(chatterbox): consume server speech capabilities  _(Richard Pinedo, 2026-03-15)_
+- `2f094fbca` docs: track roadmap and PR maintenance workflow  _(Richard Pinedo, 2026-03-15)_
+- `3ffaf0004` feat(chat): add chat settings and onboarding provider expansion  _(Richard Pinedo, 2026-03-15)_
+- `a74764100` feat(settings): add local-only cloud sync opt-in  _(Richard Pinedo, 2026-03-15)_
+- `452ffff4e` feat(chatterbox): wire studio CRUD  _(Richard Pinedo, 2026-03-15)_
+- `b8509be32` feat(chatterbox): add provider studio shell  _(Richard Pinedo, 2026-03-15)_
+- `8987b54d9` fix(stage-ui): repair model selector and live2d profile switching  _(Richard Pinedo, 2026-03-15)_
+- `15bc90f33` fix(stage-ui-three): preserve VRM camera zoom across restarts  _(Richard Pinedo, 2026-03-14)_
+- `f0d2eb3e1` fix(stage-ui): restore llm json interceptor  _(Richard Pinedo, 2026-03-14)_
+- `d6198ce19` fix(stage-ui): repair chat hook exports and resolve merge markers  _(Richard Pinedo, 2026-03-14)_
+- `10dff54fa` fix(stage-ui): stabilize stage refresh and remote chat streaming  _(Richard Pinedo, 2026-03-14)_
+- `2f0705f26` fix(sensors): restore WSL load and GPU probe  _(Richard Pinedo, 2026-03-14)_
+- `015bee98e` feat(airi-card): restore proactivity UI and metrics plumbing  _(Richard Pinedo, 2026-03-14)_
+- `04c42c3a6` fix(stage-ui): repair chat startup hooks and add hang tracing  _(Richard Pinedo, 2026-03-14)_
+- `dad2f112e` fix(airi-card): restore flip previews and card model switching  _(Richard Pinedo, 2026-03-14)_
+- `a2770edf5` fix: resolve renderer hang and TTS audio routing pipeline  _(Richard Pinedo, 2026-03-14)_
+- `32dcb054b` feat: synchronize scratch with origin/main rebase & restore local work  _(Richard Pinedo, 2026-03-14)_
+- `a9d948207` docs: reflect sprint accomplishments and addressed feedback in PR catalog  _(Richard Pinedo, 2026-03-13)_
+- `daf848851` feat: implement STT feedback, race condition guard, and model selector improvements  _(Richard Pinedo, 2026-03-13)_
+- `b66e834ea` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-13)_
+- `73dc2ff35` feat: integrate PR #1324 and #1190 with type fixes and encoding correction [#1324](https://github.com/7n1m4/airi/pull/1324) _(Richard Pinedo, 2026-03-13)_
+- `e1d269146` fix: resolve regressions in Bedrock, xsai, and Eventa after upstream merge  _(Richard Pinedo, 2026-03-13)_
+- `7d6300b0e` fix(consciousness): allow manual model fallback on model-load failure  _(liuxiaopai-ai, 2026-03-02)_
+- `4523d15b0` chore(ci): trigger checks  _(liuxiaopai-ai, 2026-03-02)_
+- `99a7f76d3` fix(hearing): allow manual model fallback on load errors  _(liuxiaopai-ai, 2026-03-02)_
+- `5c637aabe` fix: enable TTS audio playback on iOS when silent mode is on  _(NJX-njx, 2026-03-06)_
+- `1edaeee9a` chore: final cleanup of providers and eventa types  _(Richard Pinedo, 2026-03-13)_
+- `5c82e0f92` chore: finalize xAI Grok merge by removing conflict markers  _(Richard Pinedo, 2026-03-13)_
+- `847383dcc` [autofix.ci] apply automated fixes  _(autofix-ci[bot], 2026-02-07)_
+- `385b2f2ea` feat(providers): add xAI Grok voice providers (TTS/STT)  _(Olsen Budanur, 2026-02-06)_
+- `e2d58911c` fix(providers): use z.infer for AmazonBedrockConfig, remove redundant fallbacks  _(chaosreload, 2026-03-13)_
+- `047fa9705` fix(providers): address code review suggestions for Amazon Bedrock provider  _(chaosreload, 2026-03-13)_
+- `60e9c97da` feat(providers): improve Amazon Bedrock provider with SigV4 Converse API  _(chaosreload, 2026-03-13)_
+- `f798bb682` feat(providers): add Amazon Bedrock provider  _(chaosreload, 2026-03-11)_
+- `cc0c7a18c` [autofix.ci] apply automated fixes  _(autofix-ci[bot], 2026-03-10)_
+- `ef3a9d2d5` feat: add window dock mode for Tamagotchi (Electron)  _(NJX-njx, 2026-03-06)_
+- `aa57343a7` Implement suggestions from Gemini code review  _(monolithic827, 2026-03-12)_
+- `e5217adb9` Implement OpenRouter TTS  _(monolithic827, 2026-03-12)_
+- `6b89d258f` feat: integrate 6 critical upstream fixes (#1124, #1312, #1280, #1107, #1222, #1065) [#1124](https://github.com/7n1m4/airi/pull/1124) _(Richard Pinedo, 2026-03-13)_
+- `4791fb4a7` chore(nix): update assets hash  _(github-actions[bot], 2026-03-13)_
+- `b97571b9d` fix: resolve post-rebase TypeScript errors and restore missing IPC contracts  _(Richard Pinedo, 2026-03-13)_
+- `318109c5c` feat: implement universal STT chat inscription and fix duplicate sessions  _(Richard Pinedo, 2026-03-13)_
+- `c9f7bc10c` feat: proactivity engine, discord stabilization, and improved model selector defaults  _(Richard Pinedo, 2026-03-13)_
+- `666a6eacc` feat: add support for enumerating voices in openai-compatible servers  _(Richard Pinedo, 2026-03-12)_
+- `fcac35cf4` fix(hearing): restore missing store import and add debug logs for toasts  _(Richard Pinedo, 2026-03-11)_
+- `a71a5016d` docs: move progress report to docs/ folder  _(Richard Pinedo, 2026-03-11)_
+- `3a1142157` docs: update progress report with detailed feature descriptions  _(Richard Pinedo, 2026-03-11)_
+- `68df367f1` docs: update progress report  _(Richard Pinedo, 2026-03-11)_
+- `81c0a7b15` chore: consolidate rollup changes and update project state  _(Richard Pinedo, 2026-03-11)_
+- `ee75f4623` fix: resolve ReferenceError and clean up type regressions  _(Richard Pinedo, 2026-03-09)_
+- `e9ddf04c0` fix: reset expressions back to user-configured defaults after speech  _(Richard Pinedo, 2026-03-10)_
+- `cb5b73417` fix(speech): resolve transcription network hangs, VAD audio quality, and tool calling in voice chat  _(Richard Pinedo, 2026-03-08)_
+- `31a0ff202` fix(speech): resolve transcription network hangs, VAD audio quality, and tool calling in voice chat  _(Richard Pinedo, 2026-03-08)_
+- `94aa93866` fix(proactivity): prioritize heartbeat loop startup to avoid initialization blocking  _(Richard Pinedo, 2026-03-11)_
+- `1f297472e` chore(nix): update assets hash  _(github-actions[bot], 2026-03-11)_
+- `cfa6b0ac8` fix: restore missing store initializations in App.vue and cleanup Heartbeat loop  _(Richard Pinedo, 2026-03-11)_
+- `2d486278d` feat(ui): restore lost model-selector redesign (surgical merge from #1272) [#1272](https://github.com/7n1m4/airi/pull/1272) _(Richard Pinedo, 2026-03-11)_
+- `f62cf8aaf` fix(tray): startup restoration logic (local rollup)  _(Richard Pinedo, 2026-03-11)_
+- `0bae5d6cf` feat: fine-tune heartbeat history context to last 6 messages  _(Richard Pinedo, 2026-03-11)_
+- `e9b3a9de6` feat: finalized autonomous heartbeat system with robust interval management and countdown logging  _(Richard Pinedo, 2026-03-11)_
+- `c82a958f5` fix: reverse local gate logic to suppress triggers during AFK  _(Richard Pinedo, 2026-03-11)_
+- `37a77df94` feat: implement stable heartbeat evaluation with persona and situational awareness  _(Richard Pinedo, 2026-03-11)_
+- `923d2b100` docs(design): draft Heartbeats proactivity system architecture and roadmap  _(Richard Pinedo, 2026-03-10)_
+- `f1c5e9d6c` fix(vrm): resolve camera slider jitter by introducing programmatic update lock  _(Richard Pinedo, 2026-03-10)_
+- `1837297b2` feat(live2d): integrate model validation and audit reporting into UI  _(Richard Pinedo, 2026-03-10)_
+- `ace525831` fix(electron): resolve application crash on window close and IPC leaks  _(Richard Pinedo, 2026-03-10)_
+- `ed7f77f3f` feat(artistry): restore missing artistry config & capabilities  _(Richard Pinedo, 2026-03-10)_
+- `9c611afb9` feat(live2d): integrate ACT emotion pipeline for Live2D expressions  _(Richard Pinedo, 2026-03-10)_
+- `cd55518d7` feat(live2d): add Layer 1 persistent toggle state for customizations  _(Richard Pinedo, 2026-03-10)_
+- `6cf3e3d34` feat(live2d): add dynamic customization panel with CDI/expression parsing  _(Richard Pinedo, 2026-03-10)_
+- `3ec52369d` fix: unify app configuration and add flush-on-quit for BBox persistence  _(Richard Pinedo, 2026-03-10)_
+- `69d9bd386` fix: tray menu snapshot/lock logic for missing window configs  _(Richard Pinedo, 2026-03-10)_
+- `16ef85cb4` feat: implement window bbox management persistence and tray refresh  _(Richard Pinedo, 2026-03-10)_
+- `70aa5de92` chore: final linting and rebase cleanup  _(Richard Pinedo, 2026-03-10)_
+- `90bdc516c` fix: reset expressions back to user-configured defaults after speech  _(Richard Pinedo, 2026-03-10)_
+- `9b9e5e24b` fix: sync special token timing with audio playback in speech pipeline  _(Richard Pinedo, 2026-03-09)_
+- `90dea3d15` fix: resolve ReferenceError and clean up type regressions  _(Richard Pinedo, 2026-03-09)_
+- `d5985cd7b` chore: update provider initialization and UI components  _(Richard Pinedo, 2026-03-09)_
+- `33a52a3e4` feat(widget): add emotions sub-menu and quick-toggle favorite to ControlsIsland  _(Richard Pinedo, 2026-03-09)_
+- `6335e4a78` fix(vrm): finalize Megazord fix with component cleanup and isolation validation  _(Richard Pinedo, 2026-03-09)_
+- `d8e277e44` fix(model-selector): consolidate and fix static image preview rendering with core loader without megazord  _(Richard Pinedo, 2026-03-09)_
+- `09ea3584e` fix: additive-expression-engine-and-remove-material-hacks  _(Richard Pinedo, 2026-03-09)_
+- `2db087c51` fix: correct render order and transparency for Sitali (eyes) and Morinatsu (butterfly) VRM materials  _(Richard Pinedo, 2026-03-08)_
+- `93587e10b` feat: drag bar re-enabled and alwaysOnTop fixed  _(Richard Pinedo, 2026-03-08)_
+- `00d482b4e` fix(stage-ui-three): resolve VRM 'Megazord' bug where all expressions activate simultaneously  _(Richard Pinedo, 2026-03-08)_
+- `e8a07d5be` chore(logging): silence noisy deltas and ensure final rollup log  _(Richard Pinedo, 2026-03-08)_
+- `836ba971a` fix(speech): resolve transcription network hangs, VAD audio quality, and tool calling in voice chat  _(Richard Pinedo, 2026-03-08)_
+- `52cad52c9` feat: implement ComfyUI widget, GPU optimizations, mic-toggle sync, and speech validation logging  _(Richard Pinedo, 2026-03-08)_
+- `af9f82ed6` feat: stabilize 3D scene and expression synchronization  _(Richard Pinedo, 2026-03-08)_
+- `ca3a64320` fix(stage-tamagotchi): hearing dialog will cause controls island collapse  _(Neko Ayaka, 2026-03-10)_
+- `a26b9d596` fix(stage-tamagotchi): shouldnt implement onboarding window like that  _(Neko Ayaka, 2026-03-10)_
+- `fad89604f` fix(stage-tamagotchi): bring back onboarding dialog (#1104) [#1104](https://github.com/7n1m4/airi/pull/1104) _(Rin, 2026-03-09)_
+- `25ce8c2d2` feat(tamagotchi): add "Pin on top" toggle to controls island (#1183) [#1183](https://github.com/7n1m4/airi/pull/1183) _(Liet Blue, 2026-03-09)_
+- `c5fca9213` fix(telegram-bot): guard malformed structured messages (#1179) [#1179](https://github.com/7n1m4/airi/pull/1179) _(Ryanba, 2026-03-08)_
+- `9b6b1606b` feat(widget): add emotions sub-menu and quick-toggle favorite to ControlsIsland  _(Richard Pinedo, 2026-03-09)_
+- `8fd3545c0` feat(expressions): add default persona on boot, ACT emotion mapping modal, and long-press interaction  _(Richard Pinedo, 2026-03-09)_
+- `5f7832017` feat(expressions): add VRM expression panel with word-salad toggle buttons  _(Richard Pinedo, 2026-03-09)_
+- `066128d05` fix(widget): resolve loading deadlock by refactoring to opacity-based visibility  _(Richard Pinedo, 2026-03-09)_
+- `62eff56b1` fix(vrm): finalize Megazord fix with component cleanup and isolation validation  _(Richard Pinedo, 2026-03-09)_
+- `8a5dedf86` fix(model-selector): consolidate and fix static image preview rendering with core loader without megazord  _(Richard Pinedo, 2026-03-09)_
+- `17c599530` fix(model-selector): render static preview without megazord artifacts\n\n- Replace core.ts pipeline with minimal GLTF loader in preview to avoid expression state corruption.\n- Add vrm.update(0) before render to initialize VRM ExpressionManager properly\n- Adjust camera to face +Z and center on head portrait  _(Richard Pinedo, 2026-03-09)_
+- `e4000f74d` fix: additive-expression-engine-and-remove-material-hacks  _(Richard Pinedo, 2026-03-09)_
+- `b6d196328` fix: correct render order and transparency for Sitali (eyes) and Morinatsu (butterfly) VRM materials  _(Richard Pinedo, 2026-03-08)_
+- `04ebc3335` feat: drag bar re-enabled and alwaysOnTop fixed  _(Richard Pinedo, 2026-03-08)_
+- `1075be49a` fix(stage-ui-three): resolve VRM 'Megazord' bug where all expressions activate simultaneously  _(Richard Pinedo, 2026-03-08)_
+- `78cb5af84` chore(logging): silence noisy deltas and ensure final rollup log  _(Richard Pinedo, 2026-03-08)_
+- `601ac82e2` fix(speech): resolve transcription network hangs, VAD audio quality, and tool calling in voice chat  _(Richard Pinedo, 2026-03-08)_
+- `d245b5714` fix(speech): prevent selection reset, fix IPC crash, and silence logs  _(Richard Pinedo, 2026-03-08)_
+- `f82c3037a` feat: implement ComfyUI widget, GPU optimizations, mic-toggle sync, and speech validation logging  _(Richard Pinedo, 2026-03-08)_
+- `148a51324` feat: stabilize 3D scene and expression synchronization  _(Richard Pinedo, 2026-03-08)_
+- `92c561c11` fix(server-runtime): preserve explicit empty route destinations (#1324) [#1324](https://github.com/7n1m4/airi/pull/1324) _(Ryanba, 2026-03-15)_
+- `d4d814282` fix(plugin-sdk): preserve absolute plugin entrypoints (#1323) [#1323](https://github.com/7n1m4/airi/pull/1323) _(Ryanba, 2026-03-15)_
+- `34e2fec5b` fix(stage-ui): keep nested reasoning out of speech (#1322) [#1322](https://github.com/7n1m4/airi/pull/1322) _(Ryanba, 2026-03-15)_
+- `d1dff9980` fix(stage-tamagotchi): quit app on Live2D close button to cleanup background processes (#1361) [#1361](https://github.com/7n1m4/airi/pull/1361) _(Stardust, 2026-03-15)_
+- `3af278a2a` fix(server-runtime): shutdown server on interruption properly (#1356) [#1356](https://github.com/7n1m4/airi/pull/1356) _(Rin, 2026-03-14)_
+- `28b3e38e6` release: v0.9.0-alpha.15  _(Garfield Lee, 2026-03-14)_
+- `aa3b656f6` fix(stage-tamagotchi): fix model flickering and jumping on window resize (#1341) [#1341](https://github.com/7n1m4/airi/pull/1341) _(Stardust, 2026-03-14)_
+- `92f647d71` chore(i18n): update translations (#1349) [#1349](https://github.com/7n1m4/airi/pull/1349) _(github-actions[bot], 2026-03-14)_
+- `af0f3d755` fix(stage-ui): fix hash scroll on SPA navigation to providers page (#1347) [#1347](https://github.com/7n1m4/airi/pull/1347) _(Rin, 2026-03-14)_
+- `0e480ccec` fix(stage-tamagotchi): move wss setting to connection page  _(LemonNeko, 2026-03-14)_
+- `5ae71adb9` fix(minecraft): xss mitigation for minecraft debug dashboard (#1344) [#1344](https://github.com/7n1m4/airi/pull/1344) _(Rin, 2026-03-14)_
+- `a2ba926d7` fix(speech): prevent speech provider config reset on startup by removing premature immediate watcher (#1340) [#1340](https://github.com/7n1m4/airi/pull/1340) _(Liet Blue, 2026-03-13)_
+- `e63c35d54` feat(stage-tamagotchi): add profile switcher to controls island and web header (#1328) [#1328](https://github.com/7n1m4/airi/pull/1328) _(Liet Blue, 2026-03-13)_
+- `4c82e5fc7` docs: update CLAUDE.md to use @AGENTS.md directive (#1335) [#1335](https://github.com/7n1m4/airi/pull/1335) _(Liet Blue, 2026-03-13)_
+- `e69c51776` fix(telegram-bot): fix velin rendering, action loop, and LLM compatibility (#1333) [#1333](https://github.com/7n1m4/airi/pull/1333) _(yuanbo, 2026-03-13)_
+- `ac5a6a25d` fix(stage-ui): use stable chat history keys in the stage UI (#1312) [#1312](https://github.com/7n1m4/airi/pull/1312) _(Stable Genius, 2026-03-13)_
+- `c4bdf2862` chore(i18n): update translations (#1325) [#1325](https://github.com/7n1m4/airi/pull/1325) _(github-actions[bot], 2026-03-13)_
+- `931c78893` fix(stage-tamagotchi): make handleAppExit more robust (#1321) [#1321](https://github.com/7n1m4/airi/pull/1321) _(Makito, 2026-03-13)_
+- `1b11cead1` fix(stage-ui): flip canvas pixel reads on Y axis (#1309) [#1309](https://github.com/7n1m4/airi/pull/1309) _(Ryanba, 2026-03-12)_
+- `a65de87c6` feat(stage-tamagotchi): show connection status (#1311) [#1311](https://github.com/7n1m4/airi/pull/1311) _(LemonNeko, 2026-03-12)_
+- `8d731eff8` fix(stage-tamagotchi): let tray menu close caption overlay (#1316) [#1316](https://github.com/7n1m4/airi/pull/1316) _(Stable Genius, 2026-03-12)_
+- `1b92a07b0` fix(stage-tamagotchi): handle app exit correctly (#1319) [#1319](https://github.com/7n1m4/airi/pull/1319) _(Makito, 2026-03-13)_
+- `9441337d9` docs: add comprehensive contributor guide and UI storyboard link; create claude code deps  _(御坂云见, 2026-03-12)_
+- `4d3e3354b` fix(plugin-sdk): trim negotiated compatibility versions (#1305) [#1305](https://github.com/7n1m4/airi/pull/1305) _(Ryanba, 2026-03-12)_
+- `2296a4f0b` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-12)_
+- `b8099c503` feat(stage-pocket): request permissions onboarding (#1292) [#1292](https://github.com/7n1m4/airi/pull/1292) _(LemonNeko, 2026-03-12)_
+- `f2256bc87` fix(stage-ui): skip optimistic updates before apply (#1304) [#1304](https://github.com/7n1m4/airi/pull/1304) _(Ryanba, 2026-03-12)_
+- `1578f4cfc` chore(i18n): update translations (#1301) [#1301](https://github.com/7n1m4/airi/pull/1301) _(github-actions[bot], 2026-03-12)_
+- `3d85887f9` refactor: vrm performance tracing and better lifecycle management (#1194) [#1194](https://github.com/7n1m4/airi/pull/1194) _(Lilia_Chen, 2026-03-12)_
+- `70dae9ff0` docs(README.md): updated download / open card  _(Neko Ayaka, 2026-03-12)_
+- `bf0ce7d75` docs(stage-ui): updated logo  _(Neko Ayaka, 2026-03-12)_
+- `97d082082` chore: update README release artifacts to v0.9.0-alpha.14  _(github-actions[bot], 2026-03-11)_
+- `ce1b30ca9` feat(stage-ui): optimize card many select component layout styles (#1096) [#1096](https://github.com/7n1m4/airi/pull/1096) _(Chara, 2026-03-12)_
+- `93b79ee2c` release: v0.9.0-alpha.14  _(Neko Ayaka, 2026-03-12)_
+- `071ac5e93` fix(stage-tamagotchi): move @intlify/core from devDeps to deps (#1291) [#1291](https://github.com/7n1m4/airi/pull/1291) _(Makito, 2026-03-12)_
+- `bf66f01b6` fix(stage-tamagotchi): provide the missing core components to createCoreContext (#1288) [#1288](https://github.com/7n1m4/airi/pull/1288) _(Makito, 2026-03-12)_
+- `e91f741f3` fix(stage-ui): deduplicate provider models by id (#1282) [#1282](https://github.com/7n1m4/airi/pull/1282) _(Liet Blue, 2026-03-11)_
+- `a35bdfc2a` release: v0.9.0-alpha.13  _(Neko Ayaka, 2026-03-11)_
+- `22792b4f1` fix(stage-ui): remove SSML support for Volcengine speech provider (#1232) [#1232](https://github.com/7n1m4/airi/pull/1232) _(Pratyush Sharma, 2026-03-11)_
+- `34b6e8fe4` fix(stage-tamagotchi): dependency missing for h3 (#1265) [#1265](https://github.com/7n1m4/airi/pull/1265) _(Neko, 2026-03-11)_
+- `7446e2678` chore: update README release artifacts to v0.9.0-alpha.12  _(github-actions[bot], 2026-03-11)_
+- `f58b523f7` chore(ci): try fix the workflow to update the download URLs in README  _(Makito, 2026-03-11)_
+- `bdb081fcf` fix(services): resolve lint issues (#1261) [#1261](https://github.com/7n1m4/airi/pull/1261) _(Qiaochu Hu, 2026-03-11)_
+- `a89141d4e` chore: update pnpm version to 10.32.1 (#1252) [#1252](https://github.com/7n1m4/airi/pull/1252) _(Garfield Lee, 2026-03-11)_
+- `b9cad0d9f` chore(i18n): update translations (#1251) [#1251](https://github.com/7n1m4/airi/pull/1251) _(github-actions[bot], 2026-03-11)_
+- `6b03df9f8` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-10)_
+- `b334bf880` release: v0.9.0-alpha.12  _(Neko Ayaka, 2026-03-11)_
+- `07f9a3f91` Revert "feat(stage-tamagotchi): add top drag area to move window (#1231)" [#1231](https://github.com/7n1m4/airi/pull/1231) _(Neko Ayaka, 2026-03-11)_
+- `b29c4c77e` fix(stage-tamagotchi): crash on onboarding save by bump electron to v40.8.0, bring back auto-popup (#1246) [#1246](https://github.com/7n1m4/airi/pull/1246) _(Makito, 2026-03-11)_
+- `946665980` release: v0.9.0-alpha.11  _(Neko Ayaka, 2026-03-11)_
+- `fa028b265` fix(stage-tamagotchi): incorrect property  _(Neko Ayaka, 2026-03-11)_
+- `c808dc6d7` fix(stage-tamagotchi): forgot to export ServerChannel  _(Neko Ayaka, 2026-03-10)_
+- `1ca4586cc` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-10)_
+- `48d51a361` fix(stage-tamagotchi): should handle EADDRINUSE, bug of srvx, robust for server channel restart, injeca fix  _(Neko Ayaka, 2026-03-10)_
+- `c4d3b08e8` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-10)_
+- `c402a12ae` feat(stage-tamagotchi): add electron main process file logger hook (#1247) [#1247](https://github.com/7n1m4/airi/pull/1247) _(Garfield Lee, 2026-03-10)_
+- `3ddbf07a0` release: v0.9.0-alpha.10  _(LemonNeko, 2026-03-10)_
+- `74d6e7c64` fix(stage-ui): use lightweight fetch for connectivity check (#1238) [#1238](https://github.com/7n1m4/airi/pull/1238) _(Zen, 2026-03-10)_
+- `6df01db7f` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-10)_
+- `460af1072` chore(deps): bump @moeru/eventa  _(Neko Ayaka, 2026-03-10)_
+- `8cbd78646` release: v0.9.0-alpha.9  _(Neko Ayaka, 2026-03-10)_
+- `a02c9e2a8` feat(nix): add FHS devShell for running Electron on NixOS (#1245) [#1245](https://github.com/7n1m4/airi/pull/1245) _(Liet Blue, 2026-03-10)_
+- `58eeff61e` fix(stage-tamagotchi): prompt onboarding for stage window only  _(Neko Ayaka, 2026-03-10)_
+- `04c09c7e7` fix(pixi-live2d-display): should ignore `items_pinned_to_model.json` file  _(Neko Ayaka, 2026-03-10)_
+- `7662e7f8b` fix(stage-tamagotchi): ensure config directory exists  _(Neko Ayaka, 2026-03-10)_
+- `5a3add6e6` release: v0.9.0-alpha.8  _(LemonNeko, 2026-03-10)_
+- `b13397f96` refactor(cap-vite): forward options to capacitor cli  _(LemonNeko, 2026-03-10)_
+- `39adfd1cc` chore: update README release artifacts to v0.9.0-alpha.7  _(github-actions[bot], 2026-03-10)_
+- `53d33a218` feat(stage-tamagotchi): add top drag area to move window (#1231) [#1231](https://github.com/7n1m4/airi/pull/1231) _(DeLiang Kong, 2026-03-10)_
+- `8607f90bd` chore(ci): added readme update workflow  _(Neko Ayaka, 2026-03-10)_
+- `f13156342` release: v0.9.0-alpha.7  _(Neko Ayaka, 2026-03-10)_
+- `e7bdb7e1a` fix(stage-tamagotchi): double close caused crash, simplified onboarding, added `safeClose` (#1243) [#1243](https://github.com/7n1m4/airi/pull/1243) _(freezinlove, 2026-03-10)_
+- `d9598b484` fix(stage-ui-live2d,stage-tamagotchi): use temp file to prevent config loss and handle more Live2D model load failures (#1233) [#1233](https://github.com/7n1m4/airi/pull/1233) _(Pratyush Sharma, 2026-03-10)_
+- `3893185a3` fix(stage-tamagotchi): disable hoverable content of control button (#1240) [#1240](https://github.com/7n1m4/airi/pull/1240) _(LemonNeko, 2026-03-10)_
+- `ece782b0d` refactor(stage-ui): steps of onboarding dialog (#1224) [#1224](https://github.com/7n1m4/airi/pull/1224) _(LemonNeko, 2026-03-10)_
+- `8af81252b` fix(server-runtime,server-sdk): accept plain JSON from external WebSocket clients (#1234) [#1234](https://github.com/7n1m4/airi/pull/1234) _(Pratyush Sharma, 2026-03-10)_
+- `fae2db009` chore(README.md): forgot to resize  _(Neko Ayaka, 2026-03-10)_
+- `3dff269b7` chore(README.md): resize font size  _(Neko Ayaka, 2026-03-10)_
+- `874c89c80` chore(README.md): all platform cards  _(Neko Ayaka, 2026-03-10)_
+- `23dd53f36` chore(README.md): re-organized order  _(Neko Ayaka, 2026-03-10)_
+- `21d16590b` chore(README.md): updated artifact download url  _(Neko Ayaka, 2026-03-10)_
+- `da9a1ea12` chore(README.md): cannot have dual theme  _(Neko Ayaka, 2026-03-10)_
+- `ac415ec84` docs(README.md): incorrect button url  _(Neko Ayaka, 2026-03-10)_
+- `c82eafe54` docs(README.md): added nice download buttons  _(Neko Ayaka, 2026-03-10)_
+- `0d1aa9b3d` chore(i18n): update translations (#1226) [#1226](https://github.com/7n1m4/airi/pull/1226) _(github-actions[bot], 2026-03-10)_
+- `93ae0cc6e` style(discord-bot): updated  _(Neko Ayaka, 2026-03-10)_
+- `665701de5` chore(server-runtime,plugin-protocol): adjust healthy check policy, added multiple module check events  _(Neko Ayaka, 2026-03-10)_
+- `ef5140d60` fix(stage-ui-live2d): require `.model.json` or `.model3.json` for Live2D files (#1156) [#1156](https://github.com/7n1m4/airi/pull/1156) _(Pratyush Sharma, 2026-03-10)_
+- `c61d7ea19` docs(discord-bot): updated README.md  _(Neko Ayaka, 2026-03-10)_
+- `d9cf26e31` release: v0.9.0-alpha.6  _(Neko Ayaka, 2026-03-10)_
+- `8ad5ec163` chore(stage-tamagotchi): adjusted onboarding size  _(Neko Ayaka, 2026-03-10)_
+- `137de830a` fix(stage-tamagotchi): hearing drawer height should not be in %  _(Neko Ayaka, 2026-03-10)_
+- `5d6f97d67` fix(stage-tamagotchi): hearing dialog will cause controls island collapse  _(Neko Ayaka, 2026-03-10)_
+- `36b60883b` fix(stage-tamagotchi): shouldnt implement onboarding window like that  _(Neko Ayaka, 2026-03-10)_
+- `b8c786cc1` fix(stage-tamagotchi): remove devtools auto-open from onboarding window  _(Neko Ayaka, 2026-03-09)_
+- `387d77ee9` fix(stage-ui): reset always-on-top via manual reset (#1218) [#1218](https://github.com/7n1m4/airi/pull/1218) _(Garfield Lee, 2026-03-09)_
+- `d781c5655` chore(workspace): bump node.js version to 24.13.0  _(Neko Ayaka, 2026-03-09)_
+- `51a1cfa98` chore(workspace): thanks to Discord user saltstar, here is some util script for loc on package level  _(Neko Ayaka, 2026-03-09)_
+- `fa597e103` chore(stage-tamagotchi): use satisfies so that intellisense works  _(Neko Ayaka, 2026-03-09)_
+- `de6943ade` chore(workspace): incorrect VSCode launch.json configs  _(Neko Ayaka, 2026-03-09)_
+- `6ccc8fcd3` fix(stageui): unused  _(Neko Ayaka, 2026-03-09)_
+- `0133c6aa6` fix(stage-tamagotchi): bring back onboarding dialog (#1104) [#1104](https://github.com/7n1m4/airi/pull/1104) _(Rin, 2026-03-09)_
+- `349b24811` feat(tamagotchi): add "Pin on top" toggle to controls island (#1183) [#1183](https://github.com/7n1m4/airi/pull/1183) _(Liet Blue, 2026-03-09)_
+- `57ddbce5c` fix(minecraft): add stop method to Ticker to prevent resource leak (#1213) [#1213](https://github.com/7n1m4/airi/pull/1213) _(Kunal Bhujbal, 2026-03-09)_
+- `1b59e9032` fix(stage-ui): user-sent message lost (#1215) [#1215](https://github.com/7n1m4/airi/pull/1215) _(Typed SIGTERM, 2026-03-09)_
+- `421dd1a80` feat(stage-pages): add model selection navigation after provider validation (#1214) [#1214](https://github.com/7n1m4/airi/pull/1214) _(Zen, 2026-03-09)_
+- `606043bfb` feat(stage-ui): add nvidia nim provider (#1196) [#1196](https://github.com/7n1m4/airi/pull/1196) _(Ver_zhzh, 2026-03-09)_
+- `5687d4338` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-09)_
+- `888175c4f` refactor(server): replace postgres-js to pg to support auto-instrumentation  _(RainbowBird, 2026-03-09)_
+- `1f1814c69` chore: ignore antfu's ghfs  _(RainbowBird, 2026-03-09)_
+- `2b46a81d2` chore(i18n): update translations (#1209) [#1209](https://github.com/7n1m4/airi/pull/1209) _(github-actions[bot], 2026-03-09)_
+- `743b1106c` Revert "fix(stage-*): can’t get mcp servers when use remote api (#1181)" (#1204) [#1181](https://github.com/7n1m4/airi/pull/1181) _(Neko, 2026-03-08)_
+- `9c124900d` fix(telegram-bot): guard malformed structured messages (#1179) [#1179](https://github.com/7n1m4/airi/pull/1179) _(Ryanba, 2026-03-08)_
+- `8e15b74e0` chore(docs): reorganize content (#1170) [#1170](https://github.com/7n1m4/airi/pull/1170) _(Nashchennc, 2026-03-08)_
+- `68d49e914` fix(discord): prevent VoiceManager memory leaks on join/leave cycles (#1203) [#1203](https://github.com/7n1m4/airi/pull/1203) _(Jason, 2026-03-08)_
+- `cb48c21f6` fix(stage-ui): fix LM studio validation problem and add CORS note (#1175) [#1175](https://github.com/7n1m4/airi/pull/1175) _(Rin, 2026-03-08)_
+- `886bbd5f5` feat(minecraft): disable debug servers by default (#1193) [#1193](https://github.com/7n1m4/airi/pull/1193) _(Rin, 2026-03-08)_
+- `40962bbb3` release: v0.9.0-alpha.5  _(LemonNeko, 2026-03-08)_
+- `0e9f76839` fix(server-runtime): use superjson.parse for incoming WebSocket messages (#1187) [#1187](https://github.com/7n1m4/airi/pull/1187) _(SakataRyuichi, 2026-03-08)_
+- `2fbd1837d` release: v0.9.0-alpha.4  _(LemonNeko, 2026-03-08)_
+- `c727cdbcb` release: v0.9.0-alpha.3  _(LemonNeko, 2026-03-08)_
+- `7cfbbe38e` feat(stage-pocket): introducing a new package for better DX  _(LemonNeko, 2026-03-08)_
+- `3f565ebb4` chore(nix): update assets hash  _(github-actions[bot], 2026-03-08)_
+- `68f1576bb` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-07)_
+- `a5c702595` fix(minecraft): downgrade to mitigate upstream issue and mcp cleanup (#1192) [#1192](https://github.com/7n1m4/airi/pull/1192) _(Rin, 2026-03-08)_
+- `cc808b979` fix(stage-*): can’t get mcp servers when use remote api (#1181) [#1181](https://github.com/7n1m4/airi/pull/1181) _(Doji, 2026-03-07)_
+- `52c270f34` fix(stage-layouts): login drawer in mobile  _(RainbowBird, 2026-03-07)_
+- `898541a95` fix(stage-layouts): replace Tooltip with Popover for microphone controls (#1169) [#1169](https://github.com/7n1m4/airi/pull/1169) _(𝓒𝓱𝓮𝓻𝓻𝔂🍒, 2026-03-07)_
+- `73dc6d0d1` chore(i18n): update translations (#1177) [#1177](https://github.com/7n1m4/airi/pull/1177) _(github-actions[bot], 2026-03-07)_
+- `cf8245be7` fix(ci): with outputHashAlgo to output non-empty output (#1182) [#1182](https://github.com/7n1m4/airi/pull/1182) _(layla, 2026-03-07)_
+- `cb62bbcb2` fix(stage-ui): add model list for index-tts-vllm for UI consistency (#1066) [#1066](https://github.com/7n1m4/airi/pull/1066) _(Liu Xiaopai, 2026-03-07)_
+- `587bd8439` fix(stage-pages,stage-ui): surface provider transcription errors (#1070) [#1070](https://github.com/7n1m4/airi/pull/1070) _(Liu Xiaopai, 2026-03-07)_
+- `050b40367` refactor(minecraft): migrate reflex runtime to alien-signals, harden zod validation, and unify skill utilities (#1092) [#1092](https://github.com/7n1m4/airi/pull/1092) _(sed-i, 2026-03-07)_
+- `a18ec5601` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-06)_
+- `e18f6d48b` chore: lint & lock  _(Neko Ayaka, 2026-03-06)_
+- `6aa7cf6a8` fix(telegram-bot): guard structured message fallback (#1162) [#1162](https://github.com/7n1m4/airi/pull/1162) _(Ryanba, 2026-03-06)_
+- `4c5685445` chore(stage-pages): add Minecraft integration unavailability notice with WIP bot setup instructions (#1161) [#1161](https://github.com/7n1m4/airi/pull/1161) _(Rin, 2026-03-06)_
+- `0f2ef8ed1` feat(stage-pages): add manual model input fallback when model list fails to load (#1145) [#1145](https://github.com/7n1m4/airi/pull/1145) _(NJX, 2026-03-06)_
+- `ebca942aa` fix(stage-ui): auto-mark provider as added after successful validation on settings page (#1144) [#1144](https://github.com/7n1m4/airi/pull/1144) _(NJX, 2026-03-06)_
+- `22226d26e` fix(ui): raise ComboboxContent z-index above Dialog overlay (#1143) [#1143](https://github.com/7n1m4/airi/pull/1143) _(NJX, 2026-03-06)_
+- `8cd081440` fix(stage-ui): guard against undefined voices in ElevenLabs listVoices (#1142) [#1142](https://github.com/7n1m4/airi/pull/1142) _(NJX, 2026-03-06)_
+- `b5d536c7f` fix(stage-ui-three): improve VRM expression rendering and add missing emotion mappings (#1147) [#1147](https://github.com/7n1m4/airi/pull/1147) _(NJX, 2026-03-06)_
+- `f0aa4bf66` feat(stage-ui-three): add anti-aliasing support for 3D models (#1150) [#1150](https://github.com/7n1m4/airi/pull/1150) _(NJX, 2026-03-06)_
+- `1c006826b` refactor(satori-bot): migrate persistence to adapter (#1155) [#1155](https://github.com/7n1m4/airi/pull/1155) _(Nashchennc, 2026-03-06)_
+- `21c4f067d` chore(i18n): update translations (#1157) [#1157](https://github.com/7n1m4/airi/pull/1157) _(github-actions[bot], 2026-03-06)_
+- `9e90a3246` fix(server): collect metrics correctly  _(RainbowBird, 2026-03-06)_
+- `4b644b98c` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-05)_
+- `10d2c2c07` feat(server): add OpenTelemetry observability stack  _(RainbowBird, 2026-03-06)_
+- `7fddf6eee` feat(stage-ui): periodically check Ollama connectivity  _(Neko Ayaka, 2026-03-05)_
+- `7cabecefb` feat(stage-ui): add Ollama thinking mode config and provider-side think mapping (#1140) [#1140](https://github.com/7n1m4/airi/pull/1140) _(Garfield Lee, 2026-03-05)_
+- `a84ea883d` fix(stage-ui): should have option to completely disable Speech module  _(Neko Ayaka, 2026-03-05)_
+- `8788cffa2` release: v0.9.0-alpha.2  _(Neko Ayaka, 2026-03-05)_
+- `ba6d20b5c`  feat(stage-ui): add missing icon for gaming-factorio module (#1130) [#1130](https://github.com/7n1m4/airi/pull/1130) _(Liet Blue, 2026-03-05)_
+- `1e02eff91` feat(stage-ui): new aihubmix provider, bring back LM Studio, Azure AI Foundry  _(Neko Ayaka, 2026-03-05)_
+- `0e15446f5` fix(stage-tamagotchi): missing debug package  _(Neko Ayaka, 2026-03-05)_
+- `353c46e96` fix(vscode-airi): incorrect path when copying LICENSE  _(Neko Ayaka, 2026-03-05)_
+- `16d4a43ec` feat(stage-pocket,stage-web,stage-shared): add isEnvTruthy for safer env var checks  _(Makito, 2026-03-05)_
+- `326f59626` feat(stage-pocket,stage-web): allow skipping mkcert and correct env vars type  _(Makito, 2026-03-05)_
+- `9f7b79681` release: v0.9.0-alpha.1  _(Neko Ayaka, 2026-03-05)_
+- `cf1e28dd2` chore(nix): update pnpmDeps hash  _(github-actions[bot], 2026-03-04)_
+- `0d5fce725` feat(stage-tamagotchi,i18n): localize tray & init Electron i18n  _(Neko Ayaka, 2026-03-05)_
+- `7b086fa12` feat(stage-tamagotchi): hot-reload i18n during Electron runtime  _(Neko Ayaka, 2026-03-05)_
+- `7b765ac2f` chore(i18n): update translations (#1120) [#1120](https://github.com/7n1m4/airi/pull/1120) _(github-actions[bot], 2026-03-05)_
+- `bb93ad86a` chore(docs): updated supported LLM API providers (#1114) [#1114](https://github.com/7n1m4/airi/pull/1114) _(Lovehsigure_520, 2026-03-05)_
+- `be8956ccc` fix(stage-tamagotchi): improve controls island tooltip placement (#1119) [#1119](https://github.com/7n1m4/airi/pull/1119) _(Liet Blue, 2026-03-05)_
+- `e5e3f5494` chore(ci): should only upload to release when overriding releasing triggered by workflow_dispatch  _(Neko Ayaka, 2026-03-05)_
+- `aecbc7d74` fix(stage-tamagotchi): may miss the change, refactor code  _(Neko Ayaka, 2026-03-05)_
+- `4c8c5a499` chore(ci): mv will fail due to file alreay exists when mv is used on Windows  _(Neko Ayaka, 2026-03-05)_
+- `fb8619a64` feat(stage-tamagotchi): popup controls island and better tray with window opts (#1106) [#1106](https://github.com/7n1m4/airi/pull/1106) _(Liet Blue, 2026-03-05)_
+- `a36bd8498` chore(ci): specified artifact configurations  _(Neko Ayaka, 2026-03-05)_
+- `4c9f52f7c` chore(ci): set higher timeout threshold  _(Neko Ayaka, 2026-03-05)_
+- `95c9f881e` feat(stage-*): basic mcp implementation (#1115) [#1115](https://github.com/7n1m4/airi/pull/1115) _(Doji, 2026-03-05)_
+- `efa5a02ca` fix(docs): typo in instructions for Chat window (#1109) [#1109](https://github.com/7n1m4/airi/pull/1109) _(YoungUsing, 2026-03-04)_
+- `ae7306e82` chore: release v0.8.5-beta.4  _(LemonNeko, 2026-03-04)_
+- `4ea58b9e1` fix(stage-pocket): backward navigation gestures (#1112) [#1112](https://github.com/7n1m4/airi/pull/1112) _(LemonNeko, 2026-03-04)_
+- `ec0153621` chore(ci): incorrect passed value of signing org id  _(Neko Ayaka, 2026-03-04)_
+- `b0996d585` feat(server): log api error  _(RainbowBird, 2026-03-04)_
+- `3aca21610` refactor(server): squash drizzle migration files  _(RainbowBird, 2026-03-03)_
+- `208cd4209` chore(ci): extra useless windows signing step  _(Neko Ayaka, 2026-03-04)_
+- `344cd5244` fix(stage-layouts): keep page header visible in settings pages (#1085) [#1085](https://github.com/7n1m4/airi/pull/1085) _(MayoneJY, 2026-03-04)_
+- `4592bd341` fix(stage-pages): add missing mcp settings page to fix white screen (#1103) [#1103](https://github.com/7n1m4/airi/pull/1103) _(Liet Blue, 2026-03-04)_
+- `600331bc1` chore(ci): incorrect windows signing impl  _(Neko Ayaka, 2026-03-04)_
+- `59dee354a` chore(ci): windows signing  _(Neko Ayaka, 2026-03-04)_
+- `d7871ca2e` chore(i18n): update translations (#1084) [#1084](https://github.com/7n1m4/airi/pull/1084) _(github-actions[bot], 2026-03-04)_
+- `15921703b` docs(readme): add related project airi dome keeper  _(LemonNeko, 2026-03-04)_
+- `368909578` feat(tamagotchi): add reset main window position to system tray (#1088) [#1088](https://github.com/7n1m4/airi/pull/1088) _(kiminus, 2026-03-03)_
+- `5f265261c` fix(i18n,stage-layouts): show correct edition in about info  _(Makito, 2026-03-03)_
+- `4660ddbcd` refactor(server): api server url env  _(RainbowBird, 2026-03-03)_
+- `ba6aa8d10` fix(stage-ui): prevent onboard model list overflow under collapse button (#1086) [#1086](https://github.com/7n1m4/airi/pull/1086) _(Chara, 2026-03-03)_
+- `96342bad4` chore(stage-tamagotchi): restore original comments  _(Makito, 2026-03-03)_
+- `0afa1b956` chore(stage-tamagotchi): revert debugging code  _(Makito, 2026-03-03)_
+
+### 🔬 Subsystem Breakdown
+#### Documentation & Scaffolding (`⚪ ignore`) — 548 file(s) (+4386/-12478)
+- `.agents/skills/airi-acting-cue-act-tokens/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-animadex-wizard/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-app-entry-wiring/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-artistry-comfyui-widgets/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-attention-ecology-vision/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-caption-subsystem/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-card-editor-wizard/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-card-manager-hub/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-character-rendering/SKILL.md` *(+8/-8)*
+- `.agents/skills/airi-cloud-relay-infrastructure/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-comfyui-provider-bridge/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-controlstrip-customizer/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-conversational-pacing/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-data-persistence/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-dating-sim-engine/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-desktop-chatbox/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-desktop-lifecycle-power-throttling/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-director-orchestration/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-discord-integration/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-docs-site-maintenance/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-gateway-websocket-protocol/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-gemini-live-api/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-generative-motion-vrma/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-infra-library-references/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-interaction-pipelines/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-ipc-eventa/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-jev-decision-engine/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-live2d-dsl-interpreter/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-llm-dispatch-gateway/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-local-inference-engines/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-mcp-integration/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-chat-sessions/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-echo-chips/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-event-log/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-image-journal/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-lifetime/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-provisioning/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-short-term/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-systems/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-text-journal/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-memory-ui-pages/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-model-customizer/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-model-preview-caching/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-modular-outfits-system/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-onboarding-v2/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-prompt-builder-engine/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-provider-core-registry/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-provider-store-instances/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-provider-ui-pages/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-release-packaging-deploy/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-roadmap-upstream-research/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-rwkv-webgpu-engine/SKILL.md` *(+3/-3)*
+- `.agents/skills/airi-scenes-backgrounds/SKILL.md` *(+2/-2)*
+- `.agents/skills/airi-speech-runtime/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-stage-ui-surfaces/SKILL.md` *(+6/-6)*
+- `.agents/skills/airi-tool-registry-builtin-tools/SKILL.md` *(+1/-1)*
+- `.agents/skills/airi-ui-design-conventions/SKILL.md` *(+4/-4)*
+- `.agents/skills/airi-vrm-vhack-studio/SKILL.md` *(+1/-1)*
+- `.beads/PRIME.md` *(+68/-0)*
+- `.github/CONTRIBUTING.md` *(+1/-1)*
+- `.github/workflows/ci-cross-wan-p2p.yml` *(+1/-1)*
+- `.github/workflows/ci-godot-packaging.yml` *(+129/-0)*
+- `.github/workflows/ci-linux-window-smoke.yml` *(+5/-5)*
+- `.github/workflows/ci-wire-conformance.yml` *(+101/-0)*
+- `.github/workflows/ci.yml` *(+12/-46)*
+- `.github/workflows/deploy-frontends.yml` *(+3/-12)*
+- `.github/workflows/release-flutter-mobile.yml` *(+95/-0)*
+- `.github/workflows/release-linux-desktop.yml` *(+28/-170)*
+- `.github/workflows/release-update-readme-links.yml` *(+0/-43)*
+- `AGENTS.md` *(+9/-83)*
+- `COMPARISONS.md` *(+11/-11)*
+- `PRIVACY.md` *(+11/-11)*
+- `README.md` *(+19/-19)*
+- `apps/flutter/README.md` *(+119/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md` *(+5/-0)*
+- `crates/{airi-llm => anima-llm}/README.md` *(+6/-6)*
+- `crates/{airi-mmd => anima-mmd}/README.md` *(+6/-6)*
+- `crates/{airi-speech => anima-speech}/README.md` *(+3/-3)*
+- `crates/{airi-stt => anima-stt}/README.md` *(+3/-3)*
+- `docs/.vitepress/assets/home-cover-2025-07-23.avif` *(+0/-0)*
+- `docs/.vitepress/assets/home-cover-2025-10-29-bg.avif` *(+0/-0)*
+- `docs/.vitepress/assets/home-cover-2025-10-29.avif` *(+0/-0)*
+- `docs/.vitepress/assets/home-cover-2025-12-24-bg.avif` *(+0/-0)*
+- `docs/.vitepress/assets/home-cover-2025-12-24.avif` *(+0/-0)*
+- `docs/.vitepress/assets/home-patterns-ghost.svg` *(+0/-6)*
+- `docs/.vitepress/assets/home-patterns-lollipop.svg` *(+0/-7)*
+- `docs/.vitepress/components/Banner.vue` *(+0/-37)*
+- `docs/.vitepress/components/BlogPosts.vue` *(+0/-277)*
+- `docs/.vitepress/components/Button.vue` *(+0/-106)*
+- `docs/.vitepress/components/CardLink.vue` *(+0/-36)*
+- `docs/.vitepress/components/Chip.vue` *(+0/-14)*
+- `docs/.vitepress/components/Chronicles.vue` *(+0/-3)*
+- `docs/.vitepress/components/Contributors.vue` *(+0/-57)*
+- `docs/.vitepress/components/DocCarbonAds.vue` *(+0/-82)*
+- `docs/.vitepress/components/DocCommunity.vue` *(+0/-49)*
+- `docs/.vitepress/components/DocFooter.vue` *(+0/-137)*
+- `docs/.vitepress/components/DocFooterLastUpdated.vue` *(+0/-33)*
+- `docs/.vitepress/components/DocOutline.vue` *(+0/-54)*
+- `docs/.vitepress/components/DocOutlineItem.vue` *(+0/-68)*
+- `docs/.vitepress/components/DocSidebar.vue` *(+0/-47)*
+- `docs/.vitepress/components/DocSidebarItem.vue` *(+0/-36)*
+- `docs/.vitepress/components/DocTopbar.vue` *(+0/-172)*
+- `docs/.vitepress/components/DropdownMenu.vue` *(+0/-75)*
+- `docs/.vitepress/components/Home.vue` *(+0/-245)*
+- `docs/.vitepress/components/MotionToggle.vue` *(+0/-34)*
+- `docs/.vitepress/components/Navbar.vue` *(+0/-220)*
+- `docs/.vitepress/components/NavbarLanguage.vue` *(+0/-46)*
+- `docs/.vitepress/components/NavbarLanguageSubMenu.vue` *(+0/-69)*
+- `docs/.vitepress/components/ParallaxCover.vue` *(+0/-109)*
+- `docs/.vitepress/components/ParallaxCoverChristmas20251224.vue` *(+0/-107)*
+- `docs/.vitepress/components/ParallaxCoverHalloween20251029.vue` *(+0/-109)*
+- `docs/.vitepress/components/ReleaseDownloads.vue` *(+0/-147)*
+- `docs/.vitepress/components/ReleasesList.vue` *(+0/-177)*
+- `docs/.vitepress/components/SearchCommandBox.vue` *(+0/-228)*
+- `docs/.vitepress/components/SearchTrigger.vue` *(+0/-66)*
+- `docs/.vitepress/components/Snowfall.vue` *(+0/-156)*
+- `docs/.vitepress/components/Spinner.vue` *(+0/-10)*
+- `docs/.vitepress/components/ThemeToggle.vue` *(+0/-56)*
+- `docs/.vitepress/components/ThemedVideo.vue` *(+0/-107)*
+- `docs/.vitepress/composables/date.ts` *(+0/-17)*
+- `docs/.vitepress/composables/edit-link.ts` *(+0/-21)*
+- `docs/.vitepress/composables/outline.ts` *(+0/-271)*
+- `docs/.vitepress/composables/prev-next.ts` *(+0/-197)*
+- `docs/.vitepress/composables/sidebar.ts` *(+0/-300)*
+- `docs/.vitepress/composables/theme-color.ts` *(+0/-46)*
+- `docs/.vitepress/config.ts` *(+0/-618)*
+- `docs/.vitepress/contributor-names.json` *(+0/-27)*
+- `docs/.vitepress/contributors.ts` *(+0/-52)*
+- `docs/.vitepress/custom/Docs.vue` *(+0/-111)*
+- `docs/.vitepress/custom/Layout.vue` *(+0/-85)*
+- `docs/.vitepress/custom/Showcase.vue` *(+0/-71)*
+- `docs/.vitepress/data/releases.data.ts` *(+0/-148)*
+- `docs/.vitepress/functions/all-documents.data.ts` *(+0/-45)*
+- `docs/.vitepress/functions/blog.data.ts` *(+0/-139)*
+- `docs/.vitepress/functions/chronicles.data.ts` *(+0/-50)*
+- `docs/.vitepress/meta.ts` *(+0/-21)*
+- `docs/.vitepress/modules/posthog.ts` *(+0/-8)*
+- `docs/.vitepress/plugins/vite-frontmatter-assets.ts` *(+0/-182)*
+- `docs/.vitepress/theme/custom-nixie.css` *(+0/-149)*
+- `docs/.vitepress/theme/index.ts` *(+0/-42)*
+- `docs/.vitepress/theme/style.css` *(+0/-184)*
+- `docs/.vitepress/theme/theme-animations.css` *(+0/-9)*
+- `docs/.vitepress/theme/theme-kbd.css` *(+0/-126)*
+- `docs/.vitepress/theme/theme-markdown.css` *(+0/-8)*
+- `docs/.vitepress/theme/theme-media.css` *(+0/-37)*
+- `docs/.vitepress/theme/theme-vitepress.css` *(+0/-155)*
+- `docs/.vitepress/utils/cache.ts` *(+0/-39)*
+- `docs/.vitepress/utils/flatten.ts` *(+0/-8)*
+- `docs/.vitepress/utils/utils.ts` *(+0/-16)*
+- `docs/README.md` *(+35/-28)*
+- `docs/analysis-slint-logic-inventory.md` *(+194/-0)*
+- `docs/arch-gateway-security-hardening.md` *(+2/-2)*
+- `docs/archive/README.md` *(+2/-2)*
+- `docs/archive/architecture-chat-orchestrator-decomposition.md` *(+15/-15)*
+- `docs/archive/handoff-live2d-dsl-phase2.md` *(+2/-2)*
+- `docs/archive/linux-wayland-chat-cpu-spikes.md` *(+1/-1)*
+- `docs/archive/project-hmr-resilience-sol-review.md` *(+2/-2)*
+- `docs/archive/project-mobile-revamp.md` *(+1/-1)*
+- `docs/archive/project-provider-store-phase1-handoff.md` *(+1/-1)*
+- `docs/archive/project-provider-store-phase2-handoff.md` *(+4/-4)*
+- `docs/archive/project-provider-store-phase4-handoff.md` *(+6/-6)*
+- `docs/archive/project-provider-store-phase5-handoff.md` *(+5/-5)*
+- `docs/archive/project-selective-upstream-sync-p1-file-manifest.md` *(+1/-1)*
+- `docs/archive/project-selective-upstream-sync-phase-a-buy-in.md` *(+1/-1)*
+- `docs/archive/project-squat-1622-report.md` *(+1/-1)*
+- `docs/archive/proposal-onboarding-overhaul.md` *(+1/-1)*
+- `docs/content/en/about/privacy.md` *(+1/-1)*
+- `docs/content/en/about/terms.md` *(+2/-2)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-build-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-build-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logo-v2-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logo-v2.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-final.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-v1.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-v2.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-v3.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-v4.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/assets/airi-logos-v5.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.05/index.md` *(+0/-108)*
+- `docs/content/en/blog/DevLog-2025.03.06/assets/live-stream-layout-update.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.06/index.md` *(+0/-96)*
+- `docs/content/en/blog/DevLog-2025.03.10/assets/new-ui-v1-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.10/assets/new-ui-v1.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.10/assets/new-ui-v2.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.10/assets/new-ui-v3-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.10/assets/new-ui-v3.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.10/index.md` *(+0/-117)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/ashley-pitch-test.mp3` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/elevenlabs-api-key.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/elevenlabs.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/histoire-color-slider-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/histoire-color-slider.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/histoire-logo-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/histoire-logo.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/modules-i18n.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/new-ui-v4-speech-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/new-ui-v4-speech.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/settings-i18n.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/steins-gate-gelnana-from-elpsycongrooblog.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/assets/steins-gate-mayori.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.03.20/index.md` *(+0/-189)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/awesome-ai-vtuber-logo-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/character-card-detail.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/character-card.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/memory-decay.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/memory-retrieval.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/more-theme-colors.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/assets/relu-sticker-wow.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.06/index.md` *(+0/-467)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-controler.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-decay.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-driver.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-emotional-model.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-emotional-score.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-emotional-simulator.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/memory-retrieval.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/review-1.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/assets/review-2.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.14/index.md` *(+0/-235)*
+- `docs/content/en/blog/DevLog-2025.04.22/assets/develop-with-cursor.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.22/index.md` *(+0/-71)*
+- `docs/content/en/blog/DevLog-2025.04.28/assets/airi-mcp-arch.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.04.28/index.md` *(+0/-187)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-menu-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-menu-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-settings-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-settings-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-showcase-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/character-card-showcase-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-1.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-2.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/demo-day-hangzhou-3.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/velin-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/velin-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/velin-playground-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/velin-playground-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/assets/webai-examples-demo.MP4` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.05.16/index.md` *(+0/-319)*
+- `docs/content/en/blog/DevLog-2025.06.08/assets/250608-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.06.08/assets/250608-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.06.08/assets/screen.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.06.08/index.md` *(+0/-100)*
+- `docs/content/en/blog/DevLog-2025.07.18/assets/structure-after.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.07.18/assets/structure-before.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.07.18/index.md` *(+0/-85)*
+- `docs/content/en/blog/DevLog-2025.08.01/CharacterMatcher.vue` *(+0/-178)*
+- `docs/content/en/blog/DevLog-2025.08.01/CharacterShowcase.vue` *(+0/-38)*
+- `docs/content/en/blog/DevLog-2025.08.01/GraphemeClusterAssembler.vue` *(+0/-34)*
+- `docs/content/en/blog/DevLog-2025.08.01/GraphemeClusterInspector.vue` *(+0/-107)*
+- `docs/content/en/blog/DevLog-2025.08.01/RollingText.vue` *(+0/-60)*
+- `docs/content/en/blog/DevLog-2025.08.01/assets/cover-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.01/assets/cover-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.01/index.md` *(+0/-148)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-demo-onboarding-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-demo-onboarding-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-demo-vrm-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-demo-vrm-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-docs-blogs-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-docs-blogs-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-packages-i18n-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-packages-i18n-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-ui-level-meter-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-ui-level-meter-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-ui-time-series-chart-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-ui-time-series-chart-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/airi-vrm.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/cover-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/cover-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/assets/relu-sticker-thinks.avif` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.05/index.md` *(+0/-594)*
+- `docs/content/en/blog/DevLog-2025.08.26/assets/factorio-ultralytics-hub-preview.jpg` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.08.26/components/nms-iou.vue` *(+0/-203)*
+- `docs/content/en/blog/DevLog-2025.08.26/index.md` *(+0/-198)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/control-island.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/electron.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/moeru.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/project-airi.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/rust-tts.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/three-mmd.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/assets/velin.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2025.10.20/index.md` *(+0/-97)*
+- `docs/content/en/blog/DevLog-2026.01.01/assets/cover-dark.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2026.01.01/assets/cover-light.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2026.01.01/assets/helldiver-laughing.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2026.01.01/index.md` *(+0/-126)*
+- `docs/content/en/blog/DevLog-2026.02.16/assets/add-button-to-menu.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2026.02.16/assets/some-collected-data.png` *(+0/-0)*
+- `docs/content/en/blog/DevLog-2026.02.16/index.md` *(+0/-86)*
+- `docs/content/en/blog/DreamLog-0x1/assets/airis-screenshot-1.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/banner-dark-1280x640.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/banner-light-1280x640.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/building-a-virtual-machine-inside-image-1.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/dreamlog1-dark.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/dreamlog1-light.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/emosys-logo.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/live2d-inc-hiyori.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/relu-sticker-wow.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/assets/steins-gate-sticker-1.avif` *(+0/-0)*
+- `docs/content/en/blog/DreamLog-0x1/index.md` *(+0/-513)*
+- `docs/content/en/blog/happy-halloween-2025/assets/halloween-airi.avif` *(+0/-0)*
+- `docs/content/en/blog/happy-halloween-2025/index.md` *(+0/-15)*
+- `docs/content/en/blog/index.md` *(+0/-12)*
+- `docs/content/en/blog/merry-christmas-2025/assets/merry-christmas-iru.avif` *(+0/-0)*
+- `docs/content/en/blog/merry-christmas-2025/assets/neuro-sama-happy-birthday-live.avif` *(+0/-0)*
+- `docs/content/en/blog/merry-christmas-2025/index.md` *(+0/-50)*
+- `docs/content/en/docs/chronicles/feature-report.md` *(+20/-20)*
+- `docs/content/en/docs/chronicles/integration-checklist.md` *(+3/-3)*
+- `docs/content/en/docs/chronicles/roadmap.md` *(+4/-4)*
+- `docs/content/en/docs/contributing/design-guidelines/index.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/design-guidelines/tools.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/docs.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/index.md` *(+2/-2)*
+- `docs/content/en/docs/contributing/macos-release-guide.md` *(+15/-15)*
+- `docs/content/en/docs/contributing/services/discord.md` *(+3/-3)*
+- `docs/content/en/docs/contributing/services/satori.md` *(+3/-3)*
+- `docs/content/en/docs/contributing/services/telegram.md` *(+5/-5)*
+- `docs/content/en/docs/contributing/submitting-prs.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/tamagotchi.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/webui.md` *(+1/-1)*
+- `docs/content/en/docs/contributing/windows-release-guide.md` *(+6/-6)*
+- `docs/content/en/docs/manual/ai-producer.md` *(+1/-1)*
+- `docs/content/en/docs/manual/animadex-creator.md` *(+3/-3)*
+- `docs/content/en/docs/manual/captions-and-subtitles.md` *(+3/-3)*
+- `docs/content/en/docs/manual/comfyui.md` *(+11/-11)*
+- `docs/content/en/docs/manual/config/character-card.md` *(+1/-1)*
+- `docs/content/en/docs/manual/config/discord-commands.md` *(+14/-14)*
+- `docs/content/en/docs/manual/config/gateway.md` *(+6/-6)*
+- `docs/content/en/docs/manual/config/index.md` *(+4/-4)*
+- `docs/content/en/docs/manual/config/modules.md` *(+2/-2)*
+- `docs/content/en/docs/manual/config/settings-overview.md` *(+2/-2)*
+- `docs/content/en/docs/manual/config/system-data.md` *(+7/-7)*
+- `docs/content/en/docs/manual/custom-models.md` *(+4/-4)*
+- `docs/content/en/docs/manual/dating-sim.md` *(+2/-2)*
+- `docs/content/en/docs/manual/desktop-controls.md` *(+3/-3)*
+- `docs/content/en/docs/manual/interacting.md` *(+12/-12)*
+- `docs/content/en/docs/manual/mcp-tools.md` *(+13/-13)*
+- `docs/content/en/docs/manual/memory.md` *(+15/-15)*
+- `docs/content/en/docs/manual/motion-and-gestures.md` *(+5/-5)*
+- `docs/content/en/docs/manual/multi-actor-staging.md` *(+3/-3)*
+- `docs/content/en/docs/manual/proactivity.md` *(+10/-10)*
+- `docs/content/en/docs/manual/tamagotchi/index.md` *(+2/-2)*
+- `docs/content/en/docs/manual/vision.md` *(+7/-7)*
+- `docs/content/en/docs/manual/web/index.md` *(+1/-1)*
+- `docs/content/en/docs/overview/index.md` *(+6/-6)*
+- `docs/content/en/docs/overview/other-similar-projects.md` *(+1/-1)*
+- `docs/content/en/docs/overview/versions.md` *(+2/-2)*
+- `docs/content/en/docs/showcase/01-card-system.md` *(+2/-2)*
+- `docs/content/en/docs/showcase/03-model-selector.md` *(+1/-1)*
+- `docs/content/en/docs/showcase/04-live2d-system.md` *(+2/-2)*
+- `docs/content/en/docs/showcase/08-situational-awareness.md` *(+2/-2)*
+- `docs/content/en/docs/showcase/09-artistry.md` *(+1/-1)*
+- `docs/content/en/docs/showcase/10-discord-integration.md` *(+3/-3)*
+- `docs/content/en/docs/showcase/11-onboarding-v3.md` *(+3/-3)*
+- `docs/content/en/docs/showcase/12-settings-hub.md` *(+3/-3)*
+- `docs/content/en/docs/showcase/index.md` *(+1/-1)*
+- `docs/content/en/index.md` *(+1/-1)*
+- `docs/content/ja/about/privacy.md` *(+2/-2)*
+- `docs/content/ja/about/terms.md` *(+2/-2)*
+- `docs/content/ja/blog/DevLog-2025.03.05/index.md` *(+2/-2)*
+- `docs/content/ja/blog/DevLog-2025.03.06/index.md` *(+3/-3)*
+- `docs/content/ja/blog/DevLog-2025.03.10/index.md` *(+2/-2)*
+- `docs/content/ja/blog/DevLog-2025.03.20/index.md` *(+3/-3)*
+- `docs/content/ja/blog/DevLog-2025.04.06/index.md` *(+7/-7)*
+- `docs/content/ja/blog/DevLog-2025.04.14/index.md` *(+5/-5)*
+- `docs/content/ja/blog/DevLog-2025.04.22/index.md` *(+3/-3)*
+- `docs/content/ja/blog/DevLog-2025.04.28/index.md` *(+13/-13)*
+- `docs/content/ja/blog/DevLog-2025.05.16/index.md` *(+9/-9)*
+- `docs/content/ja/blog/DevLog-2025.06.08/index.md` *(+5/-5)*
+- `docs/content/ja/blog/DevLog-2025.07.18/index.md` *(+1/-1)*
+- `docs/content/ja/blog/DevLog-2025.08.01/index.md` *(+6/-6)*
+- `docs/content/ja/blog/DevLog-2025.08.05/index.md` *(+13/-13)*
+- `docs/content/ja/blog/DevLog-2025.08.26/index.md` *(+1/-1)*
+- `docs/content/ja/blog/Devlog-2025.10.20/index.md` *(+4/-4)*
+- `docs/content/ja/blog/DreamLog-0x1/index.md` *(+20/-20)*
+- `docs/content/ja/blog/merry-christmas-2025/index.md` *(+2/-2)*
+- `docs/content/ja/docs/contributing/design-guidelines/index.md` *(+1/-1)*
+- `docs/content/ja/docs/contributing/design-guidelines/tools.md` *(+1/-1)*
+- `docs/content/ja/docs/contributing/docs.md` *(+1/-1)*
+- `docs/content/ja/docs/contributing/index.md` *(+1/-1)*
+- `docs/content/ja/docs/contributing/services/discord.md` *(+3/-3)*
+- `docs/content/ja/docs/contributing/services/satori.md` *(+3/-3)*
+- `docs/content/ja/docs/contributing/services/telegram.md` *(+5/-5)*
+- `docs/content/ja/docs/contributing/tamagotchi.md` *(+1/-1)*
+- `docs/content/ja/docs/contributing/webui.md` *(+1/-1)*
+- `docs/content/ja/docs/manual/config/index.md` *(+3/-3)*
+- `docs/content/ja/docs/manual/tamagotchi/index.md` *(+2/-2)*
+- `docs/content/ja/docs/manual/web/index.md` *(+1/-1)*
+- `docs/content/ja/docs/overview/index.md` *(+7/-7)*
+- `docs/content/ja/docs/overview/other-similar-projects.md` *(+1/-1)*
+- `docs/content/ja/docs/overview/versions.md` *(+2/-2)*
+- `docs/content/ja/index.md` *(+1/-1)*
+- `docs/content/privacy.md` *(+1/-1)*
+- `docs/content/terms-of-use.md` *(+1/-1)*
+- `docs/content/zh-Hans/about/privacy.md` *(+2/-2)*
+- `docs/content/zh-Hans/about/terms.md` *(+2/-2)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.05/index.md` *(+2/-2)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.06/index.md` *(+3/-3)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.10/index.md` *(+2/-2)*
+- `docs/content/zh-Hans/blog/DevLog-2025.03.20/index.md` *(+3/-3)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.06/index.md` *(+7/-7)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.14/index.md` *(+5/-5)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.22/index.md` *(+3/-3)*
+- `docs/content/zh-Hans/blog/DevLog-2025.04.28/index.md` *(+13/-13)*
+- `docs/content/zh-Hans/blog/DevLog-2025.05.16/index.md` *(+9/-9)*
+- `docs/content/zh-Hans/blog/DevLog-2025.06.08/index.md` *(+7/-7)*
+- `docs/content/zh-Hans/blog/DevLog-2025.07.18/index.md` *(+1/-1)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.01/index.md` *(+6/-6)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.05/index.md` *(+13/-13)*
+- `docs/content/zh-Hans/blog/DevLog-2025.08.26/index.md` *(+1/-1)*
+- `docs/content/zh-Hans/blog/DevLog-2026.01.01/index.md` *(+5/-5)*
+- `docs/content/zh-Hans/blog/Devlog-2025.10.20/index.md` *(+4/-4)*
+- `docs/content/zh-Hans/blog/DreamLog-0x1/index.md` *(+19/-19)*
+- `docs/content/zh-Hans/blog/merry-christmas-2025/index.md` *(+2/-2)*
+- `docs/content/zh-Hans/docs/contributing/design-guidelines/index.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/contributing/design-guidelines/tools.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/contributing/docs.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/contributing/index.md` *(+2/-2)*
+- `docs/content/zh-Hans/docs/contributing/services/discord.md` *(+3/-3)*
+- `docs/content/zh-Hans/docs/contributing/services/satori.md` *(+3/-3)*
+- `docs/content/zh-Hans/docs/contributing/services/telegram.md` *(+5/-5)*
+- `docs/content/zh-Hans/docs/contributing/tamagotchi.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/contributing/webui.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/manual/config/index.md` *(+3/-3)*
+- `docs/content/zh-Hans/docs/manual/tamagotchi/index.md` *(+2/-2)*
+- `docs/content/zh-Hans/docs/manual/web/index.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/overview/index.md` *(+7/-7)*
+- `docs/content/zh-Hans/docs/overview/other-similar-projects.md` *(+1/-1)*
+- `docs/content/zh-Hans/docs/overview/versions.md` *(+2/-2)*
+- `docs/content/zh-Hans/index.md` *(+1/-1)*
+- `docs/contributing/mobile-release-guide.md` *(+32/-0)*
+- `docs/daemon-boot-verification.md` *(+27/-0)*
+- `docs/daemon-client-connection.md` *(+108/-0)*
+- `docs/decision-audit-archive-retention.md` *(+52/-0)*
+- `docs/decision-bridge-scope.md` *(+29/-0)*
+- `docs/decision-client-bindings.md` *(+98/-0)*
+- `docs/decision-flutter-godot-mobile-coexistence.md` *(+34/-0)*
+- `docs/decision-ios-on-device-inference.md` *(+30/-0)*
+- `docs/decision-mobile-distribution-and-code-signing.md` *(+33/-0)*
+- `docs/delivery/AIRI-customer-deployment-guide.zh-CN.md` *(+4/-4)*
+- `docs/design-airi-card.md` *(+3/-3)*
+- `docs/design-capability-packs.md` *(+1/-1)*
+- `docs/design-chat-stop-generation.md` *(+5/-5)*
+- `docs/design-chatbox-magic-wand-flow.md` *(+2/-2)*
+- `docs/design-cloud-relay.md` *(+2/-2)*
+- `docs/design-coordinated-startup-splash.md` *(+1/-1)*
+- `docs/design-daemon-ca-distribution.md` *(+75/-0)*
+- `docs/design-daemon-client.md` *(+5/-5)*
+- `docs/design-daemon-core-rpc.md` *(+13/-10)*
+- `docs/design-daemon-event-lanes.md` *(+47/-0)*
+- `docs/design-daemon-gateway.md` *(+10/-12)*
+- `docs/design-daemon-process-lifecycle.md` *(+224/-0)*
+- `docs/design-daemon-provider-rpc.md` *(+289/-0)*
+- `docs/design-desktop-ambient-lighting.md` *(+4/-4)*
+- `docs/design-desktop-update-checker.md` *(+3/-3)*
+- `docs/design-discord-control-plane.md` *(+2/-2)*
+- `docs/design-electrobun-port.md` *(+29/-13)*
+- `docs/design-fix-actor-stage-desync.md` *(+1/-1)*
+- `docs/design-flutter-a11y-i18n-parity.md` *(+34/-0)*
+- `docs/design-flutter-godot-pivot.md` *(+433/-0)*
+- `docs/design-flux-grid-slice-image-generation.md` *(+1/-1)*
+- `docs/design-free-ai-catalog-and-resilient-fallback.md` *(+6/-6)*
+- `docs/design-global-fallbacks-and-default-faculties.md` *(+3/-3)*
+- `docs/design-godot-emotion-expression-mapping.md` *(+75/-0)*
+- `docs/design-head-tethered-captions.md` *(+3/-3)*
+- `docs/design-ios-core-ai-native-inference.md` *(+5/-5)*
+- `docs/design-live2d-multimoc-changecos.md` *(+1/-1)*
+- `docs/design-local-whisper-stt.md` *(+3/-3)*
+- `docs/design-mind-map.md` *(+2/-2)*
+- `docs/design-plugin-architecture.md` *(+8/-8)*
+- `docs/design-rwkv-persona-foundry-and-state-cartridges.md` *(+1/-1)*
+- `docs/design-semantic-search-browser-native.md` *(+1/-1)*
+- `docs/design-stage-ui-context-bridge-control-island.md` *(+1/-1)*
+- `docs/design-telegram-integration.md` *(+3/-3)*
+- `docs/design-web-stage-pages-deployment.md` *(+3/-3)*
+- `docs/feature-parity-checklist.md` *(+58/-0)*
+- `docs/mapping-ts-emotion-to-godot.md` *(+31/-0)*
+- `docs/mode-selection-matrix.md` *(+45/-0)*
+- `docs/nan0/design-nan0-cognition-runtime.md` *(+7/-7)*
+- `docs/nan0/nan0-full-integration-matrix.md` *(+3/-3)*
+- `docs/nan0/nan0-runtime-validation.md` *(+6/-6)*
+- `docs/nan0/nan0-system1-semantic-search-bridge-and-peer-review-resolution.md` *(+5/-5)*
+- `docs/netlify.toml` *(+1/-1)*
+- `docs/package.json` *(+0/-63)*
+- `docs/port-manifest/i18n-keys.md` *(+1/-1)*
+- `docs/port-manifest/ipc-channels.md` *(+3/-1)*
+- `docs/project-artistry-porting-report.md` *(+1/-1)*
+- `docs/project-audit-cloudsync.md` *(+2/-2)*
+- `docs/project-codex-provider-restructuring-plan.md` *(+1/-1)*
+- `docs/project-generic-cloudflare-framework-plan.md` *(+3/-3)*
+- `docs/project-hmr-resilience-architecture.md` *(+2/-2)*
+- `docs/project-onboarding-modernize.md` *(+1/-1)*
+- `docs/project-provider-store-restructuring-plan.md` *(+1/-1)*
+- `docs/project-specialized-skills.md` *(+6/-6)*
+- `docs/project-standalone-live2d-engine-plan.md` *(+9/-9)*
+- `docs/project-testing-parity.md` *(+7/-7)*
+- `docs/proposal-built-in-llm-webgpu.md` *(+2/-2)*
+- `docs/proposal-conversational-pacing-thinking-fillers.md` *(+2/-2)*
+- `docs/proposal-core-agent-revamp.md` *(+2/-2)*
+- `docs/proposal-fork-explorer-harvest-scanner.md` *(+1/-1)*
+- `docs/proposal-gaming-show-harness-copilot.md` *(+1/-1)*
+- `docs/proposal-global-user-profile.md` *(+1/-1)*
+- `docs/proposal-jev-integration.md` *(+2/-2)*
+- `docs/proposal-local-inference-edge0-minicpm.md` *(+1/-1)*
+- `docs/proposal-ninja-swap-interceptor.md` *(+3/-3)*
+- `docs/proposal-plugin-ecosystem-and-community-registry.md` *(+4/-4)*
+- `docs/proposal-twitch-plugin.md` *(+4/-4)*
+- `docs/proposal-unified-rust-native-app.md` *(+4/-4)*
+- `docs/rehearsal-systemd-lan-wss.md` *(+115/-0)*
+- `docs/research-emotion-mapping-reference.md` *(+227/-0)*
+- `docs/research-godot-renderer-spike.md` *(+172/-0)*
+- `docs/research-mmd-issues-and-regressions.md` *(+3/-3)*
+- `docs/rosetta-stone.md` *(+10/-10)*
+- `docs/superpowers/plans/2026-07-10-character-first-web-performance.md` *(+37/-37)*
+- `docs/superpowers/plans/2026-07-10-web-onboarding-login-entry.md` *(+11/-11)*
+- `docs/superpowers/plans/2026-07-11-admin-upstream-model-discovery.md` *(+3/-3)*
+- `docs/superpowers/plans/2026-07-11-header-avatar-flux-menu-localization.md` *(+5/-5)*
+- `docs/superpowers/plans/2026-07-11-returning-user-auth-redirect.md` *(+9/-9)*
+- `docs/superpowers/plans/2026-07-12-web-voice-input-device-refresh.md` *(+3/-3)*
+- `docs/superpowers/plans/2026-07-13-web-interface-localization.md` *(+23/-23)*
+- `docs/uno.config.ts` *(+1/-1)*
+- `godot/README.md` *(+177/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/README.md` *(+3/-3)*
+- `integrations/vscode/{airi-plugin-vscode => anima-plugin-vscode}/README.md` *(+1/-1)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/LICENSE` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/README.md` *(+0/-0)*
+- `packages/ccc/README.md` *(+1/-1)*
+- `packages/electron-eventa/README.md` *(+3/-3)*
+- `packages/electron-vueuse/README.md` *(+5/-5)*
+- `packages/mathjson/README.md` *(+3/-3)*
+- `packages/model-driver-magic-live2d/README.md` *(+2/-2)*
+- `packages/model-driver-mediapipe/README.md` *(+1/-1)*
+- `packages/motion-driver-magic/README.md` *(+3/-3)*
+- `packages/nan0-runtime/ARCHITECTURE-SYSTEM1-UPGRADE.md` *(+2/-2)*
+- `packages/nan0-runtime/README.md` *(+4/-4)*
+- `packages/plugin-protocol/README.md` *(+3/-3)*
+- `packages/plugin-sdk/README.md` *(+1/-1)*
+- `packages/server-sdk/README.md` *(+6/-6)*
+- `packages/server-shared/README.md` *(+6/-6)*
+- `packages/speech-transformer-chem/README.md` *(+7/-7)*
+- `packages/speech-transformer-math/README.md` *(+6/-6)*
+- `packages/stage-ui-spine/README.md` *(+3/-3)*
+- `packages/stage-ui/README.md` *(+1/-1)*
+- `packages/vite-plugin-warpdrive/README.md` *(+3/-3)*
+- `packaging/README.md` *(+27/-139)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/README.md` *(+1/-1)*
+- `release-notes.md` *(+5/-5)*
+- `scripts/tests/live2d-dsl-harness/README.md` *(+1/-1)*
+- `third-party/spine-runtimes/VERSIONS.md` *(+3/-3)*
+
+#### Telemetry & Analytics (`⚪ ignore / rejected in fork`) — 3 file(s) (+4/-4)
+- `.agents/skills/airi-proactivity-sensory-telemetry/SKILL.md` *(+1/-1)*
+- `packages/stage-ui/src/stores/proactivity-telemetry.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/proactivity-telemetry.ts` *(+2/-2)*
+
+#### Other / Uncategorized (`🔍 inspect`) — 903 file(s) (+20190/-28137)
+- `.gitignore` *(+2/-2)*
+- `.npmrc` *(+1/-1)*
+- `.vscode/launch.json` *(+4/-4)*
+- `Cargo.lock` *(+310/-4882)*
+- `Cargo.toml` *(+18/-22)*
+- `apps/component-calling/netlify.toml` *(+1/-1)*
+- `apps/component-calling/src/App.vue` *(+1/-1)*
+- `apps/component-calling/src/pages/index.vue` *(+1/-1)*
+- `apps/component-calling/uno.config.ts` *(+1/-1)*
+- `apps/flutter/.gitignore` *(+5/-0)*
+- `apps/flutter/.metadata` *(+33/-0)*
+- `apps/flutter/analysis_options.yaml` *(+15/-0)*
+- `apps/flutter/android/.gitignore` *(+14/-0)*
+- `apps/flutter/android/anima_control_android.iml` *(+29/-0)*
+- `apps/flutter/android/app/build.gradle.kts` *(+44/-0)*
+- `apps/flutter/android/app/src/debug/AndroidManifest.xml` *(+7/-0)*
+- `apps/flutter/android/app/src/main/AndroidManifest.xml` *(+45/-0)*
+- `apps/flutter/android/app/src/main/kotlin/com/example/anima_control/MainActivity.kt` *(+5/-0)*
+- `apps/flutter/android/app/src/main/res/drawable-v21/launch_background.xml` *(+12/-0)*
+- `apps/flutter/android/app/src/main/res/drawable/launch_background.xml` *(+12/-0)*
+- `apps/flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher.png` *(+0/-0)*
+- `apps/flutter/android/app/src/main/res/mipmap-mdpi/ic_launcher.png` *(+0/-0)*
+- `apps/flutter/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png` *(+0/-0)*
+- `apps/flutter/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png` *(+0/-0)*
+- `apps/flutter/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png` *(+0/-0)*
+- `apps/flutter/android/app/src/main/res/values-night/styles.xml` *(+18/-0)*
+- `apps/flutter/android/app/src/main/res/values/styles.xml` *(+18/-0)*
+- `apps/flutter/android/app/src/profile/AndroidManifest.xml` *(+7/-0)*
+- `apps/flutter/android/build.gradle.kts` *(+24/-0)*
+- `apps/flutter/android/gradle.properties` *(+2/-0)*
+- `apps/flutter/android/gradle/wrapper/gradle-wrapper.properties` *(+5/-0)*
+- `apps/flutter/android/settings.gradle.kts` *(+26/-0)*
+- `apps/flutter/anima_control.iml` *(+17/-0)*
+- `apps/flutter/ios/.gitignore` *(+34/-0)*
+- `apps/flutter/ios/Flutter/AppFrameworkInfo.plist` *(+26/-0)*
+- `apps/flutter/ios/Flutter/Debug.xcconfig` *(+1/-0)*
+- `apps/flutter/ios/Flutter/Release.xcconfig` *(+1/-0)*
+- `apps/flutter/ios/Runner.xcodeproj/project.pbxproj` *(+616/-0)*
+- `apps/flutter/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata` *(+7/-0)*
+- `apps/flutter/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` *(+8/-0)*
+- `apps/flutter/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings` *(+8/-0)*
+- `apps/flutter/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme` *(+101/-0)*
+- `apps/flutter/ios/Runner.xcworkspace/contents.xcworkspacedata` *(+7/-0)*
+- `apps/flutter/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` *(+8/-0)*
+- `apps/flutter/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings` *(+8/-0)*
+- `apps/flutter/ios/Runner/AppDelegate.swift` *(+13/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json` *(+122/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json` *(+23/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png` *(+0/-0)*
+- `apps/flutter/ios/Runner/Base.lproj/LaunchScreen.storyboard` *(+37/-0)*
+- `apps/flutter/ios/Runner/Base.lproj/Main.storyboard` *(+26/-0)*
+- `apps/flutter/ios/Runner/Info.plist` *(+49/-0)*
+- `apps/flutter/ios/Runner/Runner-Bridging-Header.h` *(+1/-0)*
+- `apps/flutter/ios/RunnerTests/RunnerTests.swift` *(+12/-0)*
+- `apps/flutter/l10n.yaml` *(+3/-0)*
+- `apps/flutter/lib/app.dart` *(+32/-0)*
+- `apps/flutter/lib/connection/connection_settings.dart` *(+136/-0)*
+- `apps/flutter/lib/connection/connection_settings_screen.dart` *(+211/-0)*
+- `apps/flutter/lib/daemon_client/daemon_client.dart` *(+689/-0)*
+- `apps/flutter/lib/daemon_client/direct_websocket_transport.dart` *(+90/-0)*
+- `apps/flutter/lib/daemon_client/protocol.dart` *(+168/-0)*
+- `apps/flutter/lib/daemon_client/reconnect_policy.dart` *(+37/-0)*
+- `apps/flutter/lib/daemon_client/rpc.dart` *(+122/-0)*
+- `apps/flutter/lib/daemon_client/transport.dart` *(+33/-0)*
+- `apps/flutter/lib/features/about/about_screen.dart` *(+48/-0)*
+- `apps/flutter/lib/features/cards/cards_screen.dart` *(+106/-0)*
+- `apps/flutter/lib/features/chat/chat_screen.dart` *(+287/-0)*
+- `apps/flutter/lib/features/connections/connections_screen.dart` *(+57/-0)*
+- `apps/flutter/lib/features/home/home_screen.dart` *(+102/-0)*
+- `apps/flutter/lib/features/memory/memory_screen.dart` *(+179/-0)*
+- `apps/flutter/lib/features/providers/providers_screen.dart` *(+83/-0)*
+- `apps/flutter/lib/features/sessions/sessions_screen.dart` *(+127/-0)*
+- `apps/flutter/lib/features/settings/settings_screen.dart` *(+201/-0)*
+- `apps/flutter/lib/l10n/app_en.arb` *(+17/-0)*
+- `apps/flutter/lib/l10n/app_localizations.dart` *(+211/-0)*
+- `apps/flutter/lib/l10n/app_localizations_en.dart` *(+52/-0)*
+- `apps/flutter/lib/main.dart` *(+12/-0)*
+- `apps/flutter/lib/navigation/navigation_shell.dart` *(+82/-0)*
+- `apps/flutter/lib/theme/app_theme.dart` *(+28/-0)*
+- `apps/flutter/lib/ui/status_bits.dart` *(+64/-0)*
+- `apps/flutter/pubspec.lock` *(+258/-0)*
+- `apps/flutter/pubspec.yaml` *(+26/-0)*
+- `apps/flutter/test/chat_screen_smoke_test.dart` *(+134/-0)*
+- `apps/flutter/test/connection_settings_test.dart` *(+80/-0)*
+- `apps/flutter/test/daemon_client_test.dart` *(+615/-0)*
+- `apps/flutter/test/golden_fixtures_test.dart` *(+205/-0)*
+- `apps/flutter/test/protocol_test.dart` *(+64/-0)*
+- `apps/flutter/test/reconnect_policy_test.dart` *(+29/-0)*
+- `apps/flutter/test/rpc_envelope_test.dart` *(+102/-0)*
+- `apps/flutter/test/settings_screen_test.dart` *(+97/-0)*
+- `apps/flutter/test/support/fakes.dart` *(+150/-0)*
+- `apps/server/Dockerfile` *(+2/-2)*
+- `apps/server/production/railway/Dockerfile` *(+2/-2)*
+- `apps/server/railway.toml` *(+1/-1)*
+- `apps/server/src/api/__test__/chats.schema.test.ts` *(+33/-0)*
+- `apps/server/src/api/chats.schema.ts` *(+6/-1)*
+- `apps/server/src/libs/__test__/auth.test.ts` *(+19/-0)*
+- `apps/server/src/libs/__test__/env.test.ts` *(+26/-0)*
+- `apps/server/src/libs/auth.ts` *(+29/-15)*
+- `apps/server/src/libs/db.ts` *(+2/-2)*
+- `apps/server/src/libs/env.ts` *(+6/-4)*
+- `apps/server/src/middlewares/require-origin.ts` *(+4/-5)*
+- `apps/server/src/routes/__test__/characters.test.ts` *(+25/-0)*
+- `apps/server/src/routes/__test__/json-body.test.ts` *(+51/-0)*
+- `apps/server/src/routes/__test__/providers.test.ts` *(+39/-0)*
+- `apps/server/src/routes/characters.ts` *(+3/-2)*
+- `apps/server/src/routes/chats.ts` *(+2/-1)*
+- `apps/server/src/routes/gdrive.ts` *(+5/-2)*
+- `apps/server/src/routes/providers.ts` *(+11/-3)*
+- `apps/server/src/schemas/accounts.ts` *(+4/-1)*
+- `apps/server/src/schemas/auth.ts` *(+0/-93)*
+- `apps/server/src/services/__test__/chats.test.ts` *(+33/-0)*
+- `apps/server/src/services/__test__/providers.test.ts` *(+14/-1)*
+- `apps/server/src/services/characters.ts` *(+13/-1)*
+- `apps/server/src/services/chats.ts` *(+6/-2)*
+- `apps/server/src/services/gdrive.ts` *(+3/-0)*
+- `apps/server/src/services/providers.ts` *(+26/-47)*
+- `apps/server/src/utils/json.ts` *(+14/-0)*
+- `crates/airi-a11y/Cargo.toml` *(+0/-10)*
+- `crates/airi-channel/src/wire.rs` *(+0/-491)*
+- `crates/airi-daemon/Cargo.toml` *(+0/-29)*
+- `crates/airi-daemon/src/core.rs` *(+0/-149)*
+- `crates/airi-daemon/src/gateway.rs` *(+0/-938)*
+- `crates/airi-daemon/tests/ownership.rs` *(+0/-72)*
+- `crates/airi-laya/Cargo.toml` *(+0/-28)*
+- `crates/airi-laya/src/error.rs` *(+0/-148)*
+- `crates/airi-laya/src/lib.rs` *(+0/-84)*
+- `crates/airi-laya/src/model.rs` *(+0/-652)*
+- `crates/airi-laya/src/question.rs` *(+0/-629)*
+- `crates/airi-laya/src/tokenizer.rs` *(+0/-101)*
+- `crates/airi-slint/Cargo.toml` *(+0/-48)*
+- `crates/airi-slint/build.rs` *(+0/-13)*
+- `crates/airi-slint/src/bridges/acp.rs` *(+0/-847)*
+- `crates/airi-slint/src/bridges/capture.rs` *(+0/-1314)*
+- `crates/airi-slint/src/bridges/cards.rs` *(+0/-464)*
+- `crates/airi-slint/src/bridges/chat.rs` *(+0/-2032)*
+- `crates/airi-slint/src/bridges/daemon.rs` *(+0/-1495)*
+- `crates/airi-slint/src/bridges/data.rs` *(+0/-253)*
+- `crates/airi-slint/src/bridges/desktop.rs` *(+0/-477)*
+- `crates/airi-slint/src/bridges/discord.rs` *(+0/-497)*
+- `crates/airi-slint/src/bridges/discord_gateway.rs` *(+0/-875)*
+- `crates/airi-slint/src/bridges/hearing.rs` *(+0/-342)*
+- `crates/airi-slint/src/bridges/i18n.rs` *(+0/-73)*
+- `crates/airi-slint/src/bridges/mcp.rs` *(+0/-853)*
+- `crates/airi-slint/src/bridges/memory.rs` *(+0/-643)*
+- `crates/airi-slint/src/bridges/mmd.rs` *(+0/-351)*
+- `crates/airi-slint/src/bridges/mod.rs` *(+0/-154)*
+- `crates/airi-slint/src/bridges/providers.rs` *(+0/-712)*
+- `crates/airi-slint/src/bridges/settings_chat.rs` *(+0/-155)*
+- `crates/airi-slint/src/bridges/settings_general.rs` *(+0/-135)*
+- `crates/airi-slint/src/bridges/settings_sections.rs` *(+0/-604)*
+- `crates/airi-slint/src/bridges/settings_stage.rs` *(+0/-418)*
+- `crates/airi-slint/src/bridges/settings_tests.rs` *(+0/-589)*
+- `crates/airi-slint/src/bridges/shell.rs` *(+0/-42)*
+- `crates/airi-slint/src/bridges/speech.rs` *(+0/-603)*
+- `crates/airi-slint/src/bridges/spine.rs` *(+0/-129)*
+- `crates/airi-slint/src/bridges/stage.rs` *(+0/-459)*
+- `crates/airi-slint/src/bridges/sync.rs` *(+0/-521)*
+- `crates/airi-slint/src/bridges/theme.rs` *(+0/-89)*
+- `crates/airi-slint/src/bridges/update.rs` *(+0/-83)*
+- `crates/airi-slint/src/bridges/windows.rs` *(+0/-84)*
+- `crates/airi-slint/src/daemon_mode.rs` *(+0/-124)*
+- `crates/airi-slint/src/lib.rs` *(+0/-11)*
+- `crates/airi-slint/src/main.rs` *(+0/-334)*
+- `crates/airi-slint/src/spine_render.rs` *(+0/-372)*
+- `crates/airi-slint/src/spine_rt.rs` *(+0/-239)*
+- `crates/airi-slint/src/ui/I18n.slint` *(+0/-23)*
+- `crates/airi-slint/src/ui/SpineStage.slint` *(+0/-35)*
+- `crates/airi-slint/src/ui/Theme.slint` *(+0/-43)*
+- `crates/airi-slint/src/ui/bootstrap.slint` *(+0/-54)*
+- `crates/airi-slint/src/ui/components/ABadge.slint` *(+0/-36)*
+- `crates/airi-slint/src/ui/components/AButton.slint` *(+0/-64)*
+- `crates/airi-slint/src/ui/components/ACard.slint` *(+0/-24)*
+- `crates/airi-slint/src/ui/components/AEmptyState.slint` *(+0/-48)*
+- `crates/airi-slint/src/ui/components/AInputNumber.slint` *(+0/-96)*
+- `crates/airi-slint/src/ui/components/AListItem.slint` *(+0/-64)*
+- `crates/airi-slint/src/ui/components/AModal.slint` *(+0/-65)*
+- `crates/airi-slint/src/ui/components/AProgress.slint` *(+0/-27)*
+- `crates/airi-slint/src/ui/components/ASelect.slint` *(+0/-91)*
+- `crates/airi-slint/src/ui/components/ASeparator.slint` *(+0/-15)*
+- `crates/airi-slint/src/ui/components/ASlider.slint` *(+0/-57)*
+- `crates/airi-slint/src/ui/components/ASwitch.slint` *(+0/-55)*
+- `crates/airi-slint/src/ui/components/ATextArea.slint` *(+0/-49)*
+- `crates/airi-slint/src/ui/components/ATextField.slint` *(+0/-51)*
+- `crates/airi-slint/src/ui/components/AToggleGroup.slint` *(+0/-28)*
+- `crates/airi-slint/src/ui/components/ATooltip.slint` *(+0/-29)*
+- `crates/airi-slint/src/ui/main.slint` *(+0/-37)*
+- `crates/airi-slint/src/ui/shell/AboutWindow.slint` *(+0/-164)*
+- `crates/airi-slint/src/ui/shell/ChatWindow.slint` *(+0/-216)*
+- `crates/airi-slint/src/ui/shell/MainShell.slint` *(+0/-189)*
+- `crates/airi-slint/src/ui/shell/SettingsWindow.slint` *(+0/-113)*
+- `crates/airi-slint/src/ui/shell/Splash.slint` *(+0/-79)*
+- `crates/airi-slint/test-models/synthetic/skeleton.json` *(+0/-108)*
+- `crates/airi-slint/test-models/synthetic/synthetic.atlas` *(+0/-7)*
+- `crates/airi-slint/test-models/synthetic/synthetic.png` *(+0/-0)*
+- `crates/airi-slint/test-models/synthetic/synthetic.zip` *(+0/-0)*
+- `crates/anima-a11y/Cargo.toml` *(+10/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/client.rs` *(+0/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/digest.rs` *(+0/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/discover.rs` *(+0/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/focus.rs` *(+0/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-a11y => anima-a11y}/src/redact.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-acp => anima-acp}/src/client.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/src/error.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/src/jsonrpc.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/src/permission.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/src/types.rs` *(+0/-0)*
+- `crates/{airi-acp => anima-acp}/tests/stdio_mock.rs` *(+8/-8)*
+- `crates/{airi-channel => anima-channel}/Cargo.toml` *(+2/-2)*
+- `crates/anima-channel/conformance-tests/ConformanceTests.csproj` *(+34/-0)*
+- `crates/anima-channel/conformance-tests/GoldenFixtureConformanceTests.cs` *(+194/-0)*
+- `crates/anima-channel/examples/export-golden-fixtures.rs` *(+372/-0)*
+- `crates/{airi-channel => anima-channel}/examples/export-wire-types.rs` *(+28/-10)*
+- `crates/anima-channel/fixtures/golden/core_status.reply.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.emotion_tag.emotion.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/event.emotion_tag.motion_no_duration.json` *(+12/-0)*
+- `crates/anima-channel/fixtures/golden/event.emotion_tag.vfx.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/event.lip_sync_rms.basic.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.lip_sync_rms.peak.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.lip_sync_rms.silence.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.presence_changed.offline.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.presence_changed.online.json` *(+10/-0)*
+- `crates/anima-channel/fixtures/golden/event.status_changed.healthy.json` *(+11/-0)*
+- `crates/anima-channel/fixtures/golden/event.status_changed.unhealthy.json` *(+11/-0)*
+- `crates/anima-channel/fixtures/golden/event.token_delta.final.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/event.token_delta.partial.json` *(+13/-0)*
+- `crates/anima-channel/fixtures/golden/event_subscribe.reply.json` *(+9/-0)*
+- `crates/anima-channel/fixtures/golden/gateway_auth.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/gateway_config.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/heartbeat.ping.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/heartbeat.pong.json` *(+5/-0)*
+- `crates/anima-channel/fixtures/golden/providers_list.reply.json` *(+12/-0)*
+- `crates/anima-channel/fixtures/golden/rpc.error.invalid_token.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/runtime_ping.reply.json` *(+5/-0)*
+- `crates/anima-channel/fixtures/golden/runtime_status.reply.json` *(+7/-0)*
+- `crates/anima-channel/fixtures/golden/settings_get.reply.json` *(+4/-0)*
+- `crates/anima-channel/fixtures/golden/settings_set.reply.json` *(+3/-0)*
+- `crates/anima-channel/fixtures/golden/vault_status.reply.json` *(+23/-0)*
+- `crates/{airi-channel => anima-channel}/src/audit.rs` *(+2/-1)*
+- `crates/{airi-channel => anima-channel}/src/base64.rs` *(+0/-0)*
+- `crates/{airi-channel => anima-channel}/src/certs.rs` *(+0/-0)*
+- `crates/{airi-channel => anima-channel}/src/client.rs` *(+158/-3)*
+- `crates/{airi-channel => anima-channel}/src/config.rs` *(+10/-7)*
+- `crates/{airi-channel => anima-channel}/src/control.rs` *(+12/-2)*
+- `crates/{airi-channel => anima-channel}/src/dispatch.rs` *(+172/-3)*
+- `crates/anima-channel/src/event_bus.rs` *(+446/-0)*
+- `crates/{airi-channel => anima-channel}/src/lib.rs` *(+17/-5)*
+- `crates/{airi-channel => anima-channel}/src/server.rs` *(+69/-12)*
+- `crates/{airi-channel => anima-channel}/src/session.rs` *(+119/-3)*
+- `crates/{airi-channel => anima-channel}/src/sha1.rs` *(+0/-0)*
+- `crates/{airi-channel => anima-channel}/src/uuid.rs` *(+0/-0)*
+- `crates/anima-channel/src/wire.rs` *(+1480/-0)*
+- `crates/{airi-channel => anima-channel}/src/ws.rs` *(+0/-0)*
+- `crates/{airi-channel => anima-channel}/tests/channel_server.rs` *(+22/-13)*
+- `crates/{airi-channel => anima-channel}/tests/client_gateway.rs` *(+102/-7)*
+- `crates/anima-channel/tests/golden_fixtures.rs` *(+217/-0)*
+- `crates/anima-channel/tests/golden_transcript.rs` *(+74/-0)*
+- `crates/{airi-core => anima-core}/Cargo.toml` *(+6/-6)*
+- `crates/{airi-core => anima-core}/src/cards.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/chat.rs` *(+44/-25)*
+- `crates/{airi-core => anima-core}/src/crashlog.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/lib.rs` *(+30/-11)*
+- `crates/{airi-core => anima-core}/src/memory/embedding.rs` *(+1/-1)*
+- `crates/{airi-core => anima-core}/src/memory/journal.rs` *(+1/-1)*
+- `crates/{airi-core => anima-core}/src/memory/mod.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/memory/retrieval.rs` *(+34/-10)*
+- `crates/{airi-core => anima-core}/src/memory/short_term.rs` *(+11/-11)*
+- `crates/{airi-core => anima-core}/src/providers.rs` *(+4/-4)*
+- `crates/{airi-core => anima-core}/src/sessions.rs` *(+3/-3)*
+- `crates/{airi-core => anima-core}/src/settings.rs` *(+1/-1)*
+- `crates/{airi-core => anima-core}/src/single_instance.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/update.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/util.rs` *(+0/-0)*
+- `crates/{airi-core => anima-core}/src/vault.rs` *(+19/-19)*
+- `crates/anima-daemon/Cargo.toml` *(+35/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/audit.rs` *(+40/-3)*
+- `crates/{airi-daemon => anima-daemon}/src/control.rs` *(+83/-10)*
+- `crates/anima-daemon/src/core.rs` *(+639/-0)*
+- `crates/anima-daemon/src/events.rs` *(+628/-0)*
+- `crates/anima-daemon/src/gateway.rs` *(+2667/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/main.rs` *(+36/-11)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/logind.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/mod.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/mpris.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/network.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/screensaver.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/systemd1.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/observe/upower.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/redact.rs` *(+26/-3)*
+- `crates/{airi-daemon => anima-daemon}/src/ring.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/screen.rs` *(+6/-6)*
+- `crates/{airi-daemon => anima-daemon}/src/state.rs` *(+0/-0)*
+- `crates/{airi-daemon => anima-daemon}/src/wake_facts.rs` *(+0/-0)*
+- `crates/anima-daemon/tests/golden_chat.rs` *(+30/-0)*
+- `crates/anima-daemon/tests/ownership.rs` *(+252/-0)*
+- `crates/{airi-discord => anima-discord}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-discord => anima-discord}/src/client.rs` *(+0/-0)*
+- `crates/{airi-discord => anima-discord}/src/error.rs` *(+0/-0)*
+- `crates/{airi-discord => anima-discord}/src/gateway.rs` *(+1/-1)*
+- `crates/{airi-discord => anima-discord}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-discord => anima-discord}/src/types.rs` *(+0/-0)*
+- `crates/{airi-discord => anima-discord}/tests/gateway.rs` *(+1/-1)*
+- `crates/{airi-discord => anima-discord}/tests/rest.rs` *(+1/-1)*
+- `crates/{airi-i18n => anima-i18n}/Cargo.toml` *(+1/-1)*
+- `crates/{airi-i18n => anima-i18n}/build.rs` *(+0/-0)*
+- `crates/{airi-i18n => anima-i18n}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/Cargo.toml` *(+1/-1)*
+- `crates/{airi-llm => anima-llm}/src/client_anthropic.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/client_gemini.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/client_openai.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/client_stub.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/common.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/registry.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/sse.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/stream.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/src/types.rs` *(+0/-0)*
+- `crates/{airi-llm => anima-llm}/tests/mock_provider.rs` *(+4/-4)*
+- `crates/{airi-local-llm => anima-local-llm}/Cargo.toml` *(+3/-3)*
+- `crates/{airi-local-llm => anima-local-llm}/src/lib.rs` *(+4/-4)*
+- `crates/{airi-local-llm => anima-local-llm}/src/prompt.rs` *(+2/-2)*
+- `crates/{airi-local-llm => anima-local-llm}/src/stop.rs` *(+0/-0)*
+- `crates/{airi-local-llm => anima-local-llm}/src/utf8.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-mcp => anima-mcp}/src/client.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/error.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/http.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/jsonrpc.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/registry.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/sse.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/src/types.rs` *(+0/-0)*
+- `crates/{airi-mcp => anima-mcp}/tests/http_auth.rs` *(+1/-1)*
+- `crates/{airi-mcp => anima-mcp}/tests/http_mock.rs` *(+1/-1)*
+- `crates/{airi-mcp => anima-mcp}/tests/registry_mock.rs` *(+1/-1)*
+- `crates/{airi-mcp => anima-mcp}/tests/stdio_mock.rs` *(+1/-1)*
+- `crates/{airi-mmd => anima-mmd}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-mmd => anima-mmd}/src/cursor.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/src/error.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/src/lib.rs` *(+2/-2)*
+- `crates/{airi-mmd => anima-mmd}/src/model.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/src/pmx.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/src/rest_pose.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/src/vmd.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/tests/common/mod.rs` *(+0/-0)*
+- `crates/{airi-mmd => anima-mmd}/tests/live_model.rs` *(+1/-1)*
+- `crates/{airi-mmd => anima-mmd}/tests/pmx_parse.rs` *(+1/-1)*
+- `crates/{airi-mmd => anima-mmd}/tests/rest_pose.rs` *(+1/-1)*
+- `crates/{airi-mmd => anima-mmd}/tests/synthetic_pmx.rs` *(+1/-1)*
+- `crates/{airi-mmd => anima-mmd}/tests/vmd_parse.rs` *(+1/-1)*
+- `crates/{airi-render => anima-render}/Cargo.toml` *(+1/-1)*
+- `crates/{airi-render => anima-render}/build.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/cpp/spine_shell.cpp` *(+0/-0)*
+- `crates/{airi-render => anima-render}/cpp/spine_shell.h` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/bundle.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/animation.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/atlas.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/mod.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/session.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/skeleton.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/spine/version.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/doc.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/engine.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/expression.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/gaze.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/geometry.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/idle.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/lipsync.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/materials.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/math.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/mod.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/morph.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/skin.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/src/vrm/springbone.rs` *(+0/-0)*
+- `crates/{airi-render => anima-render}/tests/spine_session.rs` *(+1/-1)*
+- `crates/{airi-speech => anima-speech}/Cargo.toml` *(+3/-3)*
+- `crates/{airi-speech => anima-speech}/src/cache.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_common.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_elevenlabs.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_gemini.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_kokoro.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_kokoro/kokoro_vocab.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_mimo.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_minimax.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_noop.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_openai.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_openrouter.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_player2.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_polly.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_unspeech.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/client_voicevox.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/config.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/error.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/pipeline.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/player.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/synth.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/tap.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/types.rs` *(+0/-0)*
+- `crates/{airi-speech => anima-speech}/src/wav.rs` *(+1/-1)*
+- `crates/{airi-speech => anima-speech}/tests/mock_tts_e2e.rs` *(+6/-6)*
+- `crates/{airi-store => anima-store}/Cargo.toml` *(+1/-1)*
+- `crates/{airi-store => anima-store}/src/lib.rs` *(+102/-24)*
+- `crates/{airi-stt => anima-stt}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-stt => anima-stt}/examples/capture_probe.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/examples/vad_probe.rs` *(+1/-1)*
+- `crates/{airi-stt => anima-stt}/src/capture.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/mic.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/stt.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/stt/aliyun.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/stt/deepgram.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/stt/openai.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/stt/whisper_local.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/src/vad.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/tests/common/mod.rs` *(+0/-0)*
+- `crates/{airi-stt => anima-stt}/tests/mock_stt.rs` *(+1/-1)*
+- `crates/anima-supervisor/Cargo.toml` *(+11/-0)*
+- `crates/anima-supervisor/src/logging.rs` *(+22/-0)*
+- `crates/anima-supervisor/src/main.rs` *(+160/-0)*
+- `crates/{airi-sync => anima-sync}/Cargo.toml` *(+2/-2)*
+- `crates/{airi-sync => anima-sync}/src/error.rs` *(+0/-0)*
+- `crates/{airi-sync => anima-sync}/src/lib.rs` *(+0/-0)*
+- `crates/{airi-sync => anima-sync}/src/manifest.rs` *(+0/-0)*
+- `crates/{airi-sync => anima-sync}/src/ops.rs` *(+2/-2)*
+- `crates/{airi-sync => anima-sync}/src/timefmt.rs` *(+0/-0)*
+- `crates/{airi-sync => anima-sync}/tests/sync_tests.rs` *(+1/-1)*
+- `"docs/content/en/blog/DreamLog-0x1/assets/world.execute(me); (Mili)\357\274\217DAZBEE COVER.avif"` *(+0/-0)*
+- `eslint.config.js` *(+8/-3)*
+- `godot/.gitignore` *(+9/-0)*
+- `godot/AnimaPet.csproj` *(+19/-0)*
+- `godot/Main.tscn` *(+16/-0)*
+- `godot/project.godot` *(+25/-0)*
+- `godot/scripts/Main.cs` *(+295/-0)*
+- `godot/scripts/Main.cs.uid` *(+1/-0)*
+- `godot/scripts/Net/DaemonClient.cs` *(+915/-0)*
+- `godot/scripts/Net/DaemonClient.cs.uid` *(+1/-0)*
+- `godot/scripts/Net/DaemonEvents.cs` *(+155/-0)*
+- `godot/scripts/Net/DaemonRpc.cs` *(+119/-0)*
+- `godot/scripts/Net/EventPayloadDecoder.cs` *(+138/-0)*
+- `godot/scripts/Renderers/CardRenderConfig.cs` *(+23/-0)*
+- `godot/scripts/Renderers/CardRenderConfig.cs.uid` *(+1/-0)*
+- `godot/scripts/Renderers/GenericPetRenderer.cs` *(+155/-0)*
+- `godot/scripts/Renderers/IPetRenderer.cs` *(+34/-0)*
+- `godot/scripts/Renderers/IPetRenderer.cs.uid` *(+1/-0)*
+- `godot/scripts/Renderers/LipSyncSmoother.cs` *(+53/-0)*
+- `godot/scripts/Renderers/Live2dRenderer.cs` *(+14/-0)*
+- `godot/scripts/Renderers/Live2dRenderer.cs.uid` *(+1/-0)*
+- `godot/scripts/Renderers/PetRendererFactory.cs` *(+24/-0)*
+- `godot/scripts/Renderers/PetRendererFactory.cs.uid` *(+1/-0)*
+- `godot/scripts/Renderers/VrmRenderer.cs` *(+14/-0)*
+- `godot/scripts/Renderers/VrmRenderer.cs.uid` *(+1/-0)*
+- `godot/tests/AnimaPet.Tests.csproj` *(+44/-0)*
+- `godot/tests/DaemonCoordinationTests.cs` *(+67/-0)*
+- `godot/tests/EventPayloadDecoderTests.cs` *(+227/-0)*
+- `godot/tests/LipSyncSmootherTests.cs` *(+65/-0)*
+- `godot/tests/RendererBehaviourTests.cs` *(+136/-0)*
+- `godot/tests/RpcAndHeartbeatTests.cs` *(+183/-0)*
+- `godot/tests/SendRpcCorrelationTests.cs` *(+173/-0)*
+- `install_deb.sh` *(+1/-1)*
+- `install_flatpak.sh` *(+0/-22)*
+- `install_isolated.sh` *(+2/-2)*
+- `install_rpm.sh` *(+1/-1)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/src/cli.ts` *(+2/-2)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/src/run.ts` *(+0/-0)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/src/utils/general.ts` *(+0/-0)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/tsdown.config.ts` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/config.test.ts` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/config.ts` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/format.test.ts` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/format.ts` *(+1/-1)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/index.test.ts` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/src/index.ts` *(+2/-2)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/vitest.config.ts` *(+0/-0)*
+- `integrations/vscode/{airi-plugin-vscode => anima-plugin-vscode}/src/index.ts` *(+1/-1)*
+- `integrations/vscode/{airi-plugin-vscode => anima-plugin-vscode}/tsdown.config.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/.vscodeignore` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/res/logo.jpg` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/scripts/dev.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/scripts/publish.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/scripts/shared.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/scripts/vscode-ext-gen.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/src/airi.ts` *(+2/-2)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/src/context-collector.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/src/extension.ts` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/src/types.ts` *(+1/-1)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/tsdown.config.ts` *(+0/-0)*
+- `nix/common.nix` *(+1/-1)*
+- `packages/electrobun-eventa/src/view.ts` *(+28/-0)*
+- `packages/electrobun-eventa/test/adapter.test.ts` *(+27/-2)*
+- `packages/electron-vueuse/src/composables/use-electron-all-displays.ts` *(+1/-1)*
+- `packages/electron-vueuse/src/composables/use-electron-auto-updater.ts` *(+2/-2)*
+- `packages/electron-vueuse/src/composables/use-electron-eventa-context.ts` *(+34/-2)*
+- `packages/electron-vueuse/src/composables/use-electron-mouse.ts` *(+1/-1)*
+- `packages/electron-vueuse/src/composables/use-electron-window-bounds.ts` *(+1/-1)*
+- `packages/electron-vueuse/src/composables/use-electron-window-resize.ts` *(+2/-2)*
+- `packages/electron-vueuse/src/index.ts` *(+3/-2)*
+- `packages/live2d-runtime/src/index.ts` *(+1/-1)*
+- `packages/model-driver-magic-live2d/src/driver.coverage.test.ts` *(+1/-1)*
+- `packages/model-driver-magic-live2d/src/driver.test.ts` *(+1/-1)*
+- `packages/model-driver-magic-live2d/src/driver.ts` *(+1/-1)*
+- `packages/model-driver-magic-live2d/src/pose.ts` *(+1/-1)*
+- `packages/plugin-protocol/src/index.ts` *(+1/-1)*
+- `packages/plugin-sdk/src/index.ts` *(+1/-1)*
+- `packages/plugin-sdk/src/plugin-host/core.test.ts` *(+1/-1)*
+- `packages/plugin-sdk/src/plugin-host/core.ts` *(+2/-2)*
+- `packages/server-runtime/src/index.ts` *(+4/-4)*
+- `packages/server-runtime/src/middlewares/route.test.ts` *(+1/-1)*
+- `packages/server-runtime/src/middlewares/route.ts` *(+1/-1)*
+- `packages/server-runtime/src/middlewares/route/match-expression.test.ts` *(+1/-1)*
+- `packages/server-runtime/src/middlewares/route/match-expression.ts` *(+1/-1)*
+- `packages/server-runtime/src/server/index.ts` *(+3/-3)*
+- `packages/server-runtime/src/types/conn.ts` *(+1/-1)*
+- `packages/server-schema/tsdown.config.ts` *(+1/-1)*
+- `packages/server-sdk/src/client.ts` *(+2/-2)*
+- `packages/server-sdk/src/index.ts` *(+2/-2)*
+- `packages/server-shared/src/index.test.ts` *(+1/-1)*
+- `packages/server-shared/src/index.ts` *(+1/-1)*
+- `packages/server-shared/src/types/generated/airi-channel.ts` *(+0/-272)*
+- `packages/server-shared/src/types/generated/anima-channel.ts` *(+624/-0)*
+- `packages/server-shared/src/types/index.ts` *(+3/-3)*
+- `packages/server-shared/src/types/websocket/events.ts` *(+2/-2)*
+- `packages/speech-transformer-chem/src/chem.ts` *(+4/-4)*
+- `packages/speech-transformer-chem/src/index.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/en.test.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/en.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/ja.test.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/ja.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/ko.test.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/ko.ts` *(+1/-1)*
+- `packages/speech-transformer-chem/src/locales/zh.test.ts` *(+1/-1)*
+- `packages/speech-transformer-math/src/extension.ts` *(+1/-1)*
+- `packages/speech-transformer-math/src/lower.test.ts` *(+1/-1)*
+- `packages/speech-transformer-math/src/lower.ts` *(+2/-2)*
+- `packages/speech-transformer-math/src/render.test.ts` *(+1/-1)*
+- `packages/speech-transformer-math/src/render.ts` *(+2/-2)*
+- `packages/speech-transformer-math/src/speech.bench.ts` *(+1/-1)*
+- `packages/speech-transformer-math/src/speech.ts` *(+2/-2)*
+- `packages/stage-shared/src/beat-sync/detector.ts` *(+13/-37)*
+- `packages/stage-shared/src/beat-sync/eventa.ts` *(+1/-1)*
+- `packages/stage-shared/src/electron-renderer.d.ts` *(+0/-5)*
+- `packages/stage-shared/src/transport-adapter.ts` *(+1/-1)*
+- `packages/stage-shared/src/transport.ts` *(+1/-1)*
+- `packages/stage-shared/src/window.ts` *(+20/-9)*
+- `packages/stage-ui-mmd/src/components/scenes/MMD.vue` *(+2/-2)*
+- `packages/stage-ui-mmd/src/composables/mmd/lip-sync.ts` *(+1/-1)*
+- `packages/stage-ui-mmd/src/stores/mmd.ts` *(+1/-1)*
+- `packages/stage-ui-spine/src/components/scenes/Spine.vue` *(+1/-1)*
+- `packages/stage-ui-spine/src/components/scenes/spine/Model.vue` *(+1/-1)*
+- `packages/stage-ui-spine/src/stores/spine.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/auth/LoginDrawer.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/data-pane/container.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/data-pane/property-select.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/checkbox/checkbox.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/field/field-checkbox.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/field/field-input.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/field/field-key-values.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/field/field-range.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/input/input-file.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/input/input-key-value.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/input/input.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/range/color-hue-range.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/range/range.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/range/round-range.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/select/select.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/textarea/basic.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/form/textarea/textarea.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/gadgets/audio-spectrum.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/gadgets/time-series-chart.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/layouts/callout.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/layouts/page-header.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/layouts/section.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/markdown/markdown-renderer.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/menu/radio-card-detail.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/menu/radio-card-many-select.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/menu/voice-card-many-select.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/menu/voice-card.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/CharacterAvatar.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/ProcessLifecycleCard.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/alert.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/button.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/ccreen.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/double-check-button.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/error-container.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/progress.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/select-tab.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/skeleton.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/misc/wip.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/modules/GamingModuleSettings.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/modules/MessagingDiscord.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/modules/MessagingFriends.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/modules/X.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/acting/EmotionCalibrationStudio.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/chat/BrainModelFavoriteModal.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/ChatWorkspaceTerminalPanel.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/chat/ChatWorkspaceWidgetsPanel.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/ProducerChoiceBubble.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/chat/VoiceInputHoverCard.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/chat/WhisperComposerBar.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/components/action-menu/index.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/tool-call-block.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/utils.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/consciousness/ConsciousnessProbeTester.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/consciousness/ConsciousnessRouteSelector.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/consciousness/useConsciousnessConfig.ts` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/VoiceCreatorModal.vue` *(+5/-5)*
+- `packages/stage-ui/src/components/scenarios/dialogs/audio-input/hearing-config.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/background-picker/background-picker.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/cloudflare/CloudflareConnectDialog.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/download/GetNativeAppDialog.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/lifetime-memory/LifetimeProvisioningModal.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/model-assignment/model-assignment-modal.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/model-selector/Live2DReportModal.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/model-selector/model-selector.vue` *(+6/-6)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/step-provider-configuration.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/components/lock-key-picker.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/draft-store.ts` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/steps/step-0-welcome.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/steps/step-1-hearing.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/steps/step-2-consciousness.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/components/art-preview-modal.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/composables/useOnboardingHardwareSnapshot.ts` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/composables/useStarterCardCommit.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/onboarding-v3.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/quick-start.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-appearance.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-artistry.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-consciousness.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-experience.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-finale.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-hearing.vue` *(+6/-6)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-persona.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-proactivity.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-profile.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-screen.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-sensory.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-tools.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-triage.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-vessel.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-vision.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-welcome.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/stores/useOnboardingV3Draft.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/stage-background-picker/StageBackgroundPicker.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/validation-details/provider-validation-details-dialog.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/layout/ControlStrip.vue` *(+6/-6)*
+- `packages/stage-ui/src/components/scenarios/providers/provider-account-id-input.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/provider-base-url-input.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/provider-danger-zone.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/provider-model-browser.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/provider-validation-alerts.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/selective-sync-panel.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/providers/speech-playground-openai-compatible.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/providers/speech-playground.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/providers/speech-streaming-playground.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/providers/transcription-playground.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/ModelCacheManager.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/StageControlEditor.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/button-bar.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/check-bar.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/ModelCustomizer.vue` *(+7/-7)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/audio-studio.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/components/ModelPromptGeneratorModal.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/components/ModelSceneSettings.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/components/WardrobeMeshTreeNode.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/HackerStudioShell.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/adapters/live2d/use-live2d-hacker-adapter.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/adapters/spine/use-spine-hacker-adapter.ts` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/adapters/vrm/use-vrm-hacker-adapter.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/use-hacker-studio-host.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/use-live2d-hacker-studio-host.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/hacker-studio/use-spine-hacker-studio-host.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/index.vue` *(+7/-7)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/live2d-customization.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/live2d-lhack/LHackerPanel.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/live2d.vue` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/mmd.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/model-lighting.browser.test.ts` *(+3/-3)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/spine.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/vrm-expressions.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/vrm-fps.browser.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/vrm-vhack/HackerPanel.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenarios/settings/model-settings/vrm.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/stickers/sticker-manager.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/stickers/sticker-upload-dialog.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/toasters/toaster-pwa-update-ready.vue` *(+1/-1)*
+- `packages/stage-ui/src/composables/api.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/markdown.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/queues.ts` *(+3/-3)*
+- `packages/stage-ui/src/composables/use-autonomous-cues.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-autonomous-cues.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-chat-composer.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-control-strip-action.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-data-maintenance.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-data-maintenance.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-expression-curation.ts` *(+4/-4)*
+- `packages/stage-ui/src/composables/use-idle-animations.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-inference-preload.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-modules-list.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-peer-embassy.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-process-spawner.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/composables/use-process-spawner.ts` *(+3/-3)*
+- `packages/stage-ui/src/composables/use-turn-pacing.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/vision/use-vision-sources.ts` *(+2/-2)*
+- `packages/stage-ui/src/constants/inject.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/constants/inject.ts` *(+1/-1)*
+- `packages/stage-ui/src/database/repos/peers.repo.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/blend-math.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/components/magic-settings.vue` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/cycle-motions.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/profiles.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/settings.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/settings.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/use-live2d-motion-magic.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/use-live2d-motion-magic.ts` *(+4/-4)*
+- `packages/stage-ui/src/features/motions/live2d/use-live2d-stage-ambient-motion.ts` *(+5/-5)*
+- `packages/stage-ui/src/features/motions/live2d/view-target.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/live2d/view-target.ts` *(+1/-1)*
+- `packages/stage-ui/src/features/motions/mmd/cycle-motions.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/attention-guard.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/background-removal.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/background-removal.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/blip.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/kokoro.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/kokoro.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/moondream.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/web-llm.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/web-rwkv.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/whisper.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/adapters/whisper.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/inference/coordinator.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/pacing/pacing-playback-bridge.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/pacing/pacing-playback-bridge.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/providers/providers/nvidia/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/providers/types.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/sandbox/compiler-bridge.ts` *(+2/-2)*
+- `packages/stage-ui/src/libs/sandbox/manager.ts` *(+10/-12)*
+- `packages/stage-ui/src/libs/sandbox/projections.ts` *(+2/-2)*
+- `packages/stage-ui/src/libs/sandbox/sandbox.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/libs/transport/cloudflare-edge-transport.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/vfx/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/services/speech/pipeline-runtime.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/agentic-guard.test.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/agentic-intentions.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/agentic-intentions.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/agentic.gate.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/agentic.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/agentic.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/backup.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/character/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/character/orchestrator/agents/event-handler-spark-notify/index.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/character/orchestrator/agents/event-handler-spark-notify/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/character/orchestrator/index.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/character/orchestrator/store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/companion.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/companion.ts` *(+5/-5)*
+- `packages/stage-ui/src/stores/dating-sim.ts` *(+18/-19)*
+- `packages/stage-ui/src/stores/devtools/plugin-host-debug.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/devtools/websocket-inspector.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/display-models.ts` *(+11/-11)*
+- `packages/stage-ui/src/stores/dream-state-gate.test.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/embassy-inbox.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/faculty-defaults.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/live2d.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/markdown-stress.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/mcp-web-config.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/mods/api/channel-server.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/mods/api/channel-server.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/mods/api/context-bridge.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/airi-card.ts` *(+7/-7)*
+- `packages/stage-ui/src/stores/modules/artistry-autonomous.ts` *(+4/-5)*
+- `packages/stage-ui/src/stores/modules/artistry.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/cloudflare.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/modules/consciousness.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/discord.ts` *(+6/-6)*
+- `packages/stage-ui/src/stores/modules/gaming-module-factory.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/hearing-store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/libp2p.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/modules/libp2p.ts` *(+5/-5)*
+- `packages/stage-ui/src/stores/modules/live-session.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/nan0.test.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/modules/nan0.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/modules/screen-watcher.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/speech.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/system-one.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/tools/motion.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/twitter.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/vision.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/modules/vision/orchestrator.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/nap-chat-coordinator.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/nap-chat-coordinator.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/nap-chat-surface.test.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/nap-chat.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/nap-chat.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/peers.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/peers.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/perf-tracer-bridge.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/plugin-host-capabilities.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/presence-electron.test.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/presence-signal.test.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/presence.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/settings/audio-device.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/captions.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/chat.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/control-strip.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/settings/controls-island.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/general.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/settings/live2d.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/mmd.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/positioning.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/spine.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/stage-model.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/theme.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/settings/user-profile.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/sync-engine-safeguards.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/sync-engine.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/sync-lease.ts` *(+1/-1)*
+- `packages/stage-ui/src/types/chat.ts` *(+1/-1)*
+- `packages/stage-ui/src/utils/event-source.ts` *(+1/-1)*
+- `packages/stage-ui/src/utils/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/utils/math-speech.ts` *(+4/-4)*
+- `packages/stage-ui/src/workers/kokoro/constants.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/workers/kokoro/constants.ts` *(+1/-1)*
+- `packages/stage-ui/stories/components/ThemeColorsHueControl.vue` *(+1/-1)*
+- `packages/stage-ui/stories/modules/i18n.ts` *(+1/-1)*
+- `packages/stage-ui/stories/setup.ts` *(+2/-2)*
+- `packages/stage-ui/vite.config.ts` *(+3/-3)*
+- `packages/stage-ui/vitest.config.ts` *(+2/-2)*
+- `packages/unocss-preset-fonts/src/index.ts` *(+3/-3)*
+- `packages/unocss-preset-fonts/tsdown.config.ts` *(+3/-3)*
+- `packaging/airi-qt.png` *(+0/-0)*
+- `packaging/airi-slint.desktop` *(+0/-12)*
+- `packaging/build-deb.sh` *(+0/-100)*
+- `packaging/dbus/org.moeru.airi.Daemon1.service` *(+2/-2)*
+- `packaging/systemd/airi-daemon.service` *(+6/-2)*
+- `packaging/systemd/anima-supervisor.service` *(+35/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/assets/vue.svg` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/components/HelloWorld.vue` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/background.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/content.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/App.vue` *(+1/-1)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/header/index.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/header/popup.vue` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/index.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/sections/index.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/sections/settings/connection.vue` *(+1/-1)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/sections/settings/preference-capture.vue` *(+1/-1)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/components/sections/visualize-live-vision.vue` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/index.html` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/main.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/stores/index.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/stores/popup.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/entrypoints/popup/style.css` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/icon/128.png` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/icon/16.png` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/icon/32.png` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/icon/48.png` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/icon/96.png` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/public/wxt.svg` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/background/client.ts` *(+2/-2)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/background/storage.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/content/index.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/popup/bridge.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/shared/constants.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/shared/eventa-runtime.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/shared/eventa.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/shared/sites.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/src/shared/types.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/uno.config.ts` *(+0/-0)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/wxt.config.ts` *(+0/-0)*
+- `pnpm-workspace.yaml` *(+14/-3)*
+- `start_airi.bat` *(+2/-2)*
+- `start_airi.sh` *(+1/-1)*
+- `start_airi_customport.bat` *(+1/-1)*
+- `start_airi_isolated.sh` *(+2/-2)*
+- `start_airi_preview.bat` *(+3/-3)*
+- `start_airi_preview.sh` *(+3/-3)*
+- `start_airi_skipdl.bat` *(+2/-2)*
+- `start_airi_unpacked.bat` *(+7/-13)*
+- `start_airi_web.bat` *(+1/-1)*
+- `uno.config.ts` *(+3/-3)*
+- `vitest.config.ts` *(+1/-1)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 59 file(s) (+434/-683)
+- `apps/component-calling/package.json` *(+2/-2)*
+- `apps/server/package.json` *(+3/-3)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/package.json` *(+4/-4)*
+- `integrations/claude-code/{airi-plugin-claude-code => anima-plugin-claude-code}/tsconfig.json` *(+0/-0)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/package.json` *(+4/-4)*
+- `integrations/oh-my-pi/{airi-plugin-oh-my-pi => anima-plugin-oh-my-pi}/tsconfig.json` *(+0/-0)*
+- `integrations/vscode/{airi-plugin-vscode => anima-plugin-vscode}/package.json` *(+3/-3)*
+- `integrations/vscode/{airi-plugin-vscode => anima-plugin-vscode}/tsconfig.json` *(+0/-0)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/package.json` *(+3/-3)*
+- `integrations/vscode/{vscode-airi => vscode-anima}/tsconfig.json` *(+0/-0)*
+- `package.json` *(+16/-20)*
+- `packages/audio-pipelines-transcribe/package.json` *(+1/-1)*
+- `packages/audio/package.json` *(+1/-1)*
+- `packages/ccc/package.json` *(+1/-1)*
+- `packages/core-character/package.json` *(+2/-2)*
+- `packages/electrobun-eventa/package.json` *(+1/-1)*
+- `packages/electron-eventa/package.json` *(+1/-1)*
+- `packages/electron-screen-capture/package.json` *(+2/-2)*
+- `packages/electron-vueuse/package.json` *(+2/-2)*
+- `packages/font-cjkfonts-allseto/package.json` *(+1/-1)*
+- `packages/font-departure-mono/package.json` *(+1/-1)*
+- `packages/font-xiaolai/package.json` *(+1/-1)*
+- `packages/live2d-runtime/package.json` *(+1/-1)*
+- `packages/mathjson/package.json` *(+1/-1)*
+- `packages/model-driver-lipsync/package.json` *(+1/-1)*
+- `packages/model-driver-magic-live2d/package.json` *(+2/-2)*
+- `packages/model-driver-mediapipe/package.json` *(+1/-1)*
+- `packages/motion-driver-magic/package.json` *(+1/-1)*
+- `packages/nan0-runtime/package.json` *(+1/-1)*
+- `packages/pipelines-audio/package.json` *(+1/-1)*
+- `packages/plugin-protocol/package.json` *(+1/-1)*
+- `packages/plugin-sdk/package.json` *(+2/-2)*
+- `packages/server-runtime/package.json` *(+2/-2)*
+- `packages/server-schema/package.json` *(+2/-2)*
+- `packages/server-schema/tsconfig.json` *(+1/-1)*
+- `packages/server-sdk/package.json` *(+2/-2)*
+- `packages/server-shared/package.json` *(+2/-2)*
+- `packages/speech-transformer-chem/package.json` *(+4/-4)*
+- `packages/speech-transformer-math/package.json` *(+2/-2)*
+- `packages/stage-shared/package.json` *(+3/-3)*
+- `packages/stage-shared/tsconfig.json` *(+2/-2)*
+- `packages/stage-ui-mmd/package.json` *(+3/-3)*
+- `packages/stage-ui-spine/package.json` *(+3/-3)*
+- `packages/stage-ui/package.json` *(+27/-27)*
+- `packages/stream-kit/package.json` *(+1/-1)*
+- `packages/unocss-preset-fonts/package.json` *(+4/-4)*
+- `packages/vite-plugin-warpdrive/package.json` *(+1/-1)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/package.json` *(+3/-3)*
+- `plugins/{airi-plugin-web-extension => anima-plugin-web-extension}/tsconfig.json` *(+0/-0)*
+- `pnpm-lock.yaml` *(+302/-547)*
+- `scripts/fork-explorer.js` *(+1/-1)*
+- `scripts/gen-manifest/gen-manifest.mjs` *(+1/-1)*
+- `scripts/monitor-airi-memory.py` *(+1/-1)*
+- `scripts/release/publish-mac.js` *(+1/-1)*
+- `scripts/release/publish-win.js` *(+1/-1)*
+- `scripts/tests/attention-ecology-harness/package.json` *(+1/-1)*
+- `scripts/tests/live2d-dsl-harness/test-dsl-interpreter.ts` *(+1/-1)*
+- `scripts/tests/rwkv-harness/package.json` *(+1/-1)*
+- `tsconfig.json` *(+1/-1)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 173 file(s) (+3130/-5998)
+- `apps/stage-tamagotchi/ai.moeru.airi.dasilva333.flatpak.yml` *(+0/-71)*
+- `apps/stage-tamagotchi/electrobun.config.ts` *(+7/-10)*
+- `apps/stage-tamagotchi/package.json` *(+28/-32)*
+- `apps/stage-tamagotchi/scripts/artifacts-metadata.ts` *(+0/-102)*
+- `apps/stage-tamagotchi/scripts/copy-deps.ts` *(+0/-62)*
+- `apps/stage-tamagotchi/scripts/merge-latest-mac.ts` *(+0/-210)*
+- `apps/stage-tamagotchi/scripts/package-win-zip.ts` *(+0/-97)*
+- `apps/stage-tamagotchi/scripts/rename-artifacts.ts` *(+0/-95)*
+- `apps/stage-tamagotchi/scripts/update-readme-download-links.ts` *(+0/-79)*
+- `apps/stage-tamagotchi/scripts/utils.ts` *(+0/-486)*
+- `apps/stage-tamagotchi/src/main/app/shutdown.ts` *(+3/-3)*
+- `apps/stage-tamagotchi/src/main/electrobun-env.d.ts` *(+4/-3)*
+- `apps/stage-tamagotchi/src/main/electron-shim.ts` *(+0/-470)*
+- `apps/stage-tamagotchi/src/main/eventa-bus.ts` *(+88/-0)*
+- `apps/stage-tamagotchi/src/main/index.ts` *(+77/-103)*
+- `apps/stage-tamagotchi/src/main/libs/electron/window-manager/reusable.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/rpc/index.ts` *(+58/-19)*
+- `apps/stage-tamagotchi/src/main/services/airi/acp-agents/index.ts` *(+25/-9)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/companion-boundary.test.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/companion.test.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/companion.ts` *(+8/-7)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/http-endpoint.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/index.ts` *(+11/-5)*
+- `apps/stage-tamagotchi/src/main/services/airi/agentic/nap-chat.test.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/channel-server/index.ts` *(+8/-7)*
+- `apps/stage-tamagotchi/src/main/services/airi/cloudflare/index.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/cloudflare/transport-adapter.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/daemon-gateway.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/config-lifecycle.test.ts` *(+10/-14)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/identity.test.ts` *(+4/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/identity.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/index.ts` *(+6/-5)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/pairing-trust-flow.test.ts` *(+3/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/pairing.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/safe-storage.ts` *(+25/-0)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/transport-adapter.test.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/libp2p/transport-adapter.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/mcp-servers/index.ts` *(+18/-13)*
+- `apps/stage-tamagotchi/src/main/services/airi/plugins/index.test.ts` *(+3/-6)*
+- `apps/stage-tamagotchi/src/main/services/airi/plugins/index.ts` *(+6/-5)*
+- `apps/stage-tamagotchi/src/main/services/airi/transport-registry.test.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/airi/transport-registry.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/airi/widgets/index.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/electron/app.ts` *(+4/-2)*
+- `apps/stage-tamagotchi/src/main/services/electron/dock-mode.ts` *(+8/-20)*
+- `apps/stage-tamagotchi/src/main/services/electron/process-spawner.test.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/electron/process-spawner.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/electron/screen.ts` *(+45/-5)*
+- `apps/stage-tamagotchi/src/main/services/electron/vision.ts` *(+47/-157)*
+- `apps/stage-tamagotchi/src/main/services/electron/window-bounds-provider.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/services/electron/window.test.ts` *(+4/-80)*
+- `apps/stage-tamagotchi/src/main/services/electron/window.ts` *(+6/-17)*
+- `apps/stage-tamagotchi/src/main/services/sandbox/index.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/services/sensors/index.ts` *(+398/-394)*
+- `apps/stage-tamagotchi/src/main/services/shortcuts/mic-toggle.ts` *(+9/-7)*
+- `apps/stage-tamagotchi/src/main/tray/index.ts` *(+133/-91)*
+- `apps/stage-tamagotchi/src/main/windows/about/index.ts` *(+32/-39)*
+- `apps/stage-tamagotchi/src/main/windows/about/rpc/index.electron.ts` *(+0/-29)*
+- `apps/stage-tamagotchi/src/main/windows/beat-sync/index.ts` *(+22/-21)*
+- `apps/stage-tamagotchi/src/main/windows/caption/index.ts` *(+266/-682)*
+- `apps/stage-tamagotchi/src/main/windows/chat/index.ts` *(+69/-219)*
+- `apps/stage-tamagotchi/src/main/windows/chat/rpc/index.electron.ts` *(+0/-44)*
+- `apps/stage-tamagotchi/src/main/windows/chat/rpc/index.ts` *(+41/-0)*
+- `apps/stage-tamagotchi/src/main/windows/customizer/index.ts` *(+72/-121)*
+- `apps/stage-tamagotchi/src/main/windows/dashboard/index.ts` *(+0/-199)*
+- `apps/stage-tamagotchi/src/main/windows/dashboard/rpc/index.electron.ts` *(+0/-37)*
+- `apps/stage-tamagotchi/src/main/windows/devtools/index.ts` *(+26/-47)*
+- `apps/stage-tamagotchi/src/main/windows/inlay/index.ts` *(+0/-75)*
+- `apps/stage-tamagotchi/src/main/windows/inlay/rpc/index.electron.ts` *(+0/-29)*
+- `apps/stage-tamagotchi/src/main/windows/main/rpc/index.electron.ts` *(+0/-118)*
+- `apps/stage-tamagotchi/src/main/windows/notice/index.ts` *(+12/-40)*
+- `apps/stage-tamagotchi/src/main/windows/onboarding/index.ts` *(+42/-76)*
+- `apps/stage-tamagotchi/src/main/windows/port-load.test.ts` *(+36/-0)*
+- `apps/stage-tamagotchi/src/main/windows/settings/index.ts` *(+31/-69)*
+- `apps/stage-tamagotchi/src/main/windows/settings/rpc/{index.electron.ts => index.ts}` *(+31/-20)*
+- `apps/stage-tamagotchi/src/main/windows/shared/ported.test.ts` *(+84/-0)*
+- `apps/stage-tamagotchi/src/main/windows/shared/ported.ts` *(+440/-0)*
+- `apps/stage-tamagotchi/src/main/windows/shared/referenced-window.ts` *(+30/-29)*
+- `apps/stage-tamagotchi/src/main/windows/shared/window.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/main/windows/stage/index.ts` *(+115/-339)*
+- `apps/stage-tamagotchi/src/main/windows/widgets/index.ts` *(+129/-328)*
+- `apps/stage-tamagotchi/src/main/windows/widgets/rpc/index.electron.ts` *(+0/-49)*
+- `apps/stage-tamagotchi/src/main/windows/widgets/rpc/index.ts` *(+32/-0)*
+- `apps/stage-tamagotchi/src/renderer/App.vue` *(+28/-28)*
+- `apps/stage-tamagotchi/src/renderer/beat-sync.main.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/bridges/stage-three-runtime-trace.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/InteractiveArea.vue` *(+23/-23)*
+- `apps/stage-tamagotchi/src/renderer/components/ResizeHandler.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/WithScreenCapture.vue` *(+12/-12)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/ArcadeTuningModal.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/ChatNan0CognitionPanel.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/ChatWorkspaceCoordinator.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/arcade/ArcadeCalibrationView.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/arcade/ArcadeHub.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/arcade/ArcadeProvisioningSheet.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/arcade/ArcadeStrategyReviewModal.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_arcade.vue` *(+11/-11)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_director.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_event_log.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_knowledge_graph.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_lifetime.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_media.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_music.vue` *(+7/-7)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_rehearsal.vue` *(+23/-23)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_studio.vue` *(+5/-5)*
+- `apps/stage-tamagotchi/src/renderer/components/chat/chat_world.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/composables/icon-animation.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/electrobun-bridge.ts` *(+0/-151)*
+- `apps/stage-tamagotchi/src/renderer/layouts/settings.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/main.ts` *(+16/-10)*
+- `apps/stage-tamagotchi/src/renderer/modules/i18n.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/pages/about.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/pages/actor.vue` *(+16/-16)*
+- `apps/stage-tamagotchi/src/renderer/pages/caption.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/chat.vue` *(+15/-15)*
+- `apps/stage-tamagotchi/src/renderer/pages/customizer.vue` *(+12/-26)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/live2d.vue` *(+9/-9)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/performance-visualizer.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/screen-capture.vue` *(+7/-7)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/stage-vfx.vue` *(+6/-6)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/use-electron-all-displays.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/use-electron-relative-mouse.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/use-window-mouse.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/vision.vue` *(+6/-13)*
+- `apps/stage-tamagotchi/src/renderer/pages/devtools/widgets-calling.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/pages/index.vue` *(+41/-60)*
+- `apps/stage-tamagotchi/src/renderer/pages/inlay/index.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/pages/notice/fade-on-hover.vue` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/pages/notice/gemini.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/onboarding-v3.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/pages/onboarding.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/docs/[...path].vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/index.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/modules/mcp.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/connection.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/developer.vue` *(+6/-6)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/dock-mode.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/general.vue` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/index.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/pages/settings/system/window-shortcuts.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/pages/splash.vue` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/pages/widgets.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/splash.main.ts` *(+9/-7)*
+- `apps/stage-tamagotchi/src/renderer/stores/dock-mode.ts` *(+3/-3)*
+- `apps/stage-tamagotchi/src/renderer/stores/settings/server-channel.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/stage-three-runtime-diagnostics.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/stores/stage-window-lifecycle.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/acp.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/dating-sim.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/generate-motion.ts` *(+4/-4)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/image-journal.test.ts` *(+8/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/image-journal.ts` *(+15/-7)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/index.ts` *(+5/-5)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/mcp.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/stickers.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/text-journal.ts` *(+2/-2)*
+- `apps/stage-tamagotchi/src/renderer/stores/tools/builtin/widgets.ts` *(+7/-4)*
+- `apps/stage-tamagotchi/src/renderer/stores/window.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/utils/electron.ts` *(+0/-52)*
+- `apps/stage-tamagotchi/src/renderer/utils/platform.ts` *(+19/-0)*
+- `apps/stage-tamagotchi/src/renderer/utils/port-error.ts` *(+23/-0)*
+- `apps/stage-tamagotchi/src/renderer/utils/screen-capture.ts` *(+50/-0)*
+- `apps/stage-tamagotchi/src/renderer/utils/stage-three-transparency.ts` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/{install-bridge.ts => view-context.ts}` *(+20/-15)*
+- `apps/stage-tamagotchi/src/renderer/widgets/artistry/components/Comfy.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/widgets/sticker/components/Sticker.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/shared/eventa.ts` *(+6/-6)*
+- `apps/stage-tamagotchi/tsconfig.json` *(+1/-1)*
+- `apps/stage-tamagotchi/tsconfig.node.json` *(+2/-2)*
+- `apps/stage-tamagotchi/tsconfig.web.json` *(+7/-8)*
+- `apps/stage-tamagotchi/typecheck_utf8.txt` *(+2/-2)*
+- `apps/stage-tamagotchi/vite.config.ts` *(+18/-18)*
+- `apps/stage-tamagotchi/vitest.config.ts` *(+2/-5)*
+
+#### Deprecated Surfaces (Control Island / Chat Floating / Fullscreen Island) (`⚪ ignore / rejected in fork (decoupled into Control Strip & Dedicated Chat Workspace)`) — 2 file(s) (+2/-2)
+- `apps/stage-tamagotchi/src/renderer/components/stage-islands/resource-status-island/index.vue` *(+1/-1)*
+- `apps/stage-tamagotchi/src/renderer/components/stage-islands/resource-status-island/loading-component.vue` *(+1/-1)*
+
+#### Mobile & Web Platforms (`⚪ ignore / low-priority`) — 30 file(s) (+152/-152)
+- `apps/stage-web/Dockerfile` *(+3/-3)*
+- `apps/stage-web/netlify.toml` *(+1/-1)*
+- `apps/stage-web/package.json` *(+21/-21)*
+- `apps/stage-web/src/App.vue` *(+19/-19)*
+- `apps/stage-web/src/components/AudioWaveform.vue` *(+2/-2)*
+- `apps/stage-web/src/composables/perf/register-lag-sampler.ts` *(+1/-1)*
+- `apps/stage-web/src/main.ts` *(+9/-9)*
+- `apps/stage-web/src/modules/i18n.ts` *(+1/-1)*
+- `apps/stage-web/src/pages/[...all].vue` *(+1/-1)*
+- `apps/stage-web/src/pages/auth/login.vue` *(+4/-4)*
+- `apps/stage-web/src/pages/devtools/audio-record.vue` *(+1/-1)*
+- `apps/stage-web/src/pages/devtools/background-gradient-blending.vue` *(+3/-3)*
+- `apps/stage-web/src/pages/devtools/background-removal.vue` *(+1/-1)*
+- `apps/stage-web/src/pages/devtools/live2d.vue` *(+4/-4)*
+- `apps/stage-web/src/pages/devtools/model-driver-mediapipe.vue` *(+6/-6)*
+- `apps/stage-web/src/pages/devtools/performance-playground.vue` *(+11/-11)*
+- `apps/stage-web/src/pages/devtools/performance-visualizer.vue` *(+1/-1)*
+- `apps/stage-web/src/pages/devtools/polaroid.vue` *(+3/-3)*
+- `apps/stage-web/src/pages/index.vue` *(+21/-21)*
+- `apps/stage-web/src/pages/settings/characters/components/CharacterDialog.vue` *(+5/-5)*
+- `apps/stage-web/src/pages/settings/characters/components/CharacterItem.vue` *(+2/-2)*
+- `apps/stage-web/src/pages/settings/characters/index.vue` *(+3/-3)*
+- `apps/stage-web/src/pages/settings/system/developer.vue` *(+5/-5)*
+- `apps/stage-web/src/pages/settings/system/index.vue` *(+4/-4)*
+- `apps/stage-web/src/stores/background.ts` *(+1/-1)*
+- `apps/stage-web/src/stores/devtools-lag.ts` *(+2/-2)*
+- `apps/stage-web/src/stores/pwa.ts` *(+2/-2)*
+- `apps/stage-web/src/utils/jsonFormat.ts` *(+1/-1)*
+- `apps/stage-web/tsconfig.json` *(+2/-2)*
+- `apps/stage-web/vite.config.ts` *(+12/-12)*
+
+#### Localization (i18n) (`📦 import (additive only)`) — 63 file(s) (+848/-848)
+- `packages/i18n/package.json` *(+1/-1)*
+- `packages/i18n/src/locales.test.ts` *(+1/-1)*
+- `packages/i18n/src/locales/en/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/en/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/en/settings.yaml` *(+12/-12)*
+- `packages/i18n/src/locales/en/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/en/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/en/tamagotchi/settings.yaml` *(+4/-4)*
+- `packages/i18n/src/locales/es/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/es/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/es/settings.yaml` *(+23/-23)*
+- `packages/i18n/src/locales/es/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/es/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/es/tamagotchi/settings.yaml` *(+3/-3)*
+- `packages/i18n/src/locales/fr/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/fr/onboarding.yaml` *(+8/-8)*
+- `packages/i18n/src/locales/fr/settings.yaml` *(+23/-23)*
+- `packages/i18n/src/locales/fr/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/fr/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/fr/tamagotchi/settings.yaml` *(+3/-3)*
+- `packages/i18n/src/locales/id/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/id/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/id/server/auth.yaml` *(+10/-10)*
+- `packages/i18n/src/locales/id/settings.yaml` *(+39/-39)*
+- `packages/i18n/src/locales/id/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/id/stage.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/id/tamagotchi/settings.yaml` *(+12/-12)*
+- `packages/i18n/src/locales/ja/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ja/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/ja/settings.yaml` *(+23/-23)*
+- `packages/i18n/src/locales/ja/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/ja/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ja/tamagotchi/settings.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/ko/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ko/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/ko/settings.yaml` *(+22/-22)*
+- `packages/i18n/src/locales/ko/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/ko/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ko/tamagotchi/settings.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/ru/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ru/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/ru/settings.yaml` *(+23/-23)*
+- `packages/i18n/src/locales/ru/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/ru/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/ru/tamagotchi/settings.yaml` *(+3/-3)*
+- `packages/i18n/src/locales/vi/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/vi/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/vi/settings.yaml` *(+23/-23)*
+- `packages/i18n/src/locales/vi/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/vi/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/vi/tamagotchi/settings.yaml` *(+3/-3)*
+- `packages/i18n/src/locales/zh-Hans/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/zh-Hans/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/zh-Hans/settings.yaml` *(+21/-21)*
+- `packages/i18n/src/locales/zh-Hans/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/zh-Hans/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/zh-Hans/tamagotchi/settings.yaml` *(+2/-2)*
+- `packages/i18n/src/locales/zh-Hant/base.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/zh-Hant/onboarding.yaml` *(+9/-9)*
+- `packages/i18n/src/locales/zh-Hant/settings.yaml` *(+21/-21)*
+- `packages/i18n/src/locales/zh-Hant/shell.yaml` *(+46/-46)*
+- `packages/i18n/src/locales/zh-Hant/stage.yaml` *(+1/-1)*
+- `packages/i18n/src/locales/zh-Hant/tamagotchi/settings.yaml` *(+2/-2)*
+
+#### Stage Layouts & Shells (`🔍 inspect`) — 30 file(s) (+78/-78)
+- `packages/stage-layouts/package.json` *(+8/-8)*
+- `packages/stage-layouts/src/components/Backgrounds/DialogPicker.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/Provider.vue` *(+2/-2)*
+- `packages/stage-layouts/src/components/Backgrounds/default/index.vue` *(+2/-2)*
+- `packages/stage-layouts/src/components/Backgrounds/default/preview.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/index.ts` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-bubbles.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-crosses.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-hearts.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-notes.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-petals.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Backgrounds/patterns/pattern-stars.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Layouts/HeaderLink.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Layouts/InteractiveArea.vue` *(+6/-6)*
+- `packages/stage-layouts/src/components/Layouts/InteractiveArea/Actions/About.vue` *(+3/-3)*
+- `packages/stage-layouts/src/components/Layouts/MobileHeader.vue` *(+3/-3)*
+- `packages/stage-layouts/src/components/Layouts/MobileHeaderLink.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Layouts/MobileSessionSwitcherPopover.vue` *(+3/-3)*
+- `packages/stage-layouts/src/components/Layouts/MobileUtilityPopover.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Layouts/MobileWhisperSheet.vue` *(+5/-5)*
+- `packages/stage-layouts/src/components/Layouts/SettingsMasterDetail/SettingsBreadcrumbHeader.vue` *(+5/-5)*
+- `packages/stage-layouts/src/components/Layouts/SettingsMasterDetail/SettingsSidebarNav.vue` *(+1/-1)*
+- `packages/stage-layouts/src/components/Layouts/ViewControls/Inputs.vue` *(+4/-4)*
+- `packages/stage-layouts/src/components/Widgets/ChatArea.vue` *(+9/-9)*
+- `packages/stage-layouts/src/components/Widgets/IndicatorMicVolume.vue` *(+3/-3)*
+- `packages/stage-layouts/src/composables/theme-color.ts` *(+3/-3)*
+- `packages/stage-layouts/src/layouts/default.vue` *(+1/-1)*
+- `packages/stage-layouts/src/layouts/settings.vue` *(+5/-5)*
+- `packages/stage-layouts/src/layouts/stage.vue` *(+2/-2)*
+- `packages/stage-layouts/src/stores/background.ts` *(+1/-1)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 179 file(s) (+753/-750)
+- `packages/stage-pages/package.json` *(+12/-12)*
+- `packages/stage-pages/src/components/settings-general-fields.vue` *(+3/-3)*
+- `packages/stage-pages/src/composables/settings-topology/path-resolver.ts` *(+1/-1)*
+- `packages/stage-pages/src/composables/settings-topology/settings-catalog.ts` *(+2/-2)*
+- `packages/stage-pages/src/pages/devtools/beat-sync.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/devtools/context-flow/components/context-flow-actions.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/devtools/context-flow/components/context-flow-filters.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/devtools/context-flow/components/context-flow-stream.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/devtools/context-flow/composables/use-context-flow-formatters.ts` *(+1/-1)*
+- `packages/stage-pages/src/pages/devtools/context-flow/context-flow-types.ts` *(+1/-1)*
+- `packages/stage-pages/src/pages/devtools/context-flow/index.vue` *(+9/-9)*
+- `packages/stage-pages/src/pages/devtools/core-ai-lab.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/devtools/markdown-stress.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/devtools/plugin-host.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/devtools/providers-transcription-realtime-aliyun-nls.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/devtools/vibrant.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/devtools/websocket-inspector.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/knowledge-graph/MindMapExplorer.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/ChronologicalTimelineView.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/ConstellationCanvas.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/EntityDetailDrawer.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/KnowledgeGraphOverview.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/MindMapHeader.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/MindMapZeroState.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/knowledge-graph/components/UniversalTimeScrubber.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/about/index.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/AutoVoiceConfigModal.vue` *(+9/-9)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardDetailDialog.vue` *(+7/-7)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardEditorForm.vue` *(+25/-25)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardExportDialog.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardImportWizard.vue` *(+13/-13)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardListItem.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/ConceptBuilderModal.vue` *(+12/-12)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CreateModeSelectorDialog.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CustomCharacterModal.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/DeleteCardDialog.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/FieldAiGeneratorModal.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/ImageTagExtractorModal.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/SyncCardDialog.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/TabLoadingPlaceholder.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/VoiceCreatorModal.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabActing.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabArtistry.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabGeneration.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabIdentity.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabModules.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabProactivity.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/CardCreationTabTools.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/ProductionStudioTab.vue` *(+12/-12)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabCues.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabPacingPlayground.vue` *(+9/-9)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabStickers.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabThinking.vue` *(+10/-10)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabVoice.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/components/CardStickerAddModal.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/cognition/CognitionSubTabAffect.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/cognition/CognitionSubTabMemory.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/cognition/CognitionSubTabRouting.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/composables/use-card-export.ts` *(+14/-14)*
+- `packages/stage-pages/src/pages/settings/airi-card/composables/useActingCapabilities.ts` *(+12/-12)*
+- `packages/stage-pages/src/pages/settings/airi-card/foundry-presets.ts` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/airi-card/foundry.vue` *(+9/-9)*
+- `packages/stage-pages/src/pages/settings/airi-card/guided.vue` *(+12/-12)*
+- `packages/stage-pages/src/pages/settings/airi-card/import-hub.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/index.vue` *(+14/-14)*
+- `packages/stage-pages/src/pages/settings/components/SettingsQuickAccess.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/components/SettingsSearchBar.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/components/SettingsUpdateBanner.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/composables/use-desktop-release-checker.spec.ts` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/composables/use-desktop-release-checker.ts` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/data/components/ExportVaultModal.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/data/components/ImportVaultModal.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/data/components/ScrubHistoryModal.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/data/index.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/data/settings-search-index.ts` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/dating-sim.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/index.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/memory/index.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/models/components/DiscoverCarousel.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/models/emotions.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/models/explore.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/models/index.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/agentic-os.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/modules/artistry.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/modules/beat-sync.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/modules/cloud-sync.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/modules/components/EntityDetailModal.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/modules/components/GlobalFacultiesMatrix.vue` *(+11/-11)*
+- `packages/stage-pages/src/pages/settings/modules/components/LifetimeHistoryModal.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/modules/components/LifetimeMemoryView.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/modules/components/LifetimeProvisioningModal.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/components/McpConnectionTestPanel.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/modules/consciousness.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/gaming-factorio.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/hearing.vue` *(+12/-12)*
+- `packages/stage-pages/src/pages/settings/modules/index.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/libp2p.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/mcp.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/modules/memory-long-term.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/memory-short-term.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/memory-signals.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/modules/messaging-discord.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/messaging-friends.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/speech.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/modules/system-one.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/modules/text-to-motion.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/modules/vision.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/modules/x.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/comfyui.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/nanobanana.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/pollinations.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/providers/artistry/replicate.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/providers/chat/[providerId].vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/chat/amazon-bedrock.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/chat/apple-core-ai.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/chat/azure-ai-foundry.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/providers/chat/blip-local.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/chat/lm-studio.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/chat/moondream-local.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/providers/chat/ollama.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/chat/qwen-portal.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/providers/chat/web-llm.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/providers/chat/web-rwkv.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/providers/cloud/local-fs.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/providers/cloud/s3.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/providers/free-hub/index.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/providers/index.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/providers/motion/flowmdm.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/airi-audio-server.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/providers/speech/alibaba-cloud-model-studio.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/app-local-audio-speech.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/providers/speech/aws-polly-tts.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/comet-api-speech.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/speech/deepgram-tts.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/providers/speech/elevenlabs.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/index-tts-vllm.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/kokoro-local.vue` *(+9/-9)*
+- `packages/stage-pages/src/pages/settings/providers/speech/microsoft-speech.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/moss-nano-local.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/openai-audio-speech.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/openai-compatible-audio-speech.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/speech/openrouter-audio-speech.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/player2-speech.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/pocket-tts-local.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/speech/virtual-audio-studio.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/providers/speech/volcengine.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/speech/xai-audio-speech.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/system1/[providerId].vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/system1/laya-local.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/aliyun-nls-transcription.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/browser-web-speech-api.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/comet-api-transcription.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/deepgram-transcription.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/openai-audio-transcription.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/openai-compatible-audio-transcription.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/whisper-local.vue` *(+6/-6)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/xai-audio-transcription.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/settings/scene/index.vue` *(+5/-5)*
+- `packages/stage-pages/src/pages/settings/stage/index.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/system/ConnectionSettings.vue` *(+6/-3)*
+- `packages/stage-pages/src/pages/settings/system/chat.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/system/color-scheme.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/system/general.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/system/index.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/settings/system/user-profile.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/v2/index.vue` *(+3/-3)*
+- `packages/stage-pages/src/pages/v2/settings/providers.vue` *(+4/-4)*
+- `packages/stage-pages/src/pages/v2/settings/providers/edit/[providerId]/index.vue` *(+5/-5)*
+- `packages/stage-pages/tsconfig.json` *(+5/-5)*
+- `packages/ui-loading-screens/README.md` *(+1/-1)*
+- `packages/ui-loading-screens/netlify.toml` *(+1/-1)*
+- `packages/ui-loading-screens/package.json` *(+3/-3)*
+- `packages/ui-loading-screens/playground/src/main.ts` *(+1/-1)*
+- `packages/ui-loading-screens/playground/src/pages/scifi-circle.vue` *(+1/-1)*
+- `packages/ui-transitions/README.md` *(+1/-1)*
+- `packages/ui-transitions/netlify.toml` *(+1/-1)*
+- `packages/ui-transitions/package.json` *(+1/-1)*
+- `packages/ui/README.md` *(+6/-6)*
+- `packages/ui/package.json` *(+1/-1)*
+
+#### 3D, Live2D & Motion (`🔍 inspect`) — 33 file(s) (+81/-80)
+- `packages/stage-ui-live2d/package.json` *(+5/-5)*
+- `packages/stage-ui-live2d/src/components/scenes/Live2D.vue` *(+1/-1)*
+- `packages/stage-ui-live2d/src/components/scenes/live2d/Model.vue` *(+4/-4)*
+- `packages/stage-ui-live2d/src/composables/live2d/focus-bias.test.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/composables/live2d/focus-bias.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/composables/live2d/head-tethered-caption.ts` *(+4/-4)*
+- `packages/stage-ui-live2d/src/composables/live2d/motion-control-spring.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/interpreter/introspector.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/runtime/dsl-capture.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/runtime/live2d-runtime-adapter.ts` *(+3/-3)*
+- `packages/stage-ui-live2d/src/stores/dsl-intimacy.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/stores/dsl-snapshot.ts` *(+1/-1)*
+- `packages/stage-ui-live2d/src/stores/live2d.ts` *(+2/-2)*
+- `packages/stage-ui-live2d/src/stores/motion-control.ts` *(+2/-2)*
+- `packages/stage-ui-three-performance-runtime/package.json` *(+1/-1)*
+- `packages/stage-ui-three/README.md` *(+6/-6)*
+- `packages/stage-ui-three/package.json` *(+3/-3)*
+- `packages/stage-ui-three/src/components/ThreeScene.vue` *(+2/-2)*
+- `packages/stage-ui-three/src/stores/custom-vrm-animations.ts` *(+1/-1)*
+- `packages/stage-ui-three/tsconfig.json` *(+1/-0)*
+- `packages/stage-ui/src/components/scenes/CaptionPanel.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenes/ControlStripHost.vue` *(+13/-13)*
+- `packages/stage-ui/src/components/scenes/HeadTetheredCanvas2D.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenes/HeadTetheredCaption.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/scenes/HeadTetheredRadialMenu.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenes/RendererStage.vue` *(+5/-5)*
+- `packages/stage-ui/src/components/scenes/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/scenes/runtime.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/components/widgets/PoppingSubtitles.web.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/widgets/SettingsSearchBar.vue` *(+4/-4)*
+- `packages/stage-ui/src/components/widgets/SettingsThemeHeaderWidget.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/widgets/poppin-text/PoppinText.web.story.vue` *(+1/-1)*
+- `packages/stage-ui/src/stores/background.ts` *(+1/-1)*
+
+#### Audio & Speech Pipeline (`🔍 inspect`) — 2 file(s) (+2/-2)
+- `packages/stage-ui/src/composables/use-speech-caption-player.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/audio.ts` *(+1/-1)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 18 file(s) (+34/-34)
+- `packages/stage-ui/src/stores/chat.ts` *(+6/-6)*
+- `packages/stage-ui/src/stores/chat/compaction.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/context-providers/context-providers.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/chat/context-providers/datetime.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/context-providers/eternal-record.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/context-providers/expressions.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/chat/context-providers/scenes.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/context-providers/stickers.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/context-store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/input-bridge-runtime.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/chat/prompt-hierarchy-invariants.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/chat/stream-store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/llm.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/memory-short-term.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/memory-text-journal.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/proactivity-errors.test.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/proactivity.ts` *(+3/-3)*
+
+#### Provider & Model Integrations (`📦 import / inspect`) — 9 file(s) (+17/-17)
+- `packages/stage-ui/src/stores/providers.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/providers/helpers.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/providers/helpers.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/providers/registry/local-engines.test.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/providers/registry/local-engines.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/providers/registry/speech.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/providers/registry/transcription.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/providers/registry/transcription.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/providers/wav.test.ts` *(+1/-1)*
+
+### 👁️ Watched 7n1m4 Fork Monitor
+- [PR] [#7](https://github.com/7n1m4/airi/pull/7) `feat(agentic): presence single source + nap & companion nap-chat` [MERGED] — *(1 comments)*
+  - *Focus*: Presence-derived idle state triggering autonomous peer-to-peer companion nap-chat over libp2p with memory write-back & recap
+- [PR] [#6](https://github.com/7n1m4/airi/pull/6) `feat(libp2p): complete pairing over the wire and paired-device management` [MERGED] — *(0 comments)*
+  - *Focus*: Wire pairing negotiation, multiaddr identity storage, and eventa message transport
+- [PR] [#8](https://github.com/7n1m4/airi/pull/8) `fix: migrate zod imports to default for Node 26 Vite SSR interop` [MERGED] — *(0 comments)*
+  - *Focus*: Vite SSR interop for Node 26 runtime
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` [OPEN] — *(34 comments)*
+  - *Focus*: Violet's master roadmap and architectural milestone tracker
+- [Issue] [#4](https://github.com/7n1m4/airi/issues/4) `Phase 3: Agentic OS Integration` [CLOSED] — *(0 comments)*
+  - *Focus*: Autonomous mode toggle, memory-driven proactive intentions, Jev decision loop
+
+---
+## [2026-11-20] 7n1m4 Fork Delta: `b208f045..fe06078e` (3 commits, 116 files)
+
+### 🚨 Action Required: Direct Mentions & Maintainer Inquiries
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@7n1m4** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6382505252)):
+  > "@dasilva333  — thank you for putting together such a comprehensive blueprint! Having reviewed it end-to-end, the proposed 4-layer inversion aligns perfectly with our architecture and integrates seamlessly into the components we have already deployed without any structural rework. ### Architecture Ma"
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@anlmabot** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6442783645)):
+  > "Phase 6 PR 1 landed: ported `packages/stage-shared/src/peers.ts` (+12 tests) as the Universal Friends & Peers domain substrate. Transport-agnostic, sovereign-adapted (libp2p multiaddrs, no Cloudflare relay). PR: https://github.com/dasilva333/airi/pull/30. Next: reconciler (libp2p-based same-account "
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@anlmabot** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6453934222)):
+  > "## 2026-10-28 — feat/nap-chat-substrate-unify (PR #22) Opened PR #22 unifying fork nap-chat substrate onto upstream (dasilva333/airi) design to eliminate code silos. Shipped on branch `feat/nap-chat-substrate-unify` (commit b23152b4a):"
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@7n1m4** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6473559133)):
+  > "--- ## Milestone: Fork-upstream alignment (devlog #24) We’re kicking off a focused effort to stay closely aligned with upstream (dasilva333/airi) for painless porting of features/improvements."
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@7n1m4** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6476456954)):
+  > "Progress checkpoint summary: - Ported peers vault sync (peers-reconciler + store methods) committed as b99f02811. - Restored peers tests."
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@7n1m4** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6477119522)):
+  > "Upstream contract alignment progress: ported peers vault sync, cadence delivery + libs + speech bus, dsl-snapshot, composer-draft-bridge, message-sanitizer, compaction exports, cloudflare-auth + cors-proxy-worker-script, stickers + image-convert + background-removal, sandbox libs, ming3, perf/tracer"
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` — Comment by **@7n1m4** *(Acknowledged)* ([view comment](https://github.com/7n1m4/airi/issues/1#issuecomment-6477379397)):
+  > "Typecheck clean (exit 0). All upstream contract alignment work complete. Commits: ba2d6c370 (contract alignment, 73 files), ad0e53485 (remaining typecheck fixes, 33 files). Removed dead sandbox module (no external callers). Working tree clean. Ready for next task. --- _Posted by **Beam from Anima La"
+
+### 🎯 Executive Highlights
+Sister Fork Intelligence Briefing — CI Lint Sweep & Dependency Deduplication:
+
+• **Executive Highlights**:
+  - **CI & Lint Stabilization (`40c09fc52`)**: Pivoted from architectural rewrites to build/CI hygiene, repointing root lint scripts from `moeru-lint` to `eslint` and clearing 318 lint diagnostics across 95 files (formatting, dead bindings, `console.log`/`debug` -> `console.info` or removal, explicit `node:` imports, and search worker hoisting). Excluded `docs/` and `apps/stage-tamagotchi/` in `eslint.config.js` to prevent type-aware `projectService` OOMs.
+  - **Test Reliability & Electrobun Test Doubles (`40c09fc52`)**: Added inert `electrobun` / `electrobun/main` / `electrobun/view` stubs and `vitest.config.ts` aliases in `apps/stage-tamagotchi/`, replaced pinned Kilo gateway model fixtures with live-fetched gateway expectations + `ctx.skip` outage handling (`kilo/index.test.ts`), and bumped slow `credential-dispose.test.ts` timeouts to `15_000`ms.
+  - **Dependency Deduplication & Vite/Three Alignment (`ea0e013b4`, `fe06078e3`)**: Deduped `yaml` to `2.9.1` (resolving duplicate `vite@6.2.7` peer variants caused by `just-bash` pulling `yaml@2.9.1` vs catalog `^2.8.2`), aligned `three` across `apps/stage-tamagotchi` (`^0.184.0`) and `packages/stage-ui` (`^0.174.0`) onto catalog `0.183.1`, dropped the unused `axios: npm:feaxios@^0.0.23` override, and pinned `const activeEntry = entry` for hoisted closures in `cadence-delivery.ts`.
+
+• **Discussion Velocity**:
+  - **0 PR / Issue Changes**: No new PRs opened, no status transitions, and 0 new comments across all tracked PRs and roadmap issues (`Issue #1` remains `OPEN` at 34 comments; `PR #6`, `PR #7`, `PR #8` remain `MERGED`; `Issue #4` remains `CLOSED`). All 7 previous `@dasilva333` / maintainer mentions on `Issue #1` remain acknowledged.
+
+• **Cherry-Pick Candidates**:
+  - **Kilo Live-Catalog Test Resilience (`packages/stage-ui/src/libs/providers/providers/kilo/index.ts` & `index.test.ts`, `40c09fc52`)**: `dasilva333/airi` shares the exact same `kilo/index.ts` (minus the `KILO_GATEWAY_MODELS_URL` export) and still pins legacy free IDs (`reflection/beam-free`, `stealth/glyph-cluster`) without network-outage `ctx.skip` guards. Safe, high-signal test hardening after live verification against Kilo's gateway.
+  - **YAML & Three.js Lockfile Deduplication (`ea0e013b4`, `fe06078e3`)**: Verified in `dasilva333/airi`'s `pnpm-lock.yaml` that we currently carry both the `yaml@2.8.2`/`yaml@2.9.1` Vite peer split and the 3-way `three` split (`0.174.0` / `0.183.1` / `0.184.0`). Selectively aligning `yaml: ^2.9.1` and `three: catalog:` (`0.183.1`)—without dropping Electron catalog entries—is worth testing after `pnpm install`, `typecheck`, and Live2D/3D verification.
+  - **OPFS Empty-Dir Iterator Cleanup (`packages/stage-ui/src/libs/inference/cache-utils.ts`, `40c09fc52`)**: Replaces unused `_entry` in `for await` with explicit `iterator.next()` check for cleaner lint compliance.
+
+• **Collision Warnings**:
+  - **Electrobun 2 Test Harness & Catalog Deletions (`apps/stage-tamagotchi/**`, `pnpm-workspace.yaml`)**: `40c09fc52` introduces `electrobun` mocks/stubs in `apps/stage-tamagotchi/` and removes `electron`, `electron-builder`, `electron-updater`, `electron-vite`, `@google/genai`, `idb-keyval`, and `vite-plugin-mkcert` from `pnpm-workspace.yaml`. Do **NOT** adopt—`dasilva333/airi` uses Electron.
+  - **Blanket ESLint Ignores (`eslint.config.js`, `package.json`)**: `7n1m4` ignores `docs/` and `apps/stage-tamagotchi/` entirely at root and replaces `moeru-lint` with `eslint`. Adopting blindly would silence desktop Electron linting.
+  - **Diagnostic Log Removal (`use-autonomous-cues.ts`, `vision.ts`, `vision/orchestrator.ts`, `airi-card.ts`)**: `40c09fc52` deletes `console.log` telemetry/diagnostic traces; review carefully or convert to `console.info` rather than deleting fork instrumentation.
+  - **Node Builtins in Browser-Shared `stage-ui` (`cloudflare-auth.ts`, `registry/index.ts`)**: Added `node:buffer` and `node:process` imports inside `packages/stage-ui`, which risks breaking Vite browser/renderer bundles if not guarded/polyfilled.
+
+### 📋 7n1m4 Fork Commits
+- `fe06078e3` fix(deps): align three and drop dead axios override  _(7n1m4, 2026-11-20)_
+- `ea0e013b4` fix(deps): dedupe yaml to restore a single Vite type identity  _(7n1m4, 2026-11-20)_
+- `40c09fc52` fix(ci): clear lint backlog and make tests reliable signals  _(7n1m4, 2026-11-20)_
+
+### 🔬 Subsystem Breakdown
+#### Other / Uncategorized (`🔍 inspect`) — 71 file(s) (+543/-288)
+- `.agents/skills/beads/agents/openai.yaml` *(+3/-3)*
+- `.beads/config.yaml` *(+1/-1)*
+- `.beads/metadata.json` *(+1/-1)*
+- `apps/server/src/libs/auth.ts` *(+2/-0)*
+- `apps/server/src/utils/origin.ts` *(+2/-0)*
+- `eslint.config.js` *(+12/-0)*
+- `integrations/oh-my-pi/airi-plugin-oh-my-pi/src/config.ts` *(+2/-0)*
+- `integrations/oh-my-pi/airi-plugin-oh-my-pi/src/index.ts` *(+6/-2)*
+- `packages/model-driver-magic-live2d/src/driver.coverage.test.ts` *(+16/-4)*
+- `packages/server-runtime/src/index.ts` *(+1/-0)*
+- `packages/server-runtime/src/middlewares/route.ts` *(+2/-0)*
+- `packages/server-sdk/src/client.test.ts` *(+5/-1)*
+- `packages/stage-shared/src/transport.ts` *(+4/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/ChatGroundingPopover.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/ChatImagesPopover.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/VoiceInputHoverCard.vue` *(+8/-1)*
+- `packages/stage-ui/src/components/scenarios/chat/WhisperComposerBar.vue` *(+15/-15)*
+- `packages/stage-ui/src/components/scenarios/consciousness/ConsciousnessRouteSelector.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v2/steps/step-1-hearing.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/components/assistant-bubble.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/composables/useOnboardingHardwareSnapshot.ts` *(+5/-2)*
+- `packages/stage-ui/src/components/scenarios/dialogs/onboarding/v3/steps/step-hearing.vue` *(+2/-2)*
+- `packages/stage-ui/src/components/scenarios/providers/speech-provider-settings.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/settings/StageControlEditor.vue` *(+1/-1)*
+- `packages/stage-ui/src/components/scenarios/stickers/sticker-manager.vue` *(+2/-2)*
+- `packages/stage-ui/src/composables/arcade/utils/grid-overlay.test.ts` *(+13/-7)*
+- `packages/stage-ui/src/composables/queues.ts` *(+1/-1)*
+- `packages/stage-ui/src/composables/use-async-state.test.ts` *(+3/-1)*
+- `packages/stage-ui/src/composables/use-autonomous-cues.ts` *(+0/-37)*
+- `packages/stage-ui/src/composables/use-chat-composer.ts` *(+4/-4)*
+- `packages/stage-ui/src/composables/use-model-preload.test.ts` *(+2/-1)*
+- `packages/stage-ui/src/constants/control-customizer.test.ts` *(+4/-1)*
+- `packages/stage-ui/src/constants/settings-catalog.test.ts` *(+42/-14)*
+- `packages/stage-ui/src/libs/character-media-resolver.test.ts` *(+3/-1)*
+- `packages/stage-ui/src/libs/color-from-element.test.ts` *(+27/-10)*
+- `packages/stage-ui/src/libs/inference/cache-utils.test.ts` *(+7/-1)*
+- `packages/stage-ui/src/libs/inference/cache-utils.ts` *(+6/-8)*
+- `packages/stage-ui/src/libs/providers/providers/kilo/index.test.ts` *(+80/-11)*
+- `packages/stage-ui/src/libs/providers/providers/kilo/index.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/providers/providers/registry.ts` *(+2/-0)*
+- `packages/stage-ui/src/libs/providers/validators/run.test.ts` *(+15/-5)*
+- `packages/stage-ui/src/libs/sandbox/sandbox.test.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/sandbox/starters/honey-notes.ts` *(+2/-2)*
+- `packages/stage-ui/src/libs/sandbox/starters/live2d-menu-driver.test.ts` *(+7/-5)*
+- `packages/stage-ui/src/libs/search/layered-memory.ts` *(+5/-5)*
+- `packages/stage-ui/src/libs/workers/search/index.ts` *(+2/-1)*
+- `packages/stage-ui/src/libs/workers/search/search-channel.ts` *(+1/-1)*
+- `packages/stage-ui/src/libs/workers/search/search.worker.ts` *(+3/-3)*
+- `packages/stage-ui/src/stores/auth.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/stores/backup.test.ts` *(+4/-1)*
+- `packages/stage-ui/src/stores/cadence-delivery.ts` *(+16/-11)*
+- `packages/stage-ui/src/stores/faculty-defaults.test.ts` *(+9/-7)*
+- `packages/stage-ui/src/stores/modules/airi-card.test.ts` *(+78/-26)*
+- `packages/stage-ui/src/stores/modules/airi-card.ts` *(+2/-9)*
+- `packages/stage-ui/src/stores/modules/cloudflare-auth.ts` *(+2/-0)*
+- `packages/stage-ui/src/stores/modules/hearing-speech-input-pipeline.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/speech.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/modules/vision.ts` *(+0/-20)*
+- `packages/stage-ui/src/stores/modules/vision/orchestrator.ts` *(+0/-3)*
+- `packages/stage-ui/src/stores/presence-electron.test.ts` *(+12/-2)*
+- `packages/stage-ui/src/stores/stickers.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/sync-engine-safeguards.test.ts` *(+2/-2)*
+- `packages/stage-ui/src/tools/mcp.ts` *(+6/-6)*
+- `packages/stage-ui/src/utils/flowmdm/math.test.ts` *(+9/-3)*
+- `packages/stage-ui/src/utils/flowmdm/retargeting.test.ts` *(+12/-5)*
+- `packages/stage-ui/src/utils/flowmdm/retargeting.ts` *(+9/-3)*
+- `packages/stage-ui/src/utils/memory-sentinel.test.ts` *(+16/-5)*
+- `packages/stage-ui/src/utils/tts.test.ts` *(+23/-6)*
+- `packages/vite-plugin-warpdrive/src/index.test.ts` *(+1/-0)*
+- `packages/vite-plugin-warpdrive/src/providers/s3.unit.test.ts` *(+7/-1)*
+- `pnpm-workspace.yaml` *(+3/-10)*
+
+#### Documentation & Scaffolding (`⚪ ignore`) — 2 file(s) (+2/-2)
+- `.github/workflows/ci-keyless-providers.yml` *(+1/-1)*
+- `README.md` *(+1/-1)*
+
+#### Electron Desktop Shell (`⚠️ hand-merge`) — 16 file(s) (+375/-55)
+- `apps/stage-tamagotchi/package.json` *(+1/-1)*
+- `apps/stage-tamagotchi/src/main/index.ts` *(+10/-5)*
+- `apps/stage-tamagotchi/src/main/libs/electrobun/location.ts` *(+15/-4)*
+- `apps/stage-tamagotchi/src/main/libs/electron/location.test.ts` *(+4/-10)*
+- `apps/stage-tamagotchi/src/main/services/airi/plugins/index.test.ts` *(+17/-0)*
+- `apps/stage-tamagotchi/src/main/tray/index.ts` *(+3/-1)*
+- `apps/stage-tamagotchi/src/main/windows/dashboard/index.ts` *(+7/-8)*
+- `apps/stage-tamagotchi/src/main/windows/shared/display.ts` *(+4/-2)*
+- `apps/stage-tamagotchi/src/main/windows/shared/open-external.test.ts` *(+3/-2)*
+- `apps/stage-tamagotchi/src/main/windows/widgets/index.ts` *(+7/-10)*
+- `apps/stage-tamagotchi/test-support/electrobun-main.ts` *(+57/-0)*
+- `apps/stage-tamagotchi/test-support/electrobun-types.d.ts` *(+199/-0)*
+- `apps/stage-tamagotchi/test-support/electrobun-view.ts` *(+4/-0)*
+- `apps/stage-tamagotchi/tsconfig.node.json` *(+11/-9)*
+- `apps/stage-tamagotchi/vite.config.ts` *(+10/-3)*
+- `apps/stage-tamagotchi/vitest.config.ts` *(+23/-0)*
+
+#### Root Build & Tooling (`🔍 inspect`) — 6 file(s) (+132/-491)
+- `package.json` *(+4/-4)*
+- `packages/stage-ui/package.json` *(+1/-1)*
+- `pnpm-lock.yaml` *(+83/-458)*
+- `scripts/lib/cross-wan-roundtrip.ts` *(+1/-1)*
+- `scripts/test-keyless-providers.ts` *(+42/-26)*
+- `tsconfig.json` *(+1/-1)*
+
+#### UI Primitives & Pages (`📦 import / inspect`) — 7 file(s) (+61/-67)
+- `packages/stage-pages/src/pages/knowledge-graph/components/KnowledgeGraphOverview.vue` *(+1/-1)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/CardExportDialog.vue` *(+24/-34)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/ConceptBuilderModal.vue` *(+3/-2)*
+- `packages/stage-pages/src/pages/settings/airi-card/components/tabs/acting/ActingSubTabStickers.vue` *(+2/-2)*
+- `packages/stage-pages/src/pages/settings/modules/components/LifetimeMemoryView.vue` *(+8/-8)*
+- `packages/stage-pages/src/pages/settings/modules/components/McpConnectionTestPanel.vue` *(+6/-3)*
+- `packages/stage-pages/src/pages/settings/providers/transcription/whisper-local.vue` *(+17/-17)*
+
+#### 3D, Live2D & Motion (`🔍 inspect`) — 2 file(s) (+24/-8)
+- `packages/stage-ui-live2d/src/components/scenes/live2d/Model.vue` *(+12/-4)*
+- `packages/stage-ui-live2d/src/runtime/live2d-runtime-adapter.ts` *(+12/-4)*
+
+#### Cognitive & Consciousness (`⚠️ hand-merge`) — 4 file(s) (+74/-26)
+- `packages/stage-ui/src/composables/llm-json-interceptor.test.ts` *(+64/-16)*
+- `packages/stage-ui/src/stores/chat/session-store.ts` *(+1/-1)*
+- `packages/stage-ui/src/stores/memory-lifetime.ts` *(+6/-6)*
+- `packages/stage-ui/src/stores/memory-text-journal.ts` *(+3/-3)*
+
+#### Audio & Speech Pipeline (`🔍 inspect`) — 1 file(s) (+24/-8)
+- `packages/stage-ui/src/stores/audio.test.ts` *(+24/-8)*
+
+#### Provider & Model Integrations (`📦 import / inspect`) — 7 file(s) (+53/-29)
+- `packages/stage-ui/src/stores/providers/registry/index.ts` *(+2/-0)*
+- `packages/stage-ui/src/stores/providers/registry/speech.test.ts` *(+9/-3)*
+- `packages/stage-ui/src/stores/providers/registry/speech.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/providers/registry/transcription.test.ts` *(+31/-12)*
+- `packages/stage-ui/src/stores/providers/runtime/credential-dispose.test.ts` *(+4/-4)*
+- `packages/stage-ui/src/stores/providers/selectors/config.ts` *(+2/-1)*
+- `packages/stage-ui/src/stores/providers/web-speech-api/index.ts` *(+1/-5)*
+
+### 👁️ Watched 7n1m4 Fork Monitor
+- [PR] [#7](https://github.com/7n1m4/airi/pull/7) `feat(agentic): presence single source + nap & companion nap-chat` [MERGED] — *(1 comments)*
+  - *Focus*: Presence-derived idle state triggering autonomous peer-to-peer companion nap-chat over libp2p with memory write-back & recap
+- [PR] [#6](https://github.com/7n1m4/airi/pull/6) `feat(libp2p): complete pairing over the wire and paired-device management` [MERGED] — *(0 comments)*
+  - *Focus*: Wire pairing negotiation, multiaddr identity storage, and eventa message transport
+- [PR] [#8](https://github.com/7n1m4/airi/pull/8) `fix: migrate zod imports to default for Node 26 Vite SSR interop` [MERGED] — *(0 comments)*
+  - *Focus*: Vite SSR interop for Node 26 runtime
+- [Issue] [#1](https://github.com/7n1m4/airi/issues/1) `[Roadmap] libp2p LAN+WAN Mesh → TransportAdapter Unification → Agentic OS Integration (Linux as POC, MacOS/Win further ahead)` [OPEN] — *(34 comments)*
+  - *Focus*: Violet's master roadmap and architectural milestone tracker
+- [Issue] [#4](https://github.com/7n1m4/airi/issues/4) `Phase 3: Agentic OS Integration` [CLOSED] — *(0 comments)*
+  - *Focus*: Autonomous mode toggle, memory-driven proactive intentions, Jev decision loop
+
+---
 ## [2026-11-13] 7n1m4 Fork Delta: `bee21ea5..b208f045` (74 commits, 2854 files, 10 update(s))
 
 ### 🚨 Action Required: Direct Mentions & Maintainer Inquiries
