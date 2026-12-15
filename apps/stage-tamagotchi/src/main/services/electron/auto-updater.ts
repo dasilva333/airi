@@ -30,6 +30,7 @@ export interface AutoUpdater {
   delayHealthCheck: (seconds: number) => void
   checkForUpdates: () => Promise<void>
   downloadUpdate: () => Promise<void>
+  cancelDownload: () => Promise<void>
   applyUpdate: () => Promise<void>
   quitAndInstall: () => void
   getChannel: () => string
@@ -288,6 +289,20 @@ export function setupAutoUpdater(): AutoUpdater {
           semaphore.release()
         }
       },
+      async cancelDownload() {
+        try {
+          const res = await updater.cancelDownload()
+          broadcast(mapErgosphereStatus(res, updater.channel))
+        }
+        catch (error) {
+          log.withError(error).error('cancelDownload failed')
+          broadcast({
+            ...state,
+            status: 'error',
+            error: { message: error instanceof Error ? error.message : String(error) },
+          })
+        }
+      },
       async applyUpdate() {
         await semaphore.acquire()
         try {
@@ -362,6 +377,9 @@ export function setupAutoUpdater(): AutoUpdater {
     async downloadUpdate() {
       await mock.downloadUpdate()
     },
+    async cancelDownload() {
+      await mock.cancelDownload()
+    },
     async applyUpdate() {
       await mock.applyUpdate()
     },
@@ -416,6 +434,13 @@ export function createAutoUpdaterService(params: { context: MainContext, window:
   cleanups.push(
     defineInvokeHandler(context, autoUpdaterEventa.downloadUpdate, async () => {
       await service.downloadUpdate()
+      return service.state
+    }),
+  )
+
+  cleanups.push(
+    defineInvokeHandler(context, autoUpdaterEventa.cancelDownload, async () => {
+      await service.cancelDownload()
       return service.state
     }),
   )

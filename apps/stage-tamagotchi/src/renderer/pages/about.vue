@@ -12,6 +12,7 @@ import { DrawerContent, DrawerDescription, DrawerHandle, DrawerOverlay, DrawerPo
 import { computed, ref } from 'vue'
 
 import { updateChannels } from '../../shared/update-channels'
+import { formatDownloadSizeProgress } from '../utils/updater-progress'
 
 const analyticsStore = useSharedAnalyticsStore()
 const { buildInfo } = storeToRefs(analyticsStore)
@@ -21,12 +22,14 @@ const {
   isBusy,
   checkForUpdates,
   downloadUpdate,
+  cancelDownload,
   applyUpdate,
   setChannel,
   dismissRollback,
 } = useElectronAutoUpdater()
 
 const isSwitchingChannel = ref(false)
+const isCancelingDownload = ref(false)
 const showChangelog = ref(false)
 const isDesktop = useMediaQuery('(min-width: 768px)')
 
@@ -57,7 +60,7 @@ const links = [
 ]
 
 async function handleChannelSelect(ch: UpdateChannel) {
-  if (isSwitchingChannel.value || activeChannel.value === ch || isBusy.value)
+  if (isSwitchingChannel.value || activeChannel.value === ch)
     return
 
   isSwitchingChannel.value = true
@@ -83,6 +86,24 @@ function confirmDownload() {
   showChangelog.value = false
   void downloadUpdate()
 }
+
+async function handleCancelDownload() {
+  if (isCancelingDownload.value)
+    return
+
+  isCancelingDownload.value = true
+  try {
+    await cancelDownload()
+  }
+  catch (error) {
+    console.error('Failed to cancel update download:', error)
+  }
+  finally {
+    isCancelingDownload.value = false
+  }
+}
+
+const downloadSizeText = computed(() => formatDownloadSizeProgress(updateState.value.progress))
 
 async function handleApplyUpdate() {
   try {
@@ -195,14 +216,14 @@ const releaseNotesContent = computed(() => {
               v-for="ch in updateChannels"
               :key="ch"
               type="button"
-              :disabled="isSwitchingChannel || isBusy"
+              :disabled="isSwitchingChannel"
               :class="[
                 'px-3.5 py-2.5 rounded-xl text-left transition-all duration-150',
                 'flex flex-col gap-1 border',
                 activeChannel === ch
                   ? 'bg-primary-500/15 border-primary-500/40 text-primary-700 dark:text-primary-300 shadow-sm'
                   : 'bg-neutral-100/70 hover:bg-neutral-200/60 dark:bg-neutral-800/50 dark:hover:bg-neutral-800/80 border-transparent text-neutral-600 dark:text-neutral-400',
-                (isSwitchingChannel || isBusy) ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer',
+                isSwitchingChannel ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer',
               ]"
               @click="handleChannelSelect(ch)"
             >
@@ -273,13 +294,22 @@ const releaseNotesContent = computed(() => {
             </div>
             <Progress :progress="updateState.progress?.percent ?? 0" />
             <div :class="['flex justify-between items-center text-xs text-neutral-400 font-mono']">
-              <span>
-                {{ ((updateState.progress?.transferred ?? 0) / 1024 / 1024).toFixed(1) }} MB /
-                {{ ((updateState.progress?.total ?? 0) / 1024 / 1024).toFixed(1) }} MB
+              <span v-if="downloadSizeText">
+                {{ downloadSizeText }}
               </span>
-              <span>
+              <span :class="[!downloadSizeText ? 'ml-auto' : '']">
                 {{ ((updateState.progress?.bytesPerSecond ?? 0) / 1024 / 1024).toFixed(2) }} MB/s
               </span>
+            </div>
+            <div :class="['flex flex-wrap gap-2 pt-1']">
+              <Button
+                variant="secondary"
+                size="sm"
+                :loading="isCancelingDownload"
+                icon="i-solar:stop-circle-outline"
+                label="Stop download"
+                @click="handleCancelDownload()"
+              />
             </div>
           </div>
 

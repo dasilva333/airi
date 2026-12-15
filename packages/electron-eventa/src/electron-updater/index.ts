@@ -53,6 +53,7 @@ export const autoUpdater = {
   getState: defineInvokeEventa<AutoUpdaterState>('eventa:invoke:electron:auto-updater:get-state'),
   checkForUpdates: defineInvokeEventa<AutoUpdaterState>('eventa:invoke:electron:auto-updater:check-for-updates'),
   downloadUpdate: defineInvokeEventa<AutoUpdaterState>('eventa:invoke:electron:auto-updater:download-update'),
+  cancelDownload: defineInvokeEventa<AutoUpdaterState>('eventa:invoke:electron:auto-updater:cancel-download'),
   quitAndInstall: defineInvokeEventa<void>('eventa:invoke:electron:auto-updater:quit-and-install'),
   getChannel: defineInvokeEventa<string>('eventa:invoke:electron:auto-updater:get-channel'),
   setChannel: defineInvokeEventa<string, { channel: string }>('eventa:invoke:electron:auto-updater:set-channel'),

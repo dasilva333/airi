@@ -127,5 +127,26 @@ describe('auto-updater service', () => {
       await service.setChannel('stable')
       expect(service.getChannel()).toBe('stable')
     })
+
+    it('cancels an active download in fallback mode', async () => {
+      vi.useFakeTimers()
+      try {
+        const service = setupAutoUpdater()
+        const checkPromise = service.checkForUpdates()
+        await vi.advanceTimersByTimeAsync(800)
+        await checkPromise
+        expect(service.state.status).toBe('available')
+
+        await service.downloadUpdate()
+        await vi.advanceTimersByTimeAsync(150)
+        expect(service.state.status).toBe('downloading')
+
+        await service.cancelDownload()
+        expect(service.state.status).toBe('available')
+      }
+      finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })

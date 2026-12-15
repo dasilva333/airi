@@ -16,6 +16,7 @@ export function useElectronAutoUpdater() {
   const getState = useElectronEventaInvoke(autoUpdater.getState, context.value)
   const checkForUpdates = useElectronEventaInvoke(autoUpdater.checkForUpdates, context.value)
   const downloadUpdate = useElectronEventaInvoke(autoUpdater.downloadUpdate, context.value)
+  const cancelDownload = useElectronEventaInvoke(autoUpdater.cancelDownload, context.value)
   const quitAndInstall = useElectronEventaInvoke(autoUpdater.quitAndInstall, context.value)
   const getChannel = useElectronEventaInvoke(autoUpdater.getChannel, context.value)
   const setChannel = useElectronEventaInvoke(autoUpdater.setChannel, context.value)
@@ -55,6 +56,7 @@ export function useElectronAutoUpdater() {
 
     checkForUpdates,
     downloadUpdate,
+    cancelDownload,
     quitAndInstall,
     applyUpdate,
     getChannel,

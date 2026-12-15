@@ -9,6 +9,7 @@ export class MockAutoUpdater extends EventEmitter {
   channel = 'canary'
   healthy = false
   state: AutoUpdaterState = { status: 'idle', channel: 'canary' }
+  private downloadInterval: ReturnType<typeof setInterval> | null = null
 
   reportHealthy() {
     this.healthy = true
@@ -43,11 +44,16 @@ export class MockAutoUpdater extends EventEmitter {
   }
 
   async downloadUpdate(): Promise<void> {
+    if (this.downloadInterval) {
+      clearInterval(this.downloadInterval)
+      this.downloadInterval = null
+    }
+
     const total = 50 * 1024 * 1024 // 50MB
     let transferred = 0
     const speed = 10 * 1024 * 1024 // 10MB/s
 
-    const interval = setInterval(() => {
+    this.downloadInterval = setInterval(() => {
       transferred += speed / 5
       if (transferred > total)
         transferred = total
@@ -69,7 +75,10 @@ export class MockAutoUpdater extends EventEmitter {
       this.emit('status', this.state)
 
       if (transferred >= total) {
-        clearInterval(interval)
+        if (this.downloadInterval) {
+          clearInterval(this.downloadInterval)
+          this.downloadInterval = null
+        }
         this.state = {
           status: 'downloaded',
           channel: this.channel,
@@ -78,6 +87,21 @@ export class MockAutoUpdater extends EventEmitter {
         this.emit('status', this.state)
       }
     }, 100)
+  }
+
+  async cancelDownload(): Promise<void> {
+    if (this.downloadInterval) {
+      clearInterval(this.downloadInterval)
+      this.downloadInterval = null
+    }
+    if (this.state.status === 'downloading') {
+      this.state = {
+        status: 'available',
+        channel: this.channel,
+        info: this.state.info,
+      }
+      this.emit('status', this.state)
+    }
   }
 
   async applyUpdate(): Promise<void> {
