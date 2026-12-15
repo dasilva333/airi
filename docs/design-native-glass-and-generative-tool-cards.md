@@ -8,6 +8,7 @@
 > - [PR #3040](https://github.com/moeru-ai/airi/pull/3040): `feat(stage-ui,agents): show what each tool call does and why` (Author: `@chiba233` / `蓝莓🫐`)
 > - [PR #3051](https://github.com/moeru-ai/airi/pull/3051): `feat(stage-ui,agents,core-agent): let the model pick a Tabler icon for each tool call` (Author: `@chiba233` / `蓝莓🫐`)
 > - [PR #3060](https://github.com/moeru-ai/airi/pull/3060): `feat(stage-tamagotchi): rework the floating chat dock and its styles` (Author: `@chiba233` / `蓝莓🫐`)
+> - [PR #3736](https://github.com/moeru-ai/airi/pull/3736): `feat(stage-ui): richer reply cards, questions with answers to pick, and a card frequency setting` (Author: `@chiba233` / `蓝莓🫐`)
 > **Target Subsystems**: Desktop Shell (`apps/stage-tamagotchi`), Chat & Generative Presentation (`packages/stage-ui`), Tools Architecture (`packages/stage-ui/src/tools`, `@proj-airi/mcp`)
 
 ---
@@ -113,6 +114,24 @@ sequenceDiagram
     ChatUI->>ChatUI: Display Intent Summary Hit-Pill (tool-call-summary.ts)
 ```
 
+### 3.3 Interactive Reply Cards, Multi-Question Prompts & Frequency Controls (PR #3736)
+In **PR #3736**, `@chiba233` (`蓝莓🫐`) expanded generative OpenUI cards from static tool-output displays into stateful, multi-step reply surfaces paired with a dedicated question-asking tool:
+- **Rich & Stateful Card Parts (`libs/cards/parts/`)**:
+  - Adds structured card headers (title, icon, subtitle, tone) with `Headline`, plus refreshed `Stats`, `Facts`, `Table`, `Bars`, `Line`, and `Progress` visuals.
+  - Adds stateful container and action parts: `Tabs`, `Pages`, `Fold`, and a bottom `Tray` containing one-tap `Suggestion` chips and fill-in-the-blank `Input` prompts (`{}` placeholder validation). Reply-only interactive parts are rejected by tool-card validation so only reply cards can trigger follow-up turns.
+- **Multi-Question Tool (`tools/ask-questions.ts` → `builtIn_askQuestions`)**:
+  - Dedicated built-in tool for asking 1–6 structured questions in a single turn (2–4 pickable options per question plus a custom answer line), avoiding OpenUI program generation overhead.
+  - Multi-question rounds render as a horizontal scroll-snap strip (`composables/use-scroll-strip.ts`, `reply-choices.vue`, `reply-question.vue`, `reply-answer-row.vue`) ending in a `Review` step that dispatches all answers in one user message and records selections back onto the reply.
+- **Composer Dispatch & Action Locking (`composables/use-reply-actions.ts`)**:
+  - Card `Suggestion`/`Input` actions and `askQuestions` submissions route through the active chat view's composer (`chatOwnerSendKey`), inheriting tool wiring and error handling, and automatically lock while a send is in flight, once a subsequent message exists, or in read-only views without a composer.
+- **Card Frequency & Question Settings (`stores/tool-cards.ts`, `settings/modules/tool-cards.vue`)**:
+  - Adds a **Card frequency** setting (`Occasionally`, `Sometimes`, `Often`) shaping the `draw-card` system prompt (including explicit categories that should stay plain text) and a toggle for pickable question answers.
+
+**Fork Adaptation & Divergence Guard**:
+- Upstream wired `choices` slices, `storeQuestionAnswers`, and `chatOwnerSendKey` across `packages/core-agent/src/runtime/chat-orchestrator-runtime.ts` (absent in our fork), `stores/chat.ts`, `stores/chat/session-store.ts`, and floating `InteractiveArea.vue`.
+- In `dasilva333/airi`, `InteractiveArea.vue` lives exclusively inside our dedicated desktop `chat.vue` workspace (never a floating stage dock), and `chat.ts` / `session-store.ts` carry `<|ACTOR|>`, Eight Pillars memory grounding, and `<|ACT|>` pipelines.
+- When porting, keep `libs/cards/parts/*`, `use-scroll-strip.ts`, and `builtIn_askQuestions` UI decoupled via `chatOwnerSendKey` in our desktop `chat.vue` / `InteractiveArea.vue` workspace, and persist question-answer selections through a minimal session-metadata adapter without importing upstream `core-agent` orchestrator changes.
+
 ---
 
 ## 4. Pillar III: Model-Selected Dynamic Tool Icons & Tabler Assets (PR #3051)
@@ -165,6 +184,7 @@ In **PR #3060**, `@chiba233` (`蓝莓🫐`) addresses usability friction and vis
 | **Phase 4: Tool Intent Summaries** | Implement `tool-call-summary.ts` and upgrade chat hit-pills | `packages/stage-ui/src/components/scenarios/chat/components/hit-pill.vue`, `tool-call-summary.ts` | Keep pure: no direct mutations to Pinia `chat.ts` store state. |
 | **Phase 5: Dynamic Tabler Tool Icons** | Add `@iconify-json/tabler`, implement `libs/tabler-icons.ts` and `--un-icon` mask replacement | `packages/stage-ui/src/libs/tabler-icons.ts`, `tool-call-group.vue`, `hit-pill.vue`, `tools/search-icons.ts` | Strip `call_icon` before tool dispatch; confine dynamic icon masking strictly to presentation components. |
 | **Phase 6: Edge Resizing & Dock Ergonomics** | Port `window-resize-border.vue` and edge handle coordination (PR #3060) | `apps/stage-tamagotchi/src/renderer/components/window-resize-border.vue`, `use-chat-floating-click-through.ts` | Keep decoupled from Actor Stage; preserve independent Control Strip ribbon positioning. |
+| **Phase 7: Interactive Reply Cards & Question Prompts** | Port stateful card parts (`Fold`, `Tabs`, `Pages`, `Tray`), `builtIn_askQuestions`, `use-reply-actions.ts`, and frequency settings (PR #3736) | `packages/stage-ui/src/libs/cards/parts/`, `tools/ask-questions.ts`, `use-reply-actions.ts`, `use-scroll-strip.ts`, `stores/tool-cards.ts` | Wire `chatOwnerSendKey` into desktop `chat.vue` / `InteractiveArea.vue` only; adapt answer persistence without importing upstream `core-agent` runtime or floating-dock assumptions. |
 
 ---
 
@@ -174,3 +194,4 @@ In **PR #3060**, `@chiba233` (`蓝莓🫐`) addresses usability friction and vis
 2. **Cognitive Seam Invariant**: Card rendering must be presentation-only. Do not inject artificial `card` message slices into IndexedDB chat session transcripts; transcripts store standard tool call events, which are rendered on the fly.
 3. **MCP Parity**: Any MCP tool called via `airi-mcp-integration` should automatically benefit from generative card rendering without authoring bespoke Vue components.
 4. **Zero-Smudge Invariant (PR #3060)**: When a translucent or floating overlay is hidden or fades to opacity 0, its native backdrop blur region must be immediately disabled via `useWindowBackdrop({ enabled: false })` to avoid ghost blur artifacts on the desktop.
+5. **Action Lock & Composer Seam Invariant (PR #3736)**: Interactive reply card actions (`Suggestion`, `Input`) and `builtIn_askQuestions` submissions must dispatch through `chatOwnerSendKey` and lock immediately once a send starts, a newer message exists, or no composer is mounted; reply-only interactive parts must never pass tool-card validation.
