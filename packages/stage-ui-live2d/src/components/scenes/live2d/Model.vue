@@ -48,6 +48,7 @@ import { getLive2DMotionControlModelOffset, useLive2DMotionControl } from '../..
 import { evaluateLive2dBlend } from '../../../utils/blend-math'
 import { parseCycleMotions as parseRawCycleMotions } from '../../../utils/cycle-motions'
 import { destroyLive2dModel } from '../../../utils/destroy'
+import { collectExpressionFiles } from '../../../utils/live2d-expression-names'
 import { isMacOSJunk } from '../../../utils/live2d-zip-loader'
 import { OPFSCacheV2 } from '../../../utils/opfs-loader'
 import { extractArtMeshColorsFromVTube, listVTubeColorRelatedKeys } from '../../../utils/vtube-artmesh-colors'
@@ -528,21 +529,14 @@ async function resolveMetadata() {
       }
 
       const jsonPaths = filePaths.filter((f: string) => f.toLowerCase().endsWith('.json'))
-      for (const jsonPath of jsonPaths) {
-        const text = await zip.file(jsonPath)!.async('text')
-        try {
-          const parsed = JSON.parse(text)
-          if (parsed && (parsed.Type === 'Live2D Expression' || parsed.type === 'Live2D Expression')) {
-            const baseName = jsonPath.split('/').pop()?.replace(/\.exp3?\.json$/i, '') || jsonPath
-            expFiles.push({
-              name: baseName,
-              fileName: jsonPath,
-              data: parsed,
-            })
-          }
-        }
-        catch {}
-      }
+      expFiles.push(
+        ...await collectExpressionFiles(
+          jsonPaths.map((fileName: string) => ({
+            fileName,
+            readText: () => zip.file(fileName)!.async('text'),
+          })),
+        ),
+      )
 
       const vtubePath = filePaths.find((f: string) => f.toLowerCase().endsWith('.vtube.json'))
       if (vtubePath) {
@@ -602,21 +596,14 @@ async function resolveMetadata() {
           }
 
           const jsonPaths = filePaths.filter((f: string) => f.toLowerCase().endsWith('.json'))
-          for (const jsonPath of jsonPaths) {
-            const text = await zip.file(jsonPath)!.async('text')
-            try {
-              const parsed = JSON.parse(text)
-              if (parsed && (parsed.Type === 'Live2D Expression' || parsed.type === 'Live2D Expression')) {
-                const baseName = jsonPath.split('/').pop()?.replace(/\.exp3?\.json$/i, '') || jsonPath
-                expFiles.push({
-                  name: baseName,
-                  fileName: jsonPath,
-                  data: parsed,
-                })
-              }
-            }
-            catch {}
-          }
+          expFiles.push(
+            ...await collectExpressionFiles(
+              jsonPaths.map((fileName: string) => ({
+                fileName,
+                readText: () => zip.file(fileName)!.async('text'),
+              })),
+            ),
+          )
 
           const vtubePath = filePaths.find((f: string) => f.toLowerCase().endsWith('.vtube.json'))
           if (vtubePath) {
@@ -657,21 +644,14 @@ async function resolveMetadata() {
           }
 
           const cachedJsonFiles = cachedFiles.filter((f: File) => !isMacOSJunk(f.name) && f.name.toLowerCase().endsWith('.json'))
-          for (const jsonFile of cachedJsonFiles) {
-            const text = await jsonFile.text()
-            try {
-              const parsed = JSON.parse(text)
-              if (parsed && (parsed.Type === 'Live2D Expression' || parsed.type === 'Live2D Expression')) {
-                const baseName = jsonFile.name.split('/').pop()?.replace(/\.exp3?\.json$/i, '') || jsonFile.name
-                expFiles.push({
-                  name: baseName,
-                  fileName: jsonFile.webkitRelativePath || jsonFile.name,
-                  data: parsed,
-                })
-              }
-            }
-            catch {}
-          }
+          expFiles.push(
+            ...await collectExpressionFiles(
+              cachedJsonFiles.map((jsonFile: File) => ({
+                fileName: jsonFile.webkitRelativePath || jsonFile.name,
+                readText: () => jsonFile.text(),
+              })),
+            ),
+          )
 
           const vtubeFile = cachedFiles.find((f: File) => !isMacOSJunk(f.name) && f.name.toLowerCase().endsWith('.vtube.json'))
           if (vtubeFile) {

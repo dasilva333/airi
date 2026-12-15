@@ -6,6 +6,7 @@ import { Cubism4ModelSettings, ZipLoader } from 'pixi-live2d-display/cubism4'
 
 import { registerDslGroupsFromManifest } from '../runtime/dsl-capture'
 import { isMojibakeMatch } from './live2d-cp437'
+import { collectExpressionFiles } from './live2d-expression-names'
 
 /**
  * Returns true for macOS AppleDouble resource-fork artifacts that appear in
@@ -241,24 +242,14 @@ ZipLoader.createSettings = async (reader: JSZip) => {
       console.info('[ZipLoader] Extracted CDI data from:', cdiPath)
     }
 
-    // Find and collect expression files
+    // Find and collect expression files with deterministic naming across ZIP repacks
     const jsonPaths = filePaths.filter(f => f.toLowerCase().endsWith('.json'))
-    const expFiles: Array<{ name: string, fileName: string, data: any }> = []
-    for (const jsonPath of jsonPaths) {
-      try {
-        const text = await reader.file(jsonPath)!.async('text')
-        const parsed = JSON.parse(text)
-        if (parsed && (parsed.Type === 'Live2D Expression' || parsed.type === 'Live2D Expression')) {
-          const baseName = jsonPath.split('/').pop()?.replace(/\.exp3?\.json$/i, '') || jsonPath
-          expFiles.push({
-            name: baseName,
-            fileName: jsonPath,
-            data: parsed,
-          })
-        }
-      }
-      catch {}
-    }
+    const expFiles = await collectExpressionFiles(
+      jsonPaths.map(fileName => ({
+        fileName,
+        readText: () => reader.file(fileName)!.async('text'),
+      })),
+    )
     if (expFiles.length > 0) {
       ;(settings as any)._expFiles = expFiles
       console.info('[ZipLoader] Extracted', expFiles.length, 'expression files')
