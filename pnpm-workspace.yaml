@@ -20,7 +20,7 @@ overrides:
   side-channel: npm:@nolyfill/side-channel@^1.0.44
   string.prototype.matchall: npm:@nolyfill/string.prototype.matchall@^1.0.44
   three: 0.183.1
-  vite: ~6.2.5
+  vite: 6.4.6
   yaml: 2.9.1
 patchedDependencies:
   '@huggingface/transformers@3.8.1': patches/@huggingface__transformers.patch
@@ -140,7 +140,7 @@ catalog:
   unplugin-info: ^1.2.4
   unstorage: ^1.17.4
   valibot: 1.2.0
-  vite: 6.2.7
+  vite: 6.4.6
   vite-plugin-mkcert: ^1.17.10
   vue: ^3.5.44
   vue-i18n: ^11.2.8

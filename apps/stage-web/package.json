@@ -12,7 +12,8 @@
   "scripts": {
     "build": "NODE_OPTIONS=\"--max-old-space-size=12288\" vite build",
     "build:pages": "NODE_OPTIONS=\"--max-old-space-size=12288\" BASE_URL=/airi/web-stage/ vite build",
-    "dev": "vite --host",
+    "dev": "vite",
+    "dev:host": "vite --host",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit"
