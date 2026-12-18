@@ -1,6 +1,6 @@
 # Design Spec: Cactus Mirage Local Vision Coprocessor (22 MB On-Device Perception)
 
-**Status:** Proposed Architecture & Design Specification
+**Status:** Implemented (Web Worker, Provider Playground, CLI Harness, and Saccade Screen-Watching Pipeline; AnimaDex Wizard integration pending)
 **Engine:** Cactus Runtime Engine 4.0.0 (`cactus.wasm`, `cactus.js`, native static libraries)
 **Model Artifact:** `Cactus-Compute/mirage` (`mirage.cact` ~22 MB, 2-bit TurboQuant)
 **Primary Subsystems:** Attention Ecology Screen Perception, System-1 Decision Engine, AnimaDex Wizard
@@ -90,7 +90,7 @@ For `stage-tamagotchi` on macOS Apple Silicon (`macos-arm64/libcactus.a`) and Wi
 
 ## 4. Subsystem Integration: Attention Ecology Screen Perception
 
-In [`packages/stage-ui/src/stores/modules/vision/orchestrator.ts`](file:///Users/richardpinedo/Projects.nosync/airi/airi_dasilva333/packages/stage-ui/src/stores/modules/vision/orchestrator.ts), Mirage acts as the high-speed **Stage 2 Local Cognitive Sentinel**:
+In production, Mirage is wired into the **4-Phase Saccade & Foveal Attention Pipeline** in [`packages/stage-ui/src/stores/modules/saccade-attention.ts`](file:///Users/richardpinedo/Projects.nosync/airi/airi_dasilva333/packages/stage-ui/src/stores/modules/saccade-attention.ts) and invoked from [`packages/stage-ui/src/stores/modules/screen-watcher.ts`](file:///Users/richardpinedo/Projects.nosync/airi/airi_dasilva333/packages/stage-ui/src/stores/modules/screen-watcher.ts) when `gatingMode === 'system1_sentinel'` (with [`packages/stage-ui/src/stores/modules/vision/orchestrator.ts`](file:///Users/richardpinedo/Projects.nosync/airi/airi_dasilva333/packages/stage-ui/src/stores/modules/vision/orchestrator.ts) handling `trigger_tags` and fallback):
 
 ```mermaid
 flowchart TD
@@ -188,17 +188,19 @@ Rather than choosing between Mirage and Jev, AIRI establishes a **Dual-Coprocess
 
 ---
 
-## 8. Rollout Plan & Implementation Roadmap
+## 8. Rollout Plan & Implementation Status
 
-1. **Phase 1: Architecture & Specification (This Document)**
-   - Commit architecture spec to `docs/design-cactus-mirage-local-vision.md`.
-   - Cross-link in `design-multimodal-system-one-vision.md` and `design-attention-ecology-screen-watching.md`.
-2. **Phase 2: Worker & Client Scaffold (`packages/stage-ui`)**
-   - Implement `packages/stage-ui/src/workers/mirage/worker.ts` using `cactus.wasm` and `mirage.cact`.
-   - Implement typed `mirage-client.ts` adapter following the existing `needle-client.ts` pattern.
-   - Add cache storage verification in `packages/stage-ui/src/libs/inference/cache-utils.ts` (`isMirageModelCached()`).
-3. **Phase 3: Screen Watching Orchestration**
-   - Connect Mirage worker to `orchestrator.ts` as the primary Stage-2 Local Gate.
-   - Implement local ROI canvas crop using Mirage bounding boxes.
-4. **Phase 4: AnimaDex Wizard Integration**
-   - Hook automatic avatar face detection and cropping into `CardCreationModal.vue` and `guided.vue`.
+1. **Phase 1: Architecture & Specification (Implemented)**
+   - Committed architecture spec to `docs/design-cactus-mirage-local-vision.md`.
+   - Cross-linked in `design-multimodal-system-one-vision.md` and `design-attention-ecology-screen-watching.md`.
+2. **Phase 2: Worker, Client, CLI Harness & Playground UI (Implemented)**
+   - Web Worker implemented in `packages/stage-ui/src/workers/mirage/worker.ts` using `cactus.wasm` and `mirage.cact` (`mirage-cache`).
+   - Typed `mirage-client.ts` adapter (`packages/stage-ui/src/libs/inference/adapters/mirage-client.ts`) and `isMirageModelCached()` in `packages/stage-ui/src/libs/inference/cache-utils.ts`.
+   - Shared output parser in `packages/stage-shared/src/attention/mirage.ts`.
+   - Registered as `mirage-local` in `packages/stage-ui/src/stores/providers/registry/local-engines.ts` with interactive playground UI in `packages/stage-pages/src/pages/settings/providers/vision/mirage-local.vue`.
+   - CLI / harness runner implemented in `scripts/tests/attention-ecology-harness/engine/stage3-mirage.ts` (used by `saccade-observer.ts`).
+3. **Phase 3: Screen Watching & Saccade Orchestration (Implemented)**
+   - Integrated into the 4-Phase Saccade & Foveal Attention store (`packages/stage-ui/src/stores/modules/saccade-attention.ts`) for Phase 1 macro screen decomposition and Phase 4 foveal crop analysis.
+   - Wired into `packages/stage-ui/src/stores/modules/screen-watcher.ts` under `gatingMode === 'system1_sentinel'` (downstream of the Stage 0 aHash + Stage 1 CLIP pre-gate in `attention-guard`).
+4. **Phase 4: AnimaDex Wizard Integration (Pending)**
+   - Hook automatic avatar face detection (`mirageClient.detectTarget(..., 'face_and_bust')`) and cropping into `CardCreationModal.vue` and `guided.vue`.
