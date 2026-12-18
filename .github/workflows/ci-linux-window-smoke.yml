@@ -79,7 +79,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 26.7.0
+          node-version: 26.15.1
           cache: pnpm
 
       - name: Install Xvfb system dependencies
@@ -195,7 +195,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 26.7.0
+          node-version: 26.15.1
           cache: pnpm
 
       - name: Install Weston system dependencies
