@@ -34,7 +34,7 @@
     "@proj-airi/stage-shared": "workspace:*",
     "@proj-airi/ui": "workspace:*",
     "@tresjs/cientos": "^5.4.0",
-    "@tresjs/core": "^5.5.0",
+    "@tresjs/core": "^5.13.0",
     "@tresjs/post-processing": "^3.4.0",
     "@vueuse/core": "catalog:",
     "culori": "^4.0.2",

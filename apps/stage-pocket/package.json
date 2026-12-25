@@ -52,7 +52,7 @@
     "@proj-airi/ui": "workspace:^",
     "@proj-airi/ui-transitions": "workspace:^",
     "@tresjs/cientos": "^5.4.0",
-    "@tresjs/core": "^5.5.0",
+    "@tresjs/core": "^5.13.0",
     "@valibot/to-json-schema": "1.0.0-rc.0",
     "@vueuse/core": "catalog:",
     "@vueuse/shared": "catalog:",

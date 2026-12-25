@@ -65,7 +65,7 @@
     "@proj-airi/ui": "workspace:^",
     "@shikijs/markdown-it": "^3.23.0",
     "@tresjs/cientos": "^5.4.0",
-    "@tresjs/core": "^5.5.0",
+    "@tresjs/core": "^5.13.0",
     "@unocss/reset": "^66.6.2",
     "@vueuse/core": "^14.2.1",
     "@vueuse/motion": "^3.0.3",

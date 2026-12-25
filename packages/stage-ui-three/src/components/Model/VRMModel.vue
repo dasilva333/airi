@@ -277,8 +277,11 @@ function componentCleanUp(deepClean = false) {
       VRMUtils.deepDispose(vrm.value.scene as unknown as Object3D)
     }
     clipCache.clear()
-    modelStore.activeVrm = null
-    modelStore.activeVrmIdentity = ''
+    if (!vrm.value || modelStore.activeVrm === vrm.value) {
+      modelStore.activeVrm = null
+      modelStore.activeVrmParser = null
+      modelStore.activeVrmIdentity = ''
+    }
     vrm.value = null
     vrmGroup.value = undefined
   }
@@ -819,7 +822,7 @@ async function attachAndActivateModel(
     console.warn('[VRMModel] Component unmounted or superseded during animation load:', loadId)
     _vrmGroup.removeFromParent()
     VRMUtils.deepDispose(_vrm.scene as unknown as Object3D)
-    componentCleanUp(false)
+    componentCleanUp(true)
     return
   }
 
@@ -911,16 +914,21 @@ async function loadModel() {
   }
 }
 
+let unsubscribeTriggerMotion: (() => void) | undefined
 let unsubscribeMotionTimeScale: (() => void) | undefined
 
 onMounted(async () => {
   isUnmounted = false
   // wait until scene is not undefined
   await until(() => scene.value).toBeTruthy()
+  if (isUnmounted)
+    return
   await loadModel()
+  if (isUnmounted)
+    return
 
   // Register motion trigger listener (from modelStore / BroadcastChannel)
-  modelStore.onTriggerMotion((key, options) => {
+  unsubscribeTriggerMotion = modelStore.onTriggerMotion((key, options) => {
     void playTransientAnimation(key, options)
   })
   unsubscribeMotionTimeScale = modelStore.onMotionTimeScale((timeScale) => {
@@ -1058,15 +1066,22 @@ onMounted(async () => {
 
 onUnmounted(() => {
   isUnmounted = true
+  unsubscribeTriggerMotion?.()
+  unsubscribeTriggerMotion = undefined
   unsubscribeMotionTimeScale?.()
   unsubscribeMotionTimeScale = undefined
-  componentCleanUp(false)
+  componentCleanUp(true)
 })
 
 if (import.meta.hot) {
   // Ensure cleanup on HMR
   import.meta.hot.dispose(() => {
-    componentCleanUp(false)
+    isUnmounted = true
+    unsubscribeTriggerMotion?.()
+    unsubscribeTriggerMotion = undefined
+    unsubscribeMotionTimeScale?.()
+    unsubscribeMotionTimeScale = undefined
+    componentCleanUp(true)
   })
 }
 

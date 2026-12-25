@@ -285,5 +285,7 @@ export const useSpeakingStore = defineStore('character-speaking', () => {
 // rather than strand native audio handles across re-evaluations. Covers all
 // stores in this module. No-op in production.
 if (import.meta.hot) {
-  import.meta.hot.invalidate('AudioContext HMR hard reload')
+  import.meta.hot.accept(() => {
+    import.meta.hot?.invalidate('AudioContext HMR hard reload')
+  })
 }

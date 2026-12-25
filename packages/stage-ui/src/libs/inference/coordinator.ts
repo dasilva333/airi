@@ -115,5 +115,7 @@ export const MODEL_VRAM_ESTIMATES: Record<string, number> = {
 // queues — native memory that cannot be hot-swapped. Force a clean window
 // reload instead of re-evaluating allocators mid-session. No-op in production.
 if (import.meta.hot) {
-  import.meta.hot.invalidate('WebGPU coordinator HMR hard reload')
+  import.meta.hot.accept(() => {
+    import.meta.hot?.invalidate('WebGPU coordinator HMR hard reload')
+  })
 }

@@ -2,7 +2,7 @@ import type { Vector3 } from 'three'
 
 import { useBroadcastChannel, useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { ref, shallowRef, watch } from 'vue'
 
 import defaultSkyBoxSrc from '../components/Environment/assets/sky_linekotsi_23_HDRI.hdr?url'
 
@@ -110,8 +110,9 @@ interface BroadcastChannelEventSetMeshVisibility {
 }
 
 export const useModelStore = defineStore('modelStore', () => {
-  const activeVrm = ref<any>(null)
-  const activeVrmParser = ref<any>(null)
+  // Three.js scene graphs and GLTFParser internals must not be deeply proxied by Vue.
+  const activeVrm = shallowRef<any>(null)
+  const activeVrmParser = shallowRef<any>(null)
   const activeVrmIdentity = ref<string>('')
   const { post, data } = useBroadcastChannel<BroadcastChannelEvents, BroadcastChannelEvents>({ name: 'airi-stores-live2d' })
   const shouldUpdateViewHooks = ref(new Set<(reason?: string) => void>())
